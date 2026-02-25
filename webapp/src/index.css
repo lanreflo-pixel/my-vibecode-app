@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pangea Global — Institutional Finance Design System */
+
+@layer base {
+  :root {
+    /* Deep charcoal-black with warm undertone — institutional gravitas */
+    --background: 30 8% 6%;
+    --foreground: 40 15% 92%;
+
+    --card: 30 8% 8%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 30 8% 8%;
+    --popover-foreground: 40 15% 92%;
+
+    /* Gold — primary accent */
+    --primary: 42 85% 58%;
+    --primary-foreground: 30 8% 6%;
+
+    --secondary: 30 8% 12%;
+    --secondary-foreground: 40 15% 92%;
+
+    --muted: 30 8% 12%;
+    --muted-foreground: 40 10% 55%;
+
+    /* Warm amber accent */
+    --accent: 35 90% 50%;
+    --accent-foreground: 30 8% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 8% 16%;
+    --input: 30 8% 16%;
+    --ring: 42 85% 58%;
+
+    --radius: 0.25rem;
+
+    /* Custom Pangea tokens */
+    --gold: 42 85% 58%;
+    --gold-dim: 42 60% 42%;
+    --gold-glow: 42 100% 70%;
+    --sand: 40 30% 85%;
+    --deep: 30 8% 4%;
+    --surface: 30 8% 10%;
+  }
+
+  .dark {
+    --background: 30 8% 6%;
+    --foreground: 40 15% 92%;
+    --card: 30 8% 8%;
+    --card-foreground: 40 15% 92%;
+    --popover: 30 8% 8%;
+    --popover-foreground: 40 15% 92%;
+    --primary: 42 85% 58%;
+    --primary-foreground: 30 8% 6%;
+    --secondary: 30 8% 12%;
+    --secondary-foreground: 40 15% 92%;
+    --muted: 30 8% 12%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 35 90% 50%;
+    --accent-foreground: 30 8% 6%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 8% 16%;
+    --input: 30 8% 16%;
+    --ring: 42 85% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Gold rule line */
+.gold-rule {
+  width: 3rem;
+  height: 1px;
+  background: hsl(var(--gold));
+}
+
+/* Editorial number label */
+.label-mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--gold));
+}
+
+/* Serif italic pull quote style */
+.pull-quote {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}
+
+/* Animated underline on hover */
+.nav-link {
+  position: relative;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: hsl(var(--gold));
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Animated gold border card */
+.pangea-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.pangea-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pangea-card:hover::before {
+  opacity: 1;
+}
+
+/* Section reveal animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes line-expand {
+  from { width: 0; }
+  to { width: 3rem; }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slow-drift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(0.5deg); }
+  66% { transform: translateY(6px) rotate(-0.3deg); }
+}
+
+@keyframes map-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.02); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease forwards;
+}
+
+.animate-slow-drift {
+  animation: slow-drift 12s ease-in-out infinite;
+}
+
+.animate-map-pulse {
+  animation: map-pulse 4s ease-in-out infinite;
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Delay utilities */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Initially hidden for stagger */
+.stagger-hidden {
+  opacity: 0;
+}
+
+/* Gold shimmer text */
+.text-gold-shimmer {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--gold)) 0%,
+    hsl(var(--gold-glow)) 40%,
+    hsl(var(--gold)) 60%,
+    hsl(var(--gold-dim)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Input focus gold ring */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: hsl(var(--gold)) !important;
+  box-shadow: 0 0 0 1px hsl(var(--gold) / 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.4);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold) / 0.7);
+}
+
+/* Horizontal divider with label */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: hsl(var(--border));
+}
+
+/* Smooth scrolled sections */
+.section-in-view {
+  animation: fade-up 0.9s ease forwards;
+}
