@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangea Global Investments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       CSS VARIABLES & RESET
+       ============================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: hsl(220, 30%, 97%);
+      --foreground: hsl(226, 60%, 10%);
+      --card: #ffffff;
+      --primary: hsl(226, 72%, 18%);
+      --primary-foreground: #ffffff;
+      --muted-foreground: hsl(220, 15%, 48%);
+      --border: hsl(220, 18%, 88%);
+      --gold: hsl(43, 52%, 55%);
+      --gold-light: hsl(43, 62%, 65%);
+      --hero-bg: hsl(226, 72%, 14%);
+      --surface: hsl(220, 22%, 95%);
+      --green: hsl(226, 72%, 18%);
+      --secondary: hsl(220, 25%, 93%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================
+       NAVIGATION
+       ============================ */
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(30, 40, 90, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .nav-logo span {
+      display: block;
+      font-size: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--primary);
+      background: hsl(226, 72%, 96%);
+    }
+
+    .nav-inquire {
+      background: var(--primary) !important;
+      color: #fff !important;
+      padding: 0.5rem 1.1rem !important;
+    }
+
+    .nav-inquire:hover {
+      background: hsl(226, 72%, 22%) !important;
+    }
+
+    /* ============================
+       PAGE CONTAINERS
+       ============================ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ============================
+       HERO SECTIONS
+       ============================ */
+    .hero {
+      background: var(--hero-bg);
+      padding: 7rem 2rem 6rem;
+      color: #fff;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-overline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: hsl(220, 30%, 95%);
+      margin-bottom: 1.75rem;
+      max-width: 720px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: hsl(220, 20%, 72%);
+      max-width: 620px;
+    }
+
+    /* ============================
+       STATS BAR
+       ============================ */
+    .stats-bar {
+      background: hsl(226, 72%, 11%);
+      border-top: 1px solid hsl(226, 40%, 22%);
+    }
+
+    .stats-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-item {
+      padding: 1rem 1.5rem;
+      border-left: 1px solid hsl(226, 40%, 25%);
+    }
+
+    .stat-item:first-child { border-left: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: hsl(220, 15%, 60%);
+      letter-spacing: 0.01em;
+    }
+
+    /* ============================
+       SECTIONS
+       ============================ */
+    .section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-dark {
+      background: var(--hero-bg);
+      color: #fff;
+    }
+
+    .section-light {
+      background: var(--background);
+    }
+
+    .section-surface {
+      background: var(--surface);
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-dark .section-label {
+      color: var(--gold-light);
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--foreground);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-dark h2 {
+      color: hsl(220, 30%, 95%);
+    }
+
+    .section h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .section-dark h2 em {
+      color: var(--gold-light);
+    }
+
+    .section-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted-foreground);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    .section-dark .section-subtitle {
+      color: hsl(220, 15%, 62%);
+    }
+
+    .body-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: hsl(220, 20%, 38%);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-dark .body-text {
+      color: hsl(220, 15%, 65%);
+    }
+
+    /* ============================
+       PULL QUOTE
+       ============================ */
+    .pull-quote {
+      border-left: 3px solid var(--primary);
+      padding: 1.25rem 1.75rem;
+      background: hsl(226, 30%, 96%);
+      border-radius: 0 8px 8px 0;
+      margin: 2rem 0;
+    }
+
+    .section-dark .pull-quote {
+      border-left-color: var(--gold);
+      background: hsl(226, 60%, 16%);
+    }
+
+    .pull-quote p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--primary);
+    }
+
+    .section-dark .pull-quote p {
+      color: hsl(43, 52%, 78%);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+
+    /* ============================
+       CARDS GRID
+       ============================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    .section-dark .card {
+      background: hsl(226, 60%, 18%);
+      border-color: hsl(226, 40%, 26%);
+    }
+
+    .card-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-dark .card h3 {
+      color: hsl(220, 30%, 92%);
+    }
+
+    .card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--muted-foreground);
+    }
+
+    .section-dark .card p {
+      color: hsl(220, 15%, 62%);
+    }
+
+    /* ============================
+       TWO COLUMN LAYOUT
+       ============================ */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .two-col-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.22;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ============================
+       STATS CARDS
+       ============================ */
+    .stats-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stats-card {
+      background: hsl(226, 72%, 16%);
+      border: 1px solid hsl(226, 50%, 26%);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .stats-card-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stats-card-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: hsl(220, 20%, 82%);
+      margin-bottom: 0.2rem;
+    }
+
+    .stats-card-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: hsl(220, 15%, 55%);
+    }
+
+    /* For light background stats */
+    .stats-card-light {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+    }
+
+    .stats-card-light .stats-card-number {
+      color: var(--primary);
+      font-size: 2.2rem;
+    }
+
+    .stats-card-light .stats-card-desc {
+      color: var(--foreground);
+    }
+
+    .stats-card-light .stats-card-sub {
+      color: var(--muted-foreground);
+    }
+
+    /* ============================
+       PREMIUM ROWS (Impact section)
+       ============================ */
+    .premium-row {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .premium-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .premium-row-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .premium-row-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--muted-foreground);
+    }
+
+    /* ============================
+       CONTACT SECTION
+       ============================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--muted-foreground);
+      margin-bottom: 2rem;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-line-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      min-width: 130px;
+      padding-top: 2px;
+    }
+
+    .contact-line a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--foreground);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.8rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: hsl(226, 72%, 22%);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: hsl(220, 30%, 88%);
+      border: 1px solid hsl(226, 30%, 40%);
+      border-radius: 7px;
+      padding: 0.8rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--hero-bg);
+      border: none;
+      border-radius: 7px;
+      padding: 0.8rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* ============================
+       QUOTE FULL (dark bg standalone)
+       ============================ */
+    .quote-section {
+      background: var(--hero-bg);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .quote-section blockquote {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      line-height: 1.65;
+      color: hsl(43, 52%, 75%);
+      max-width: 800px;
+      margin: 0 auto 1rem;
+    }
+
+    .quote-section cite {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: hsl(220, 15%, 50%);
+    }
+
+    /* ============================
+       BARRIERS (dark column cards)
+       ============================ */
+    .barriers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .barrier-item {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .barrier-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 28px;
+    }
+
+    .barrier-content h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: hsl(220, 20%, 88%);
+      margin-bottom: 0.3rem;
+    }
+
+    .barrier-content p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: hsl(220, 15%, 58%);
+    }
+
+    /* ============================
+       STATS 3-COL GRID (What We Do)
+       ============================ */
+    .stats-3col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .stats-3col-light-col {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stats-3col-dark-col {
+      background: var(--hero-bg);
+      padding: 2rem;
+    }
+
+    .stat-entry {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-entry:last-child { border-bottom: none; }
+
+    .stat-entry-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-entry-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--foreground);
+      margin-bottom: 0.15rem;
+    }
+
+    .stat-entry-source {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.67rem;
+      color: var(--muted-foreground);
+      letter-spacing: 0.04em;
+    }
+
+    .stats-3col-dark-col .barriers-list { margin-top: 0.5rem; }
+
+    /* ============================
+       PILLAR CARDS (Approach)
+       ============================ */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: hsl(226, 72%, 16%);
+      border: 1px solid hsl(226, 40%, 24%);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    .pillar-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: hsl(226, 60%, 36%);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: hsl(220, 30%, 92%);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.72;
+      color: hsl(220, 15%, 60%);
+    }
+
+    /* ============================
+       ATTRIBUTE TAGS
+       ============================ */
+    .tags {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid hsl(226, 40%, 35%);
+      color: hsl(220, 20%, 72%);
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+    }
+
+    /* ============================
+       THESIS VERTICAL CARDS
+       ============================ */
+    .vertical-badge {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-core {
+      background: hsl(43, 52%, 24%);
+      color: var(--gold-light);
+    }
+
+    .badge-crosscut {
+      background: hsl(226, 50%, 24%);
+      color: hsl(220, 30%, 80%);
+    }
+
+    .badge-adjacent {
+      background: hsl(220, 20%, 22%);
+      color: hsl(220, 20%, 68%);
+    }
+
+    /* ============================
+       PGI FUND CARD
+       ============================ */
+    .pgi-card {
+      background: hsl(226, 60%, 18%);
+      border: 1px solid hsl(43, 30%, 36%);
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 360px;
+    }
+
+    .pgi-domain {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .pgi-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pgi-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: hsl(220, 15%, 58%);
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================
+       MARKET STATS (Thesis)
+       ============================ */
+    .market-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .market-stat {
+      background: hsl(226, 60%, 17%);
+      border: 1px solid hsl(226, 40%, 26%);
+      border-radius: 10px;
+      padding: 1.75rem 1.5rem;
+    }
+
+    .market-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .market-stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: hsl(220, 20%, 78%);
+      margin-bottom: 0.2rem;
+      line-height: 1.4;
+    }
+
+    .market-stat-source {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.67rem;
+      color: hsl(220, 15%, 48%);
+    }
+
+    /* ============================
+       BOTTOM QUOTE BAR (Home)
+       ============================ */
+    .bottom-quote-bar {
+      background: hsl(226, 72%, 11%);
+      border-top: 1px solid hsl(226, 40%, 20%);
+      padding: 2rem 2rem;
+    }
+
+    .bottom-quote-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .bottom-quote-bar p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: hsl(220, 15%, 60%);
+      text-align: center;
+    }
+
+    /* ============================
+       FOOTER
+       ============================ */
+    footer {
+      background: var(--hero-bg);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: hsl(45, 30%, 96%);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-name span {
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.75;
+      color: hsl(45, 12%, 58%);
+      max-width: 220px;
+    }
+
+    .footer-col-head {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: hsl(45, 30%, 88%);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links li a,
+    .footer-links li button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: hsl(45, 15%, 70%);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .footer-links li a:hover,
+    .footer-links li button:hover {
+      color: hsl(45, 30%, 95%);
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: hsl(45, 20%, 75%, 0.12);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-copy,
+    .footer-locations {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: hsl(45, 12%, 48%);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-disclaimer {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.66rem;
+      line-height: 1.8;
+      color: hsl(45, 10%, 40%);
+      max-width: 900px;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-download-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: hsl(45, 15%, 50%);
+      text-decoration: none;
+      border: 1px solid hsl(45, 15%, 30%);
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      display: inline-block;
+      transition: color 0.2s, border-color 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .footer-download-link:hover {
+      color: hsl(45, 30%, 70%);
+      border-color: hsl(45, 30%, 45%);
+    }
+
+    /* ============================
+       CTA SECTION
+       ============================ */
+    .cta-section {
+      background: var(--hero-bg);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 500;
+      color: hsl(220, 30%, 94%);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: hsl(220, 15%, 62%);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .cta-section .btn-group {
+      justify-content: center;
+    }
+
+    /* ============================
+       RESPONSIVE
+       ============================ */
+    @media (max-width: 1024px) {
+      .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+      .stats-3col { grid-template-columns: 1fr; }
+      .stats-3col-light-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .market-stats { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: 1fr 1fr; }
+      .premium-row { grid-template-columns: 1fr; gap: 0.5rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .market-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-bar-inner { grid-template-columns: 1fr; }
+      .market-stats { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer;">
+        Pangea Global
+        <span>Investments</span>
+      </div>
+      <ul class="nav-links">
+        <li><button onclick="showPage('home')" id="nav-home" class="active">Home</button></li>
+        <li><button onclick="showPage('whatwedo')" id="nav-whatwedo">What We Do</button></li>
+        <li><button onclick="showPage('approach')" id="nav-approach">Thesis</button></li>
+        <li><button onclick="showPage('thesis')" id="nav-thesis">Approach</button></li>
+        <li><button onclick="scrollToContact()" class="nav-inquire">Inquire</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       PAGE 1: HOME
+       ============================================================ -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-overline">Africa Financial Inclusion Platform</p>
+        <h1>
+          Capital That<br />
+          <em>Opens Doors</em><br />
+          Across Africa
+        </h1>
+        <p class="hero-body">
+          Pangea is an Africa-focused financial inclusion platform deploying structured private capital
+          into the institutions, fintechs, and entrepreneurs that are building the formal financial system
+          from the ground up.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="stat-item">
+          <div class="stat-number">$330B+</div>
+          <div class="stat-label">Unmet Credit Demand Across Africa</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3%</div>
+          <div class="stat-label">Formal Credit Penetration in Nigeria</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1,000+</div>
+          <div class="stat-label">African Fintechs in Operation — and Growing</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">0.3%</div>
+          <div class="stat-label">Of Global Private Credit Deployed in Africa</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Problem Section -->
+    <section class="section section-light" style="padding: 6rem 2rem;">
+      <div class="section-inner">
+        <div class="two-col">
+          <div>
+            <p class="section-label">01 — The Problem</p>
+            <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:500; line-height:1.2; color:var(--foreground); margin-bottom:1.5rem;">
+              The Credit Gap Is Structural.<br />Not Cyclical.
+            </h2>
+            <p class="body-text">
+              Africa has made remarkable progress in financial account ownership. Mobile money has connected
+              hundreds of millions of people to the financial system for the first time. But account ownership
+              is not the same as financial access. The real crisis — and the real opportunity — is the credit gap.
+            </p>
+            <p class="body-text">
+              African banks are constrained by short-term deposit bases, rigid collateral requirements, and
+              capital adequacy rules designed for a different kind of economy. Fintechs can reach the underserved,
+              but they need debt capital to lend at scale. Private credit is the missing infrastructure.
+            </p>
+            <div class="pull-quote">
+              <p>
+                "Financial inclusion is not the nicest thing to do with private capital in Africa.
+                It is the most commercially rational thing to do."
+              </p>
+              <cite>— The Pangea Investment Thesis, 2026</cite>
+            </div>
+          </div>
+
+          <div class="stats-cards">
+            <div class="stats-card">
+              <div class="stats-card-number">$331B</div>
+              <div class="stats-card-desc">Estimated credit gap</div>
+              <div class="stats-card-sub">across Sub-Saharan Africa</div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-card-number">54</div>
+              <div class="stats-card-desc">African nations, one thesis</div>
+              <div class="stats-card-sub">unified under financial inclusion</div>
+            </div>
+            <div class="stats-card">
+              <div class="stats-card-number">2x</div>
+              <div class="stats-card-desc">GDP growth vs. global avg.</div>
+              <div class="stats-card-sub">driven by demographic expansion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investment Strategy Section -->
+    <section class="section section-dark" style="padding:6rem 2rem;">
+      <div class="section-inner">
+        <p class="section-label">03 — Investment Strategy</p>
+        <h2>Four Sectors. One Coherent Thesis.</h2>
+        <p class="section-subtitle">
+          Financial inclusion is the trunk from which every other investment theme branches.
+        </p>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-number">01 Consumer Lending</div>
+            <p>
+              Digital lenders extending credit to underserved households and micro-entrepreneurs.
+              The front line of financial inclusion.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-number">02 SME Finance</div>
+            <p>
+              Working capital and growth financing for Africa's small businesses — the engine of
+              job creation and economic mobility.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-number">03 AgriFinance</div>
+            <p>
+              Credit solutions for smallholder farmers and agricultural value chains, unlocking
+              productivity and food security.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-number">04 Climate &amp; Energy</div>
+            <p>
+              Financing the transition to distributed energy access — solar, clean cooking,
+              sustainable infrastructure.
+            </p>
+          </div>
+        </div>
+        <div class="bottom-quote-bar" style="margin-top:3rem; border-radius:8px; padding:1.75rem 2rem;">
+          <div class="bottom-quote-bar-inner">
+            <p>
+              "The gap is structural. The capital is scarce. The returns are contractual.
+              The impact is measurable. The tailwinds are accelerating."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact & Return Section -->
+    <section class="section section-light" style="padding:6rem 2rem;">
+      <div class="section-inner">
+        <p class="section-label">04 — The Thesis</p>
+        <h2 style="font-style:italic;">Impact and Return Are the Same Trade</h2>
+        <p class="body-text" style="max-width:680px;">
+          The structural credit gap that creates impact — the absence of formal credit for underserved Africans —
+          is precisely the gap that generates premium risk-adjusted returns for lenders who can navigate it.
+          The complexity premium, the scarcity premium, and the DFI impact arbitrage all flow from the
+          same underlying market dynamic.
+        </p>
+        <div class="pull-quote" style="max-width:600px; margin-bottom:3rem;">
+          <p>"We do not trade return for impact. The thesis generates both."</p>
+        </div>
+        <div>
+          <div class="premium-row">
+            <div class="premium-row-title">Complexity Premium</div>
+            <div class="premium-row-body">
+              Operating in markets where few institutional lenders have the expertise or
+              infrastructure commands a structural yield advantage.
+            </div>
+          </div>
+          <div class="premium-row">
+            <div class="premium-row-title">Scarcity Premium</div>
+            <div class="premium-row-body">
+              Debt capital is scarce relative to the opportunity. Scarcity means terms, pricing,
+              and covenant control favor the lender.
+            </div>
+          </div>
+          <div class="premium-row">
+            <div class="premium-row-title">DFI Impact Arbitrage</div>
+            <div class="premium-row-body">
+              Development finance institutions co-invest at concessional rates alongside commercial capital,
+              directly enhancing risk-adjusted returns.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-surface" style="padding:6rem 2rem;">
+      <div class="section-inner">
+        <p class="section-label">05 — Contact</p>
+        <h2>Begin a Conversation</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>
+              Pangea Global Investments Inc. is open to institutional investors, family offices, and
+              accredited investors. We welcome inquiries from prospective LPs, DFI partners, and aligned
+              co-investors.
+            </p>
+            <div class="contact-line">
+              <span class="contact-line-label">Investor Relations</span>
+              <a href="mailto:partners@investpangea.com">partners@investpangea.com</a>
+            </div>
+            <div class="contact-line">
+              <span class="contact-line-label">General</span>
+              <a href="mailto:info@pgi.fund">info@pgi.fund</a>
+            </div>
+          </div>
+          <form onsubmit="return false;">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label>Organization</label>
+              <input type="text" placeholder="Your organization" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us about your interest..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end page-home -->
+
+
+  <!-- ============================================================
+       PAGE 2: WHAT WE DO
+       ============================================================ -->
+  <div id="page-whatwedo" class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-overline">What We Do</p>
+        <h1>
+          A Platform Built<br />
+          <em>Around One Conviction</em>
+        </h1>
+        <p class="hero-body">
+          Financial inclusion is not a charitable aspiration. It is the most structurally significant
+          economic opportunity in the world's fastest-growing continent — and private capital is the
+          missing infrastructure that unlocks it.
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Services -->
+    <section class="section section-light" style="padding:6rem 2rem;">
+      <div class="section-inner">
+        <p class="section-label">How We Work</p>
+        <h2>Our Services</h2>
+        <div class="cards-grid" style="grid-template-columns: repeat(2,1fr);">
+          <div class="card" style="background:var(--background); border:1px solid var(--border);">
+            <div class="card-number">01 Capital Deployment</div>
+            <p>
+              We channel institutional and impact capital into structured debt facilities — warehouse lines,
+              revolving credit, and term loans — for the fintechs, microfinance institutions, and SME lenders
+              that are expanding formal financial access across West Africa and beyond.
+            </p>
+          </div>
+          <div class="card" style="background:var(--background); border:1px solid var(--border);">
+            <div class="card-number">02 Ecosystem Engagement</div>
+            <p>
+              We work alongside regulators, development finance institutions, and private sector partners to
+              build the operating environment that enables financial inclusion at scale — from policy dialogue
+              to market infrastructure development.
+            </p>
+          </div>
+          <div class="card" style="background:var(--background); border:1px solid var(--border);">
+            <div class="card-number">03 Investor Access</div>
+            <p>
+              Through our investment management platform at PGI Fund, we provide institutional investors —
+              commercial, impact, and concessional — with structured access to Africa's private credit
+              opportunity with institutional-grade reporting, governance, and risk management.
+            </p>
+          </div>
+          <div class="card" style="background:var(--background); border:1px solid var(--border);">
+            <div class="card-number">04 Knowledge &amp; Insight</div>
+            <p>
+              We publish research, data, and analysis on Africa's financial inclusion landscape — helping
+              investors, policymakers, and practitioners make more informed decisions. Our cross-border lens,
+              spanning Nigeria, West Africa, and North America, is central to how we think.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem Section with 3-col stats -->
+    <section class="section section-light" style="padding:3rem 2rem 6rem;">
+      <div class="section-inner">
+        <h2>The Credit Gap Is Structural. Not Cyclical.</h2>
+        <div class="two-col" style="margin-bottom:3rem;">
+          <p class="body-text">
+            Africa has made remarkable progress in financial account ownership. Mobile money has connected
+            hundreds of millions of people to the financial system for the first time. But account ownership
+            is not the same as financial access. The real crisis — and the real opportunity — is the credit gap.
+          </p>
+          <p class="body-text">
+            African banks are constrained by short-term deposit bases, rigid collateral requirements, and
+            capital adequacy rules designed for a different kind of economy. They will not solve this problem.
+            Fintechs can reach the underserved, but they need debt capital to lend at scale. Private credit is
+            the missing infrastructure.
+          </p>
+        </div>
+
+        <!-- 3-column stats grid -->
+        <div class="stats-3col">
+          <!-- Col 1 -->
+          <div class="stats-3col-light-col">
+            <div class="stat-entry">
+              <div class="stat-entry-number">26%</div>
+              <div class="stat-entry-label">Nigerian Adults Remain Formally Unbanked</div>
+              <div class="stat-entry-source">EFInA / CBN, 2023</div>
+            </div>
+            <div class="stat-entry">
+              <div class="stat-entry-number">3%</div>
+              <div class="stat-entry-label">Formal Credit Penetration in Nigeria vs 40% CBN Target</div>
+              <div class="stat-entry-source">CBN, 2023</div>
+            </div>
+          </div>
+          <!-- Col 2 -->
+          <div class="stats-3col-light-col">
+            <div class="stat-entry">
+              <div class="stat-entry-number">$9B</div>
+              <div class="stat-entry-label">Unmet Annual SME Credit Demand — Nigeria Alone</div>
+              <div class="stat-entry-source">IFC, 2022</div>
+            </div>
+            <div class="stat-entry">
+              <div class="stat-entry-number">600M</div>
+              <div class="stat-entry-label">Africans Without Reliable Electricity — Served via Fintech-Enabled PAYG</div>
+              <div class="stat-entry-source">IEA, 2024</div>
+            </div>
+            <div class="stat-entry">
+              <div class="stat-entry-number">55%</div>
+              <div class="stat-entry-label">Of the Global Unbanked Population Are Women</div>
+              <div class="stat-entry-source">World Bank Findex, 2025</div>
+            </div>
+            <div class="stat-entry">
+              <div class="stat-entry-number">$100B</div>
+              <div class="stat-entry-label">Annual African Remittances — Cross-Border Fintech Opportunity</div>
+              <div class="stat-entry-source">World Bank, 2024</div>
+            </div>
+          </div>
+          <!-- Col 3 — Barriers (dark) -->
+          <div class="stats-3col-dark-col">
+            <p style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;">Structural Barriers</p>
+            <div class="barriers-list">
+              <div class="barrier-item">
+                <div class="barrier-num">01</div>
+                <div class="barrier-content">
+                  <h4>No Credit History</h4>
+                  <p>80%+ of African SMEs operate informally. No payslip, no tax filings, no audited accounts. Traditional credit scoring excludes them entirely.</p>
+                </div>
+              </div>
+              <div class="barrier-item">
+                <div class="barrier-num">02</div>
+                <div class="barrier-content">
+                  <h4>Collateral Deficits</h4>
+                  <p>Unclear land titles, weak movable asset registries, and inconsistent property rights make conventional collateral-backed lending structurally impractical.</p>
+                </div>
+              </div>
+              <div class="barrier-item">
+                <div class="barrier-num">03</div>
+                <div class="barrier-content">
+                  <h4>Short-Term Bank Capital</h4>
+                  <p>Nigerian banks are funded by 90-day deposits. SMEs need 12–48 month facilities. The structural mismatch makes business lending unattractive for banks.</p>
+                </div>
+              </div>
+              <div class="barrier-item">
+                <div class="barrier-num">04</div>
+                <div class="barrier-content">
+                  <h4>DFI Speed &amp; Scale</h4>
+                  <p>Development finance institutions have the mandate but not the speed or flexibility. Ticket sizes below $20M are frequently uneconomical for large DFIs to originate directly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <div class="quote-section">
+      <blockquote>
+        "Financial inclusion is not the nicest thing to do with private capital in Africa.
+        It is the most commercially rational thing to do."
+      </blockquote>
+      <cite>— The Pangea Investment Thesis, 2026</cite>
+    </div>
+
+  </div><!-- end page-whatwedo -->
+
+
+  <!-- ============================================================
+       PAGE 3: OUR APPROACH
+       ============================================================ -->
+  <div id="page-approach" class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-overline">Our Approach</p>
+        <h1>How Pangea <em>Creates Value</em></h1>
+      </div>
+    </section>
+
+    <!-- Intro Two Column -->
+    <section class="section section-dark" style="padding:5rem 2rem;">
+      <div class="section-inner">
+        <div class="two-col">
+          <div>
+            <p style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:500;font-style:italic;color:hsl(220,30%,90%);line-height:1.6;margin-bottom:1.5rem;">
+              "We do not invest in fintechs. We are the debt infrastructure behind them."
+            </p>
+          </div>
+          <div>
+            <p class="body-text">
+              The warehouse line that allows a Nigerian digital lender to grow from 5,000 to 50,000 borrowers.
+              Our return is contractual. Our impact is measurable. Our approach is institutional.
+            </p>
+            <div class="tags">
+              <span class="tag">Contractual Return</span>
+              <span class="tag">Measurable Impact</span>
+              <span class="tag">Institutional Grade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Pillars -->
+    <section class="section section-dark" style="padding:4rem 2rem 6rem;">
+      <div class="section-inner">
+        <p class="section-label">The Six Pillars</p>
+        <h2 style="margin-bottom:2.5rem;">How We Operate</h2>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-number">01</div>
+            <div class="pillar-title">Structured Private Debt</div>
+            <p class="pillar-body">
+              We deploy capital as senior secured debt — warehouse lines, revolvers, and term loans — not equity.
+              This means we sit first in the repayment waterfall, earn contractually, and have enforceable covenants
+              over borrower behaviour. Structure is our edge.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-number">02</div>
+            <div class="pillar-title">Impact by Architecture</div>
+            <p class="pillar-body">
+              Impact is embedded in our credit agreements — not reported as a post-hoc narrative. Borrowing base
+              definitions, covenant packages, and reporting requirements are all tied to inclusion metrics. Every
+              loan disbursed by every borrower is traceable to a real outcome.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-number">03</div>
+            <div class="pillar-title">Cross-Border Intelligence</div>
+            <p class="pillar-body">
+              Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment,
+              and the Canadian and international investor landscape. This dual-axis perspective — local depth and
+              global reach — is how we source, structure, and distribute deals that others cannot access.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-number">04</div>
+            <div class="pillar-title">Blended Finance Architecture</div>
+            <p class="pillar-body">
+              By aligning with DFI co-investors — IFC, FMO, Proparco, and development banks — we construct capital
+              stacks where concessional first-loss tranches absorb risk and enhance risk-adjusted returns for
+              commercial capital. Impact arbitrage is a return strategy, not a constraint.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-number">05</div>
+            <div class="pillar-title">Institutional-Grade Governance</div>
+            <p class="pillar-body">
+              Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards —
+              GIIN IRIS+ impact measurement, 2X Challenge gender lens criteria, LMA-compliant documentation, and
+              quarterly financial reporting.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-number">06</div>
+            <div class="pillar-title">Recycling &amp; Compounding</div>
+            <p class="pillar-body">
+              Short-tenor debt facilities — 12 to 36 months — allow capital to be recycled two to three times over
+              a fund life. This compounding effect amplifies impact and returns simultaneously. A $5M warehouse line
+              deployed twice generates $10M in credit access from a single allocation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2>Ready to deploy alongside us?</h2>
+      <p>
+        We work with institutional investors, family offices, and development finance institutions
+        seeking risk-adjusted exposure to Africa's private credit opportunity.
+      </p>
+      <div class="btn-group">
+        <button class="btn-gold" onclick="showPage('home'); setTimeout(scrollToContact, 100);">Investor Enquiry</button>
+        <button class="btn-outline" onclick="showPage('whatwedo');">What We Do &rarr;</button>
+      </div>
+    </section>
+
+  </div><!-- end page-approach -->
+
+
+  <!-- ============================================================
+       PAGE 4: INVESTMENT THESIS
+       ============================================================ -->
+  <div id="page-thesis" class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-overline">Investment Thesis</p>
+        <h1>Financial Inclusion Is the <em>Master Vertical</em></h1>
+      </div>
+    </section>
+
+    <!-- Core Thesis -->
+    <section class="section section-dark" style="padding:5rem 2rem;">
+      <div class="section-inner">
+        <div class="two-col">
+          <div>
+            <p style="font-family:'Lora',serif;font-style:italic;font-size:1.15rem;line-height:1.7;color:hsl(220,20%,82%);margin-bottom:1.5rem;">
+              "Every major impact and return theme in African private credit flows through the financial inclusion thesis."
+            </p>
+          </div>
+          <div>
+            <p class="body-text">
+              We do not need to be a generalist to be diversified. We need to be a specialist in the right place.
+              Africa's structural credit gap is not a temporary dislocation — it is the operating environment.
+              Our thesis is built for it.
+            </p>
+            <div class="tags">
+              <span class="tag">Specialist Focus</span>
+              <span class="tag">Structural Opportunity</span>
+              <span class="tag">Diversified Exposure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investment Verticals -->
+    <section class="section section-dark" style="padding:3rem 2rem 6rem;">
+      <div class="section-inner">
+        <p class="section-label">Investment Verticals</p>
+        <h2 style="margin-bottom:2.5rem;">Where Capital Goes</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <span class="vertical-badge badge-core">Core</span>
+            <div class="card-number" style="margin-top:0.5rem;">Fintech &amp; Digital Lending Infrastructure</div>
+            <p>
+              Warehouse lines, working capital revolvers, and term loans to fintech lenders and digital credit platforms.
+              Every $1M in debt capital enables 500–2,000 new loans to underserved borrowers. This is the engine of
+              the thesis.
+            </p>
+          </div>
+          <div class="card">
+            <span class="vertical-badge badge-crosscut">Cross-Cutting</span>
+            <div class="card-number" style="margin-top:0.5rem;">Gender Lens Investing</div>
+            <p>
+              Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion — executed
+              with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock DFI
+              concessional capital and represent a systematically underpriced segment.
+            </p>
+          </div>
+          <div class="card">
+            <span class="vertical-badge badge-adjacent">Adjacent</span>
+            <div class="card-number" style="margin-top:0.5rem;">Climate &amp; Energy Transition</div>
+            <p>
+              Pay-as-you-go solar, mini-grids, and e-mobility are delivered via mobile-money-enabled micropayments —
+              a fintech model at its core. Clean energy access and financial inclusion are the same transaction. 600 million
+              Africans without electricity represent both a climate imperative and a credit market.
+            </p>
+          </div>
+          <div class="card">
+            <span class="vertical-badge badge-adjacent">Adjacent</span>
+            <div class="card-number" style="margin-top:0.5rem;">Agricultural Finance</div>
+            <p>
+              80 million African farmers receive agricultural payments in cash. Digitising agricultural supply chains via
+              agri-fintech is the next frontier of inclusion — and a large, underserved credit market. Supply chain finance
+              facilities to agri-fintechs generate inclusion at scale through every digital payment made to a smallholder farmer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PGI Fund Section -->
+    <section class="section section-dark" style="padding:5rem 2rem; background:hsl(226,72%,11%);">
+      <div class="section-inner">
+        <div class="two-col">
+          <div>
+            <p class="section-label">The Investment Vehicle</p>
+            <h2>The Investment Vehicle: PGI Fund</h2>
+            <p class="body-text">
+              PGI Fund is Pangea's alternative investment management platform — a private credit vehicle designed
+              to give institutional investors structured, governed access to Africa's financial inclusion opportunity.
+              Built to the standards of international capital markets, anchored in Nigeria, and connected to Canadian
+              and global investor networks.
+            </p>
+            <p style="font-family:'Inter',sans-serif;font-size:0.8rem;line-height:1.7;color:hsl(220,15%,50%);margin-top:1rem;font-style:italic;">
+              PGI Fund operates as a separate investment management entity. For investment terms, fund structure,
+              and investor enquiries, please visit pgi.fund directly.
+            </p>
+          </div>
+          <div style="display:flex; align-items:flex-start; justify-content:flex-end;">
+            <div class="pgi-card">
+              <div class="pgi-domain">pgi.fund</div>
+              <div class="pgi-tags">
+                <div class="pgi-tag">Alternative Investments</div>
+                <div class="pgi-tag">Private Credit Platform</div>
+                <div class="pgi-tag">Africa Financial Inclusion</div>
+              </div>
+              <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn-gold" style="display:inline-block; text-decoration:none; font-size:0.82rem;">
+                Visit PGI Fund &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Market Section -->
+    <section class="section section-dark" style="padding:5rem 2rem 6rem; background:hsl(226,72%,13%);">
+      <div class="section-inner">
+        <p class="section-label">The Market</p>
+        <h2>Nigeria First. West Africa Next. Pan-African by Design.</h2>
+        <div style="max-width:820px; margin-bottom:2.5rem;">
+          <p class="body-text">
+            Nigeria is the largest economy and most populous nation in Africa, with 220 million people, a rapidly
+            expanding middle class, and a formal credit penetration rate of approximately 3% against a CBN target of
+            40%. This is not an emerging market story. It is a structural dislocation at continental scale.
+          </p>
+          <p class="body-text">
+            The fintech ecosystem has responded. Over 200 licensed digital lenders now operate in Nigeria, alongside
+            a growing set of microfinance banks, agri-fintechs, and PAYG energy providers. What they share is a
+            common constraint: access to structured, patient debt capital at the scale their loan books require.
+          </p>
+          <p class="body-text">
+            Pangea's strategy begins in Nigeria — where we have the deepest relationships, the strongest regulatory
+            understanding, and the most developed deal pipeline — and extends across West Africa to Ghana, Senegal, and
+            Cote d'Ivoire, and ultimately to a pan-African mandate built on replicable infrastructure and local expertise.
+          </p>
+        </div>
+        <div class="market-stats">
+          <div class="market-stat">
+            <div class="market-stat-num">$9B</div>
+            <div class="market-stat-label">Unmet SME credit demand — Nigeria alone</div>
+            <div class="market-stat-source">IFC, 2022</div>
+          </div>
+          <div class="market-stat">
+            <div class="market-stat-num">1,000+</div>
+            <div class="market-stat-label">Fintech companies operating in Africa — nearly tripled since 2020</div>
+            <div class="market-stat-source">European Investment Bank, 2024</div>
+          </div>
+          <div class="market-stat">
+            <div class="market-stat-num">$65B</div>
+            <div class="market-stat-label">Projected Africa fintech revenue by 2030 — 13x growth from today</div>
+            <div class="market-stat-source">McKinsey &amp; Company</div>
+          </div>
+          <div class="market-stat">
+            <div class="market-stat-num">475M</div>
+            <div class="market-stat-label">African mobile internet users by 2025 — expanding addressable market for our borrowers</div>
+            <div class="market-stat-source">GSMA, 2024</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2>Understand how we structure the opportunity</h2>
+      <p>
+        Our approach translates this thesis into institutional-grade credit instruments.
+      </p>
+      <div class="btn-group">
+        <button class="btn-gold" onclick="showPage('approach');">Our Approach</button>
+        <button class="btn-outline" onclick="showPage('home'); setTimeout(scrollToContact, 100);">Investor Enquiry &rarr;</button>
+      </div>
+    </section>
+
+  </div><!-- end page-thesis -->
+
+
+  <!-- ============================================================
+       FOOTER (shared)
+       ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <div class="footer-brand-name">Invest<span>Pangea</span></div>
+          <p class="footer-tagline">
+            An Africa-focused financial inclusion platform deploying structured private capital into the
+            institutions building formal financial access across the continent.
+          </p>
+        </div>
+        <!-- Platform -->
+        <div>
+          <p class="footer-col-head">Platform</p>
+          <ul class="footer-links">
+            <li><button onclick="showPage('whatwedo');">What We Do</button></li>
+            <li><button onclick="showPage('approach');">Our Approach</button></li>
+            <li><button onclick="showPage('thesis');">Investment Themes</button></li>
+            <li><button onclick="showPage('thesis');">The Market</button></li>
+          </ul>
+        </div>
+        <!-- Investment Management -->
+        <div>
+          <p class="footer-col-head">Investment Management</p>
+          <ul class="footer-links">
+            <li><a href="https://pgi.fund" target="_blank" rel="noopener">PGI Fund</a></li>
+            <li><button onclick="showPage('thesis');">Investment Strategy</button></li>
+            <li><button onclick="showPage('home'); setTimeout(scrollToContact, 100);">For Investors</button></li>
+            <li><button onclick="showPage('home'); setTimeout(scrollToContact, 100);">Investor Enquiries</button></li>
+          </ul>
+        </div>
+        <!-- Connect -->
+        <div>
+          <p class="footer-col-head">Connect</p>
+          <ul class="footer-links">
+            <li><button onclick="showPage('home'); setTimeout(scrollToContact, 100);">Contact</button></li>
+            <li><a href="mailto:hello@investpangea.com">hello@investpangea.com</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Pangea Global Investments. All rights reserved.</span>
+        <span class="footer-locations">Toronto · Nairobi · Lagos</span>
+      </div>
+
+      <p class="footer-disclaimer">
+        This website is for informational purposes only and does not constitute an offer to sell or a
+        solicitation of an offer to buy any securities or investment products. Investment in private credit
+        involves significant risks, including the risk of loss of principal. Past performance is not indicative
+        of future results. Nothing on this website should be construed as investment, legal, tax, or regulatory
+        advice. Prospective investors should conduct their own due diligence and consult independent professional
+        advisors.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT — TAB SWITCHING
+       ============================================================ -->
+  <script>
+    const pages = ['home', 'whatwedo', 'approach', 'thesis'];
+    const navIds = { home: 'nav-home', whatwedo: 'nav-whatwedo', approach: 'nav-approach', thesis: 'nav-thesis' };
+
+    function showPage(name) {
+      pages.forEach(function(p) {
+        var pageEl = document.getElementById('page-' + p);
+        var navEl = document.getElementById('nav-' + p);
+        if (p === name) {
+          pageEl.classList.add('active');
+          if (navEl) navEl.classList.add('active');
+        } else {
+          pageEl.classList.remove('active');
+          if (navEl) navEl.classList.remove('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToContact() {
+      var el = document.getElementById('contact');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+
+</body>
+</html>
