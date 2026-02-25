@@ -49,18 +49,22 @@ export default function Navigation() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-3 group"
           >
-            <div className="w-6 h-6">
-              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
-                <circle cx="12" cy="12" r="10" stroke="hsl(var(--gold))" strokeWidth="1" opacity="0.5" />
-                <path d="M2 12 C6 8, 18 16, 22 12" stroke="hsl(var(--gold))" strokeWidth="1" fill="none" />
-                <path d="M2 12 C6 16, 18 8, 22 12" stroke="hsl(var(--gold))" strokeWidth="1" fill="none" opacity="0.5" />
+            <div className="w-7 h-7">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                {/* Globe circle */}
+                <circle cx="16" cy="16" r="13" stroke="hsl(var(--gold))" strokeWidth="1.2" />
+                {/* Latitude lines */}
+                <ellipse cx="16" cy="16" rx="7" ry="13" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.6" />
+                <line x1="3" y1="16" x2="29" y2="16" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.4" />
+                <path d="M5 10 Q16 12 27 10" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
+                <path d="M5 22 Q16 20 27 22" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
               </svg>
             </div>
             <span
               className="text-lg font-medium tracking-widest text-foreground group-hover:text-primary transition-colors duration-300"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              PANGEA
+              PGI
             </span>
           </button>
 

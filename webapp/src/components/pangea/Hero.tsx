@@ -113,7 +113,7 @@ export default function Hero() {
       >
         {/* Top label */}
         <div style={fadeUp(visible.label)} className="mb-10">
-          <span className="label-mono">— Est. 2026 · Nairobi · Lagos</span>
+          <span className="label-mono">— Pangea Global Investments Inc. · Toronto · Nairobi · Lagos</span>
         </div>
 
         {/* Headline */}

@@ -8,68 +8,70 @@
 
 @layer base {
   :root {
-    /* Deep charcoal-black with warm undertone — institutional gravitas */
-    --background: 30 8% 6%;
-    --foreground: 40 15% 92%;
+    /* Deep navy — matches PGI brand identity */
+    --background: 224 47% 8%;
+    --foreground: 40 20% 94%;
 
-    --card: 30 8% 8%;
-    --card-foreground: 40 15% 92%;
+    --card: 224 40% 11%;
+    --card-foreground: 40 20% 94%;
 
-    --popover: 30 8% 8%;
-    --popover-foreground: 40 15% 92%;
+    --popover: 224 40% 11%;
+    --popover-foreground: 40 20% 94%;
 
-    /* Gold — primary accent */
-    --primary: 42 85% 58%;
-    --primary-foreground: 30 8% 6%;
+    /* Gold — PGI brand gold */
+    --primary: 43 88% 55%;
+    --primary-foreground: 224 47% 8%;
 
-    --secondary: 30 8% 12%;
-    --secondary-foreground: 40 15% 92%;
+    --secondary: 224 35% 15%;
+    --secondary-foreground: 40 20% 94%;
 
-    --muted: 30 8% 12%;
-    --muted-foreground: 40 10% 55%;
+    --muted: 224 35% 14%;
+    --muted-foreground: 220 15% 55%;
 
     /* Warm amber accent */
-    --accent: 35 90% 50%;
-    --accent-foreground: 30 8% 6%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 224 47% 8%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 30 8% 16%;
-    --input: 30 8% 16%;
-    --ring: 42 85% 58%;
+    --border: 224 30% 18%;
+    --input: 224 30% 18%;
+    --ring: 43 88% 55%;
 
     --radius: 0.25rem;
 
     /* Custom Pangea tokens */
-    --gold: 42 85% 58%;
-    --gold-dim: 42 60% 42%;
-    --gold-glow: 42 100% 70%;
+    --gold: 43 88% 55%;
+    --gold-dim: 43 65% 38%;
+    --gold-glow: 43 100% 68%;
     --sand: 40 30% 85%;
-    --deep: 30 8% 4%;
-    --surface: 30 8% 10%;
+    --deep: 224 50% 5%;
+    --surface: 224 40% 12%;
+    --navy: 224 47% 8%;
+    --navy-light: 224 40% 13%;
   }
 
   .dark {
-    --background: 30 8% 6%;
-    --foreground: 40 15% 92%;
-    --card: 30 8% 8%;
-    --card-foreground: 40 15% 92%;
-    --popover: 30 8% 8%;
-    --popover-foreground: 40 15% 92%;
-    --primary: 42 85% 58%;
-    --primary-foreground: 30 8% 6%;
-    --secondary: 30 8% 12%;
-    --secondary-foreground: 40 15% 92%;
-    --muted: 30 8% 12%;
-    --muted-foreground: 40 10% 55%;
-    --accent: 35 90% 50%;
-    --accent-foreground: 30 8% 6%;
+    --background: 224 47% 8%;
+    --foreground: 40 20% 94%;
+    --card: 224 40% 11%;
+    --card-foreground: 40 20% 94%;
+    --popover: 224 40% 11%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 43 88% 55%;
+    --primary-foreground: 224 47% 8%;
+    --secondary: 224 35% 15%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 224 35% 14%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 224 47% 8%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 30 8% 16%;
-    --input: 30 8% 16%;
-    --ring: 42 85% 58%;
+    --border: 224 30% 18%;
+    --input: 224 30% 18%;
+    --ring: 43 88% 55%;
   }
 }
 

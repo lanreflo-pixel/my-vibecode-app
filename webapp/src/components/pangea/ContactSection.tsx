@@ -15,8 +15,8 @@ type FormData = z.infer<typeof schema>;
 
 const contactLines = [
   { label: "Investor Relations", value: "partners@investpangea.com", href: "mailto:partners@investpangea.com" },
-  { label: "General", value: "support@investpangea.com", href: "mailto:support@investpangea.com" },
-  { label: "Principal", value: "charles@investpangea.com", href: "mailto:charles@investpangea.com" },
+  { label: "General", value: "info@pgi.fund", href: "mailto:info@pgi.fund" },
+  { label: "Managing Partner", value: "charles@pgi.fund", href: "mailto:charles@pgi.fund" },
 ];
 
 const fieldStyle = {
@@ -113,12 +113,32 @@ export default function ContactSection() {
                 letterSpacing: "0.02em",
                 lineHeight: 1.8,
               }}
-              className="text-muted-foreground mb-12 max-w-sm"
+              className="text-muted-foreground mb-8 max-w-sm"
             >
-              Pangea Global Investment Fund is open to institutional investors, family offices,
+              Pangea Global Investments Inc. is open to institutional investors, family offices,
               and accredited investors. We welcome inquiries from prospective LPs, DFI partners,
               and aligned co-investors.
             </p>
+
+            {/* Managing Partner card */}
+            <div
+              style={{
+                ...fadeUp(leftInView, 320),
+                borderLeft: "2px solid hsl(var(--gold) / 0.5)",
+                paddingLeft: "1rem",
+                marginBottom: "2rem",
+              }}
+            >
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500 }} className="text-foreground">
+                Charles 'F. Sanda
+              </p>
+              <p style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.12em" }} className="text-primary mt-0.5">
+                MANAGING PARTNER · PGI FUND I
+              </p>
+              <p style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.6rem", letterSpacing: "0.05em", marginTop: "0.5rem" }} className="text-muted-foreground">
+                1609-576 Front Street West<br />Toronto, Ontario, M5V 0P8
+              </p>
+            </div>
 
             <div style={fadeUp(leftInView, 380)} className="space-y-4">
               {contactLines.map((line) => (

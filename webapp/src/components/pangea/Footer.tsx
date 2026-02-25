@@ -26,11 +26,13 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
           {/* Left — logo + copyright */}
           <div className="flex items-center gap-3">
-            <div className="w-5 h-5 flex-shrink-0">
-              <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
-                <circle cx="12" cy="12" r="10" stroke="hsl(var(--gold))" strokeWidth="1" opacity="0.5" />
-                <path d="M2 12 C6 8, 18 16, 22 12" stroke="hsl(var(--gold))" strokeWidth="1" fill="none" />
-                <path d="M2 12 C6 16, 18 8, 22 12" stroke="hsl(var(--gold))" strokeWidth="1" fill="none" opacity="0.5" />
+            <div className="w-7 h-7 flex-shrink-0">
+              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+                <circle cx="16" cy="16" r="13" stroke="hsl(var(--gold))" strokeWidth="1.2" />
+                <ellipse cx="16" cy="16" rx="7" ry="13" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.6" />
+                <line x1="3" y1="16" x2="29" y2="16" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.4" />
+                <path d="M5 10 Q16 12 27 10" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
+                <path d="M5 22 Q16 20 27 22" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
               </svg>
             </div>
             <div>
@@ -38,13 +40,19 @@ export default function Footer() {
                 className="text-foreground tracking-widest"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500 }}
               >
-                PANGEA
+                PGI
               </span>
               <p
                 className="text-muted-foreground"
-                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.58rem", letterSpacing: "0.12em", marginTop: "0.15rem" }}
+                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.55rem", letterSpacing: "0.1em", marginTop: "0.15rem" }}
               >
-                © 2026 Pangea Global Investment Fund
+                © 2026 Pangea Global Investments Inc.
+              </p>
+              <p
+                className="text-muted-foreground"
+                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.52rem", letterSpacing: "0.06em", marginTop: "0.1rem", opacity: 0.6 }}
+              >
+                Toronto · Nairobi · Lagos
               </p>
             </div>
           </div>
@@ -72,11 +80,20 @@ export default function Footer() {
               partners@investpangea.com
             </a>
             <a
-              href="mailto:charles@investpangea.com"
+              href="mailto:charles@pgi.fund"
               className="text-muted-foreground hover:text-primary transition-colors duration-200"
               style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.06em" }}
             >
-              charles@investpangea.com
+              charles@pgi.fund
+            </a>
+            <a
+              href="https://pgi.fund"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors duration-200"
+              style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.06em" }}
+            >
+              pgi.fund
             </a>
           </div>
         </div>
