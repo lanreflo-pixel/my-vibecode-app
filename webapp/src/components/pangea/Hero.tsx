@@ -1,44 +1,54 @@
 import { useState, useEffect } from "react";
 
+const stats = [
+  { value: "$330B+", label: "Unmet Credit Demand Across Africa" },
+  { value: "3%", label: "Formal Credit Penetration in Nigeria" },
+  { value: "1,000+", label: "African Fintechs in Operation — and Growing" },
+  { value: "0.3%", label: "Of Global Private Credit Deployed in Africa" },
+];
+
 export default function Hero() {
   const [visible, setVisible] = useState({
     label: false,
     line1: false,
     line2: false,
+    line3: false,
     sub: false,
     ctas: false,
-    stat: false,
+    stats: false,
   });
 
   useEffect(() => {
     const timers = [
       setTimeout(() => setVisible((v) => ({ ...v, label: true })), 200),
-      setTimeout(() => setVisible((v) => ({ ...v, line1: true })), 500),
-      setTimeout(() => setVisible((v) => ({ ...v, line2: true })), 750),
+      setTimeout(() => setVisible((v) => ({ ...v, line1: true })), 450),
+      setTimeout(() => setVisible((v) => ({ ...v, line2: true })), 650),
+      setTimeout(() => setVisible((v) => ({ ...v, line3: true })), 850),
       setTimeout(() => setVisible((v) => ({ ...v, sub: true })), 1050),
-      setTimeout(() => setVisible((v) => ({ ...v, ctas: true })), 1300),
-      setTimeout(() => setVisible((v) => ({ ...v, stat: true })), 1600),
+      setTimeout(() => setVisible((v) => ({ ...v, ctas: true })), 1250),
+      setTimeout(() => setVisible((v) => ({ ...v, stats: true })), 1500),
     ];
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const fadeUp = (show: boolean) => ({
+  const fadeUp = (show: boolean, delay = 0) => ({
     opacity: show ? 1 : 0,
-    transform: show ? "translateY(0)" : "translateY(28px)",
-    transition: "opacity 0.85s ease, transform 0.85s ease",
+    transform: show ? "translateY(0)" : "translateY(24px)",
+    transition: `opacity 0.8s ease ${delay}ms, transform 0.8s ease ${delay}ms`,
   });
 
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+      className="relative overflow-hidden"
       style={{ background: "hsl(var(--hero-bg))" }}
       aria-label="Hero"
     >
-      {/* Subtle texture overlay */}
+      {/* Background radial glows */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 20% 50%, hsl(158 55% 28% / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(158 60% 10% / 0.5) 0%, transparent 50%)",
+          background:
+            "radial-gradient(ellipse at 20% 50%, hsl(158 55% 28% / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(158 60% 10% / 0.5) 0%, transparent 50%)",
           zIndex: 0,
         }}
       />
@@ -55,15 +65,14 @@ export default function Hero() {
           className="animate-map-pulse"
           style={{
             position: "absolute",
-            right: "5%",
-            top: "50%",
+            right: "3%",
+            top: "45%",
             transform: "translateY(-50%)",
-            width: "clamp(220px, 28vw, 380px)",
+            width: "clamp(200px, 26vw, 360px)",
             height: "auto",
             opacity: 0.18,
           }}
         >
-          {/* Main continent fill — very subtle */}
           <path
             d="M120 20 C100 18, 80 22, 65 30 C50 38, 40 52, 35 68 C28 88, 25 110, 20 130
                C15 152, 10 172, 12 192 C14 212, 22 228, 18 248 C14 268, 8 285, 14 305
@@ -76,7 +85,6 @@ export default function Hero() {
             fill="hsl(45 30% 95%)"
             opacity="0.06"
           />
-          {/* Continent outline */}
           <path
             d="M120 20 C100 18, 80 22, 65 30 C50 38, 40 52, 35 68 C28 88, 25 110, 20 130
                C15 152, 10 172, 12 192 C14 212, 22 228, 18 248 C14 268, 8 285, 14 305
@@ -90,7 +98,6 @@ export default function Hero() {
             strokeWidth="1.4"
             fill="none"
           />
-          {/* Horn of Africa */}
           <path
             d="M290 178 C300 172, 318 168, 326 162 C318 170, 310 180, 298 188"
             stroke="hsl(45 30% 95%)"
@@ -98,7 +105,6 @@ export default function Hero() {
             fill="none"
             opacity="0.7"
           />
-          {/* Southern tip */}
           <path
             d="M170 490 C172 502, 176 510, 180 516 C184 510, 188 502, 190 490"
             stroke="hsl(45 30% 95%)"
@@ -106,219 +112,178 @@ export default function Hero() {
             fill="none"
             opacity="0.6"
           />
-          {/* Latitude grid lines */}
           <line x1="20" y1="200" x2="310" y2="200" stroke="hsl(45 30% 95%)" strokeWidth="0.3" opacity="0.15" strokeDasharray="4 8" />
           <line x1="30" y1="300" x2="318" y2="300" stroke="hsl(45 30% 95%)" strokeWidth="0.3" opacity="0.15" strokeDasharray="4 8" />
-          {/* City pulse dots */}
           <circle cx="155" cy="225" r="2.5" fill="hsl(var(--gold))" opacity="0.8" />
           <circle cx="218" cy="260" r="2" fill="hsl(var(--gold))" opacity="0.65" />
           <circle cx="142" cy="310" r="2" fill="hsl(var(--gold))" opacity="0.55" />
         </svg>
       </div>
 
-      {/* Content */}
+      {/* Main content */}
       <div
         className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full"
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          paddingTop: "96px",
-          paddingBottom: "96px",
-        }}
+        style={{ paddingTop: "120px", paddingBottom: "72px" }}
       >
-        {/* Location label */}
-        <div style={fadeUp(visible.label)} className="mb-10">
-          <div className="flex items-center gap-3">
-            <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
-            <span
-              className="label-overline"
-              style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em" }}
-            >
-              Toronto · Nairobi · Lagos
-            </span>
-          </div>
+        {/* Tagline */}
+        <div style={fadeUp(visible.label)} className="flex items-center gap-3 mb-10">
+          <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
+          <span
+            className="label-overline"
+            style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}
+          >
+            Africa Financial Inclusion Platform
+          </span>
         </div>
 
         {/* Headline */}
-        <div className="mb-8 max-w-3xl">
+        <div className="mb-8 max-w-2xl">
           <h1
             style={{
               fontFamily: "'Playfair Display', serif",
               fontWeight: 400,
-              fontSize: "clamp(2.6rem, 6vw, 5.5rem)",
+              fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
               letterSpacing: "-0.01em",
               lineHeight: 1.08,
               color: "hsl(45 30% 96%)",
             }}
           >
-            <span
-              className="block"
-              style={fadeUp(visible.line1)}
-            >
-              A Platform Built
-            </span>
+            <span className="block" style={fadeUp(visible.line1)}>Capital That</span>
             <span
               className="block italic"
-              style={{
-                ...fadeUp(visible.line2),
-                color: "hsl(45 55% 88%)",
-              }}
+              style={{ ...fadeUp(visible.line2), color: "hsl(var(--gold))" }}
             >
-              Around One Conviction
+              Opens Doors
             </span>
+            <span className="block" style={fadeUp(visible.line3)}>Across Africa</span>
           </h1>
         </div>
 
-        {/* Green rule divider */}
-        <div
-          style={{
-            ...fadeUp(visible.sub),
-            width: "2.5rem",
-            height: "2px",
-            background: "hsl(var(--gold) / 0.6)",
-            marginBottom: "1.5rem",
-          }}
-        />
-
         {/* Subtitle */}
-        <div style={fadeUp(visible.sub)} className="mb-12">
+        <div style={fadeUp(visible.sub)} className="mb-10">
           <p
             style={{
               fontFamily: "'Inter', sans-serif",
-              fontSize: "clamp(0.9rem, 1.4vw, 1.05rem)",
+              fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
               fontWeight: 300,
-              lineHeight: 1.65,
-              maxWidth: "480px",
-              color: "hsl(45 20% 75%)",
-              letterSpacing: "0.01em",
+              lineHeight: 1.72,
+              maxWidth: "500px",
+              color: "hsl(45 15% 72%)",
+              letterSpacing: "0.005em",
             }}
           >
-            Private credit as infrastructure for Africa's financial inclusion.
+            Pangea is an Africa-focused financial inclusion platform deploying structured private capital
+            into the institutions, fintechs, and entrepreneurs that are building the formal financial system
+            from the ground up.
           </p>
         </div>
 
         {/* CTAs */}
         <div
           style={fadeUp(visible.ctas)}
-          className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start"
+          className="flex flex-col sm:flex-row gap-4 sm:gap-4 items-start"
         >
-          {/* Primary CTA — solid light */}
           <button
             onClick={() => {
               const el = document.getElementById("thesis");
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
-            className="px-7 py-3.5 text-foreground font-medium text-sm tracking-wide hover:bg-white/90 transition-colors duration-300 rounded-sm"
+            className="px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 rounded-sm"
             style={{
               fontFamily: "'Inter', sans-serif",
-              background: "hsl(45 30% 96%)",
-              letterSpacing: "0.03em",
+              background: "hsl(var(--gold))",
+              color: "hsl(45 20% 12%)",
+              letterSpacing: "0.04em",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold-light))";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold))";
             }}
           >
-            Explore the Thesis
+            Our Platform
           </button>
 
-          {/* Secondary CTA — ghost outlined */}
           <button
             onClick={() => {
               const el = document.getElementById("contact");
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
-            className="px-7 py-3.5 text-sm font-medium tracking-wide transition-colors duration-300 rounded-sm flex items-center gap-2.5 group"
+            className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
             style={{
               fontFamily: "'Inter', sans-serif",
-              border: "1.5px solid hsl(45 20% 75% / 0.45)",
+              border: "1.5px solid hsl(45 20% 75% / 0.4)",
               color: "hsl(45 20% 82%)",
-              letterSpacing: "0.03em",
+              letterSpacing: "0.04em",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.75)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.7)";
               (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.45)";
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.4)";
               (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)";
             }}
           >
-            Request Information
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
+            PGI Fund
+            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </button>
         </div>
       </div>
 
-      {/* Floating stat card */}
+      {/* Stats bar */}
       <div
+        className="relative z-10"
         style={{
-          ...fadeUp(visible.stat),
-          position: "absolute",
-          bottom: "clamp(3rem, 6vw, 5rem)",
-          right: "clamp(1.5rem, 5vw, 4.5rem)",
-          zIndex: 10,
+          borderTop: "1px solid hsl(45 20% 75% / 0.15)",
+          background: "hsl(158 50% 13% / 0.7)",
+          backdropFilter: "blur(8px)",
         }}
       >
         <div
-          style={{
-            background: "hsl(158 50% 14% / 0.75)",
-            border: "1px solid hsl(45 20% 75% / 0.2)",
-            backdropFilter: "blur(12px)",
-            padding: "1.25rem 1.5rem",
-            minWidth: "190px",
-          }}
+          className="max-w-7xl mx-auto px-6 md:px-12"
+          style={fadeUp(visible.stats)}
         >
-          <p
-            className="label-overline mb-2"
-            style={{ color: "hsl(var(--gold) / 0.8)", fontSize: "0.58rem", letterSpacing: "0.18em" }}
-          >
-            Sub-Saharan Africa
-          </p>
-          <p
-            style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "2rem",
-              fontWeight: 400,
-              lineHeight: 1.1,
-              color: "hsl(45 30% 96%)",
-            }}
-          >
-            $331B
-          </p>
-          <p
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.06em",
-              color: "hsl(45 15% 65%)",
-              marginTop: "0.35rem",
-            }}
-          >
-            estimated credit gap
-          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.value}
+                className="py-7 pr-8"
+                style={{
+                  borderRight: i < stats.length - 1 ? "1px solid hsl(45 20% 75% / 0.12)" : "none",
+                  paddingLeft: i === 0 ? "0" : "2rem",
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
+                    fontWeight: 400,
+                    color: "hsl(45 30% 95%)",
+                    lineHeight: 1.1,
+                    marginBottom: "0.35rem",
+                  }}
+                >
+                  {stat.value}
+                </p>
+                <p
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "0.68rem",
+                    fontWeight: 400,
+                    color: "hsl(45 12% 58%)",
+                    lineHeight: 1.5,
+                    letterSpacing: "0.01em",
+                  }}
+                >
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-
-      {/* Bottom gradient fade to page background */}
-      <div
-        className="absolute bottom-0 left-0 right-0 pointer-events-none"
-        style={{
-          height: "120px",
-          background: "linear-gradient(to bottom, transparent, hsl(var(--hero-bg)) 80%)",
-          zIndex: 2,
-        }}
-      />
-
-      {/* Bottom rule */}
-      <div
-        className="absolute bottom-0 left-0 right-0"
-        style={{
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, hsl(45 20% 75% / 0.15), hsl(var(--gold) / 0.2), hsl(45 20% 75% / 0.15), transparent)",
-          zIndex: 3,
-        }}
-      />
     </section>
   );
 }
