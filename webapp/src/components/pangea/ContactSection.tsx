@@ -19,29 +19,30 @@ const contactLines = [
   { label: "Managing Partner", value: "charles@pgi.fund", href: "mailto:charles@pgi.fund" },
 ];
 
-const fieldStyle = {
-  background: "transparent",
-  border: "none",
-  borderBottom: "1px solid hsl(var(--border))",
-  borderRadius: 0,
-  fontFamily: "'DM Mono', monospace",
-  fontSize: "0.8rem",
-  letterSpacing: "0.04em",
-  color: "hsl(var(--foreground))",
-  padding: "0.6rem 0",
+const inputBase: React.CSSProperties = {
+  display: "block",
   width: "100%",
+  padding: "0.7rem 0.875rem",
+  fontFamily: "'Inter', sans-serif",
+  fontSize: "0.875rem",
+  lineHeight: 1.5,
+  color: "hsl(var(--foreground))",
+  background: "hsl(var(--card))",
+  border: "1px solid hsl(var(--border))",
+  borderRadius: "0.375rem",
   outline: "none",
-  transition: "border-color 0.2s ease",
+  transition: "border-color 0.2s ease, box-shadow 0.2s ease",
 };
 
-const labelStyle: React.CSSProperties = {
-  fontFamily: "'DM Mono', monospace",
-  fontSize: "0.6rem",
-  letterSpacing: "0.2em",
+const labelBase: React.CSSProperties = {
+  display: "block",
+  fontFamily: "'Inter', sans-serif",
+  fontSize: "0.72rem",
+  fontWeight: 600,
+  letterSpacing: "0.1em",
   textTransform: "uppercase",
   color: "hsl(var(--muted-foreground))",
-  display: "block",
-  marginBottom: "0.4rem",
+  marginBottom: "0.5rem",
 };
 
 export default function ContactSection() {
@@ -62,45 +63,57 @@ export default function ContactSection() {
 
   const fadeUp = (show: boolean, delayMs = 0) => ({
     opacity: show ? 1 : 0,
-    transform: show ? "translateY(0)" : "translateY(32px)",
-    transition: `opacity 0.9s ease ${delayMs}ms, transform 0.9s ease ${delayMs}ms`,
+    transform: show ? "translateY(0)" : "translateY(28px)",
+    transition: `opacity 0.8s ease ${delayMs}ms, transform 0.8s ease ${delayMs}ms`,
   });
+
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    e.currentTarget.style.borderColor = "hsl(var(--primary))";
+    e.currentTarget.style.boxShadow = "0 0 0 3px hsl(var(--primary) / 0.1)";
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    e.currentTarget.style.borderColor = "hsl(var(--border))";
+    e.currentTarget.style.boxShadow = "none";
+  };
 
   return (
     <section
       id="contact"
       className="relative py-24 md:py-36 overflow-hidden"
-      style={{ background: "hsl(var(--deep))" }}
+      style={{ background: "hsl(var(--surface))" }}
     >
-      {/* Top rule */}
+      {/* Top border */}
       <div
         className="absolute top-0 left-0 right-0"
-        style={{
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent)",
-        }}
+        style={{ height: "1px", background: "hsl(var(--border))" }}
       />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Left — info */}
+
+          {/* Left column — info */}
           <div ref={leftRef as React.RefObject<HTMLDivElement>}>
-            <div style={fadeUp(leftInView, 0)} className="mb-6">
-              <span className="label-mono">05 — Contact</span>
+
+            <div style={fadeUp(leftInView, 0)} className="mb-5">
+              <span className="label-overline">05 — Contact</span>
             </div>
-            <div style={fadeUp(leftInView, 80)}>
-              <div className="gold-rule mb-6" />
+
+            <div style={fadeUp(leftInView, 80)} className="mb-7">
+              <div className="green-rule" />
             </div>
+
             <h2
               style={{
                 ...fadeUp(leftInView, 160),
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Playfair Display', serif",
                 fontWeight: 400,
-                fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                fontSize: "clamp(2rem, 4vw, 3rem)",
                 lineHeight: 1.1,
                 letterSpacing: "-0.01em",
+                color: "hsl(var(--foreground))",
               }}
-              className="text-foreground mb-6"
+              className="mb-6"
             >
               Begin a Conversation
             </h2>
@@ -108,210 +121,324 @@ export default function ContactSection() {
             <p
               style={{
                 ...fadeUp(leftInView, 260),
-                fontFamily: "'DM Mono', monospace",
-                fontSize: "0.78rem",
-                letterSpacing: "0.02em",
-                lineHeight: 1.8,
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.9rem",
+                lineHeight: 1.85,
+                color: "hsl(var(--muted-foreground))",
               }}
-              className="text-muted-foreground mb-8 max-w-sm"
+              className="mb-10 max-w-sm"
             >
               Pangea Global Investments Inc. is open to institutional investors, family offices,
               and accredited investors. We welcome inquiries from prospective LPs, DFI partners,
               and aligned co-investors.
             </p>
 
-            {/* Managing Partner card */}
+            {/* Managing partner card */}
             <div
               style={{
                 ...fadeUp(leftInView, 320),
-                borderLeft: "2px solid hsl(var(--gold) / 0.5)",
-                paddingLeft: "1rem",
+                background: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
+                borderLeft: "3px solid hsl(var(--primary))",
+                borderRadius: "0.375rem",
+                padding: "1.25rem 1.5rem",
                 marginBottom: "2rem",
               }}
             >
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500 }} className="text-foreground">
+              <p
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 500,
+                  fontSize: "1.05rem",
+                  color: "hsl(var(--foreground))",
+                  marginBottom: "0.25rem",
+                }}
+              >
                 Charles 'F. Sanda
               </p>
-              <p style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.12em" }} className="text-primary mt-0.5">
-                MANAGING PARTNER · PGI FUND I
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.68rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "hsl(var(--primary))",
+                  marginBottom: "0.6rem",
+                }}
+              >
+                Managing Partner · PGI Fund I
               </p>
-              <p style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.6rem", letterSpacing: "0.05em", marginTop: "0.5rem" }} className="text-muted-foreground">
-                1609-576 Front Street West<br />Toronto, Ontario, M5V 0P8
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.8rem",
+                  lineHeight: 1.65,
+                  color: "hsl(var(--muted-foreground))",
+                }}
+              >
+                1609–576 Front Street West<br />
+                Toronto, Ontario, M5V 0P8
               </p>
             </div>
 
-            <div style={fadeUp(leftInView, 380)} className="space-y-4">
+            {/* Contact lines */}
+            <div style={fadeUp(leftInView, 380)} className="space-y-3">
               {contactLines.map((line) => (
-                <div key={line.label} className="flex items-start gap-3">
+                <div
+                  key={line.label}
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "0.75rem",
+                    padding: "0.6rem 0",
+                    borderBottom: "1px solid hsl(var(--border))",
+                  }}
+                >
                   <span
-                    className="text-primary flex-shrink-0 mt-px"
-                    style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.8rem" }}
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.7rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "hsl(var(--muted-foreground))",
+                      minWidth: "9rem",
+                      flexShrink: 0,
+                    }}
                   >
-                    —
+                    {line.label}
                   </span>
-                  <div>
-                    <span
-                      className="text-muted-foreground"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.15em" }}
-                    >
-                      {line.label}:{" "}
-                    </span>
-                    <a
-                      href={line.href}
-                      className="text-foreground hover:text-primary transition-colors duration-200"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.04em" }}
-                    >
-                      {line.value}
-                    </a>
-                  </div>
+                  <a
+                    href={line.href}
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.875rem",
+                      color: "hsl(var(--foreground))",
+                      textDecoration: "none",
+                      transition: "color 0.2s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--primary))";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--foreground))";
+                    }}
+                  >
+                    {line.value}
+                  </a>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right — form */}
-          <div ref={rightRef as React.RefObject<HTMLDivElement>} style={fadeUp(rightInView, 200)}>
+          {/* Right column — form */}
+          <div
+            ref={rightRef as React.RefObject<HTMLDivElement>}
+            style={fadeUp(rightInView, 180)}
+          >
             {submitted ? (
               <div
-                className="flex flex-col items-start justify-center h-full min-h-[380px] border border-primary/30 bg-primary/5 px-10 py-12"
+                style={{
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderTop: "3px solid hsl(var(--primary))",
+                  borderRadius: "0.5rem",
+                  padding: "3rem 2.5rem",
+                  minHeight: "380px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                }}
               >
-                <div className="gold-rule mb-6" />
+                <div className="green-rule mb-6" />
                 <p
-                  className="text-foreground"
+                  className="pull-quote"
                   style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontWeight: 400,
-                    fontStyle: "italic",
-                    fontSize: "1.8rem",
-                    lineHeight: 1.3,
+                    fontSize: "2rem",
+                    lineHeight: 1.2,
+                    color: "hsl(var(--foreground))",
+                    marginBottom: "0.75rem",
                   }}
                 >
                   Thank you.
                 </p>
                 <p
-                  className="text-muted-foreground mt-3"
-                  style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.08em" }}
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "0.875rem",
+                    color: "hsl(var(--muted-foreground))",
+                  }}
                 >
-                  We will be in touch.
+                  We will be in touch shortly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-8" noValidate>
-                {/* Name */}
-                <div>
-                  <label style={labelStyle}>Name</label>
-                  <input
-                    {...register("name")}
-                    type="text"
-                    placeholder="Your full name"
-                    style={fieldStyle}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--gold))";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--border))";
-                    }}
-                  />
-                  {errors.name ? (
-                    <p
-                      className="text-destructive mt-1"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.05em" }}
-                    >
-                      {errors.name.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                {/* Organization */}
-                <div>
-                  <label style={labelStyle}>Organization</label>
-                  <input
-                    {...register("organization")}
-                    type="text"
-                    placeholder="Firm or institution"
-                    style={fieldStyle}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--gold))";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--border))";
-                    }}
-                  />
-                  {errors.organization ? (
-                    <p
-                      className="text-destructive mt-1"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.05em" }}
-                    >
-                      {errors.organization.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label style={labelStyle}>Email</label>
-                  <input
-                    {...register("email")}
-                    type="email"
-                    placeholder="your@email.com"
-                    style={fieldStyle}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--gold))";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--border))";
-                    }}
-                  />
-                  {errors.email ? (
-                    <p
-                      className="text-destructive mt-1"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.05em" }}
-                    >
-                      {errors.email.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label style={labelStyle}>Message</label>
-                  <textarea
-                    {...register("message")}
-                    rows={4}
-                    placeholder="Tell us about your interest or inquiry..."
-                    style={{
-                      ...fieldStyle,
-                      borderBottom: "1px solid hsl(var(--border))",
-                      resize: "none",
-                      paddingTop: "0.5rem",
-                    }}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--gold))";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderBottomColor = "hsl(var(--border))";
-                    }}
-                  />
-                  {errors.message ? (
-                    <p
-                      className="text-destructive mt-1"
-                      style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", letterSpacing: "0.05em" }}
-                    >
-                      {errors.message.message}
-                    </p>
-                  ) : null}
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-primary text-primary-foreground py-4 uppercase tracking-widest text-xs hover:bg-accent transition-colors duration-300 disabled:opacity-60"
-                  style={{ fontFamily: "'DM Mono', monospace" }}
+              <div
+                style={{
+                  background: "hsl(var(--card))",
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: "0.5rem",
+                  padding: "2.5rem",
+                }}
+              >
+                <h3
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontWeight: 400,
+                    fontSize: "1.35rem",
+                    color: "hsl(var(--foreground))",
+                    marginBottom: "1.75rem",
+                    paddingBottom: "1.25rem",
+                    borderBottom: "1px solid hsl(var(--border))",
+                  }}
                 >
-                  {isSubmitting ? "Sending..." : "Submit Inquiry"}
-                </button>
-              </form>
+                  Investor Inquiry
+                </h3>
+
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+                  {/* Name */}
+                  <div>
+                    <label style={labelBase}>Full Name</label>
+                    <input
+                      {...register("name")}
+                      type="text"
+                      placeholder="Your full name"
+                      style={inputBase}
+                      onFocus={handleFocus}
+                      onBlur={handleBlur}
+                    />
+                    {errors.name ? (
+                      <p
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.75rem",
+                          color: "hsl(0 84% 60%)",
+                          marginTop: "0.35rem",
+                        }}
+                      >
+                        {errors.name.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Organization */}
+                  <div>
+                    <label style={labelBase}>Organization</label>
+                    <input
+                      {...register("organization")}
+                      type="text"
+                      placeholder="Firm or institution"
+                      style={inputBase}
+                      onFocus={handleFocus}
+                      onBlur={handleBlur}
+                    />
+                    {errors.organization ? (
+                      <p
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.75rem",
+                          color: "hsl(0 84% 60%)",
+                          marginTop: "0.35rem",
+                        }}
+                      >
+                        {errors.organization.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <label style={labelBase}>Email Address</label>
+                    <input
+                      {...register("email")}
+                      type="email"
+                      placeholder="your@email.com"
+                      style={inputBase}
+                      onFocus={handleFocus}
+                      onBlur={handleBlur}
+                    />
+                    {errors.email ? (
+                      <p
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.75rem",
+                          color: "hsl(0 84% 60%)",
+                          marginTop: "0.35rem",
+                        }}
+                      >
+                        {errors.email.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <label style={labelBase}>Message</label>
+                    <textarea
+                      {...register("message")}
+                      rows={4}
+                      placeholder="Tell us about your interest or inquiry..."
+                      style={{
+                        ...inputBase,
+                        resize: "none",
+                        paddingTop: "0.75rem",
+                      }}
+                      onFocus={handleFocus}
+                      onBlur={handleBlur}
+                    />
+                    {errors.message ? (
+                      <p
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.75rem",
+                          color: "hsl(0 84% 60%)",
+                          marginTop: "0.35rem",
+                        }}
+                      >
+                        {errors.message.message}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Submit */}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    style={{
+                      width: "100%",
+                      padding: "0.875rem 1.5rem",
+                      background: isSubmitting
+                        ? "hsl(var(--primary) / 0.7)"
+                        : "hsl(var(--primary))",
+                      color: "hsl(var(--primary-foreground))",
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      border: "none",
+                      borderRadius: "0.375rem",
+                      cursor: isSubmitting ? "not-allowed" : "pointer",
+                      transition: "background 0.2s ease, transform 0.1s ease",
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isSubmitting) {
+                        (e.currentTarget as HTMLButtonElement).style.background =
+                          "hsl(var(--green-deep))";
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isSubmitting) {
+                        (e.currentTarget as HTMLButtonElement).style.background =
+                          "hsl(var(--primary))";
+                      }
+                    }}
+                  >
+                    {isSubmitting ? "Sending..." : "Submit Inquiry"}
+                  </button>
+                </form>
+              </div>
             )}
           </div>
         </div>

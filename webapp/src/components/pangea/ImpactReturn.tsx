@@ -25,131 +25,176 @@ export default function ImpactReturn() {
 
   const fadeUp = (show: boolean, delayMs = 0) => ({
     opacity: show ? 1 : 0,
-    transform: show ? "translateY(0)" : "translateY(32px)",
-    transition: `opacity 0.9s ease ${delayMs}ms, transform 0.9s ease ${delayMs}ms`,
+    transform: show ? "translateY(0)" : "translateY(28px)",
+    transition: `opacity 0.8s ease ${delayMs}ms, transform 0.8s ease ${delayMs}ms`,
   });
 
   return (
     <section
-      className="relative py-24 md:py-36 bg-background overflow-hidden"
+      className="relative py-24 md:py-36 overflow-hidden"
+      style={{ background: "hsl(var(--background))" }}
       aria-labelledby="impact-return-heading"
     >
-      {/* Top rule */}
+      {/* Top border */}
       <div
         className="absolute top-0 left-0 right-0"
-        style={{
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, hsl(var(--border)), transparent)",
-        }}
-      />
-
-      {/* Decorative background glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse at 30% 60%, hsl(var(--gold) / 0.04) 0%, transparent 60%)",
-        }}
+        style={{ height: "1px", background: "hsl(var(--border))" }}
       />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Section label + headline */}
+
+        {/* Section label + large italic heading */}
         <div
           ref={headerRef as React.RefObject<HTMLDivElement>}
-          className="max-w-4xl mb-14 md:mb-20"
+          className="max-w-4xl mb-16 md:mb-20"
         >
-          <div style={fadeUp(headerInView, 0)} className="mb-6">
-            <span className="label-mono">04 — The Thesis</span>
+          <div style={fadeUp(headerInView, 0)} className="mb-5">
+            <span className="label-overline">04 — The Thesis</span>
           </div>
-          <div style={fadeUp(headerInView, 80)}>
-            <div className="gold-rule mb-6" />
+
+          <div style={fadeUp(headerInView, 80)} className="mb-7">
+            <div className="green-rule" />
           </div>
+
           <h2
             id="impact-return-heading"
             style={{
               ...fadeUp(headerInView, 160),
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Playfair Display', serif",
               fontWeight: 400,
               fontStyle: "italic",
-              fontSize: "clamp(2.2rem, 5vw, 4.5rem)",
-              lineHeight: 1.05,
+              fontSize: "clamp(2.2rem, 5vw, 4.25rem)",
+              lineHeight: 1.08,
               letterSpacing: "-0.015em",
+              color: "hsl(var(--foreground))",
             }}
-            className="text-foreground"
           >
             Impact and Return{" "}
-            <span className="text-gold-shimmer not-italic">Are the Same Trade</span>
+            <span
+              style={{
+                fontStyle: "normal",
+                color: "hsl(var(--primary))",
+              }}
+            >
+              Are the Same Trade
+            </span>
           </h2>
         </div>
 
-        {/* Body text + emphasized line */}
+        {/* Body text + pull quote side-by-side */}
         <div
           ref={bodyRef as React.RefObject<HTMLDivElement>}
           className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-20"
         >
           <div style={fadeUp(bodyInView, 0)}>
             <p
-              className="text-muted-foreground leading-relaxed mb-6"
-              style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.8rem", letterSpacing: "0.02em" }}
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.9rem",
+                lineHeight: 1.85,
+                color: "hsl(var(--muted-foreground))",
+              }}
             >
-              The structural credit gap that creates impact — the absence of formal credit for underserved
-              Africans — is precisely the gap that generates premium risk-adjusted returns for lenders who
-              can navigate it. The complexity premium, the scarcity premium, and the DFI impact arbitrage
-              all flow from the same underlying market dynamic.
+              The structural credit gap that creates impact — the absence of formal credit for
+              underserved Africans — is precisely the gap that generates premium risk-adjusted
+              returns for lenders who can navigate it. The complexity premium, the scarcity
+              premium, and the DFI impact arbitrage all flow from the same underlying market
+              dynamic.
             </p>
           </div>
+
           <div style={fadeUp(bodyInView, 160)}>
             <div
-              className="border-l-2 border-primary pl-6 h-full flex items-center"
+              style={{
+                borderLeft: "3px solid hsl(var(--primary))",
+                paddingLeft: "1.5rem",
+              }}
+              className="h-full flex items-center"
             >
               <p
-                className="pull-quote text-foreground"
-                style={{ fontSize: "clamp(1rem, 1.8vw, 1.3rem)", lineHeight: 1.6 }}
+                className="pull-quote"
+                style={{
+                  fontSize: "clamp(1rem, 1.8vw, 1.25rem)",
+                  lineHeight: 1.7,
+                  color: "hsl(var(--foreground))",
+                }}
               >
-                "We do not trade return for impact. The thesis generates both."
+                "We do not trade return for impact.
+                The thesis generates both."
               </p>
             </div>
           </div>
         </div>
 
-        {/* Three premium rows */}
+        {/* Three premium rows — table-like with green accent bars */}
         <div
           ref={premiumsRef as React.RefObject<HTMLDivElement>}
-          className="space-y-0 border-t border-border"
+          style={{ borderTop: "1px solid hsl(var(--border))" }}
         >
           {premiums.map((item, i) => (
             <div
               key={item.label}
-              className="border-b border-border grid grid-cols-1 md:grid-cols-3 gap-6 py-8 group hover:bg-secondary/30 transition-colors duration-400 px-2"
-              style={fadeUp(premiumsInView, i * 120)}
+              className="group"
+              style={{
+                ...fadeUp(premiumsInView, i * 120),
+                borderBottom: "1px solid hsl(var(--border))",
+                display: "grid",
+                gridTemplateColumns: "1fr 2fr",
+                gap: "2rem",
+                padding: "2rem 0",
+                transition: "background 0.25s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLDivElement).style.background =
+                  "hsl(var(--surface))";
+                (e.currentTarget as HTMLDivElement).style.marginLeft = "-1.5rem";
+                (e.currentTarget as HTMLDivElement).style.paddingLeft = "1.5rem";
+                (e.currentTarget as HTMLDivElement).style.marginRight = "-1.5rem";
+                (e.currentTarget as HTMLDivElement).style.paddingRight = "1.5rem";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLDivElement).style.background = "transparent";
+                (e.currentTarget as HTMLDivElement).style.marginLeft = "0";
+                (e.currentTarget as HTMLDivElement).style.paddingLeft = "0";
+                (e.currentTarget as HTMLDivElement).style.marginRight = "0";
+                (e.currentTarget as HTMLDivElement).style.paddingRight = "0";
+              }}
             >
-              {/* Gold left accent bar on hover */}
-              <div className="md:col-span-1 flex items-start gap-4">
+              {/* Label with green accent bar */}
+              <div className="flex items-start gap-4">
                 <div
-                  className="flex-shrink-0 mt-1"
                   style={{
-                    width: "2px",
-                    height: "1.4rem",
-                    background: "hsl(var(--gold))",
-                    opacity: 0.7,
+                    flexShrink: 0,
+                    marginTop: "0.35rem",
+                    width: "3px",
+                    height: "1.5rem",
+                    background: "hsl(var(--primary))",
+                    borderRadius: "2px",
                   }}
                 />
                 <h3
-                  className="text-foreground"
                   style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Playfair Display', serif",
                     fontWeight: 400,
-                    fontSize: "clamp(1.2rem, 2vw, 1.6rem)",
+                    fontSize: "clamp(1.1rem, 1.8vw, 1.45rem)",
+                    lineHeight: 1.25,
                     letterSpacing: "-0.01em",
+                    color: "hsl(var(--foreground))",
                   }}
                 >
                   {item.label}
                 </h3>
               </div>
-              <div className="md:col-span-2 flex items-center">
+
+              {/* Description */}
+              <div className="flex items-center">
                 <p
-                  className="text-muted-foreground leading-relaxed"
-                  style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.75rem", letterSpacing: "0.02em" }}
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "0.875rem",
+                    lineHeight: 1.8,
+                    color: "hsl(var(--muted-foreground))",
+                  }}
                 >
                   {item.description}
                 </p>

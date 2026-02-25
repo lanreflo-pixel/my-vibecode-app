@@ -34,37 +34,45 @@ export default function Navigation() {
       <header
         style={{
           opacity: visible ? 1 : 0,
-          transform: visible ? "translateY(0)" : "translateY(-16px)",
+          transform: visible ? "translateY(0)" : "translateY(-12px)",
           transition: "opacity 0.6s ease, transform 0.6s ease",
         }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
           scrolled
-            ? "bg-background/95 backdrop-blur-md border-b border-border"
-            : "bg-transparent"
+            ? "bg-white shadow-sm border-b border-border"
+            : "bg-white/80 backdrop-blur-md"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 h-18 flex items-center justify-between" style={{ height: "72px" }}>
+
           {/* Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group flex-shrink-0"
           >
             <img
               src="/pgi-logo.png"
               alt="PGI — Pangea Global Investments"
-              className="w-[72px] h-[72px] object-contain"
-              style={{ filter: "drop-shadow(0 0 4px hsl(var(--gold) / 0.3))" }}
+              className="w-[52px] h-[52px] object-contain"
             />
-            <span
-              className="text-base font-medium tracking-widest text-foreground group-hover:text-primary transition-colors duration-300"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            >
-              Pangea Global Investments
-            </span>
+            <div className="flex flex-col items-start leading-tight">
+              <span
+                className="text-sm font-semibold tracking-wide text-foreground group-hover:text-primary transition-colors duration-300"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Pangea Global
+              </span>
+              <span
+                className="text-xs tracking-widest uppercase text-muted-foreground"
+                style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.6rem", letterSpacing: "0.16em" }}
+              >
+                Investments
+              </span>
+            </div>
           </button>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop Nav — centered */}
+          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {navItems.map((item) => (
               <button
                 key={item.label}
@@ -74,60 +82,100 @@ export default function Navigation() {
                 {item.label}
               </button>
             ))}
+          </nav>
+
+          {/* Right — Inquire CTA */}
+          <div className="hidden md:flex items-center">
             <button
               onClick={() => handleNav("#contact")}
-              className="ml-4 px-5 py-2 border border-primary text-primary text-xs tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-              style={{ fontFamily: "'DM Mono', monospace" }}
+              className="px-5 py-2.5 bg-primary text-primary-foreground text-xs font-semibold tracking-widest uppercase hover:bg-[hsl(var(--green-light))] transition-colors duration-250 rounded-sm"
+              style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "0.12em" }}
             >
               Inquire
             </button>
-          </nav>
+          </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu toggle */}
           <button
-            className="md:hidden text-muted-foreground hover:text-foreground transition-colors"
+            className="md:hidden text-foreground hover:text-primary transition-colors p-2"
             onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — clean white overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-background/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-40 bg-white flex flex-col md:hidden transition-all duration-350 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
+        style={{ transition: "opacity 0.3s ease" }}
       >
-        <img
-          src="/pgi-logo.png"
-          alt="PGI"
-          className="w-16 h-16 object-contain mb-2"
-          style={{ opacity: open ? 1 : 0, transition: "opacity 0.4s ease" }}
-        />
-        {navItems.map((item, i) => (
+        {/* Mobile header row */}
+        <div className="flex items-center justify-between px-6 border-b border-border" style={{ height: "72px" }}>
+          <div className="flex items-center gap-3">
+            <img src="/pgi-logo.png" alt="PGI" className="w-[44px] h-[44px] object-contain" />
+            <span
+              className="text-sm font-semibold text-foreground tracking-wide"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              Pangea Global
+            </span>
+          </div>
           <button
-            key={item.label}
-            onClick={() => handleNav(item.href)}
-            className="text-3xl font-light tracking-widest text-foreground hover:text-primary transition-colors duration-200"
+            onClick={() => setOpen(false)}
+            className="text-foreground hover:text-primary transition-colors p-2"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        {/* Nav links */}
+        <div className="flex flex-col px-8 pt-12 gap-2 flex-1">
+          {navItems.map((item, i) => (
+            <button
+              key={item.label}
+              onClick={() => handleNav(item.href)}
+              className="text-left py-4 border-b border-border text-foreground hover:text-primary transition-colors duration-200"
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: "1.5rem",
+                fontWeight: 400,
+                transitionDelay: open ? `${i * 50 + 100}ms` : "0ms",
+                opacity: open ? 1 : 0,
+                transform: open ? "translateY(0)" : "translateY(8px)",
+                transition: `opacity 0.3s ease ${i * 50 + 100}ms, transform 0.3s ease ${i * 50 + 100}ms, color 0.2s`,
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+
+          <button
+            onClick={() => handleNav("#contact")}
+            className="mt-8 px-6 py-4 bg-primary text-primary-foreground text-xs font-semibold tracking-widest uppercase text-center rounded-sm"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              transitionDelay: open ? `${i * 60}ms` : "0ms",
+              fontFamily: "'Inter', sans-serif",
+              letterSpacing: "0.14em",
               opacity: open ? 1 : 0,
-              transform: open ? "translateY(0)" : "translateY(12px)",
-              transition: `opacity 0.3s ease ${i * 60}ms, transform 0.3s ease ${i * 60}ms, color 0.2s`,
+              transition: `opacity 0.3s ease ${navItems.length * 50 + 150}ms`,
             }}
           >
-            {item.label}
+            Inquire
           </button>
-        ))}
-        <button
-          onClick={() => handleNav("#contact")}
-          className="mt-4 px-8 py-3 border border-primary text-primary text-xs tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-          style={{ fontFamily: "'DM Mono', monospace" }}
-        >
-          Inquire
-        </button>
+        </div>
+
+        {/* Footer label */}
+        <div className="px-8 pb-10">
+          <p
+            className="text-muted-foreground"
+            style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.68rem", letterSpacing: "0.14em", textTransform: "uppercase" }}
+          >
+            Toronto · Nairobi · Lagos
+          </p>
+        </div>
       </div>
     </>
   );

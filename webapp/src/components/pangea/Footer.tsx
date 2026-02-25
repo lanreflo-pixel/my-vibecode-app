@@ -12,42 +12,61 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-background">
-      {/* Top gold rule */}
+    <footer
+      className="relative"
+      style={{ background: "hsl(var(--card))", borderTop: "1px solid hsl(var(--border))" }}
+    >
+      {/* Green top accent bar */}
       <div
         style={{
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent)",
+          height: "3px",
+          background: "hsl(var(--primary))",
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
         {/* Main footer row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
-          {/* Left — logo + copyright */}
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10 mb-10">
+
+          {/* Left — logo + company name */}
+          <div className="flex items-center gap-4">
             <img
               src="/pgi-logo.png"
               alt="PGI"
-              className="w-20 h-20 object-contain flex-shrink-0"
-              style={{ filter: "drop-shadow(0 0 6px hsl(var(--gold) / 0.2))" }}
+              className="w-14 h-14 object-contain flex-shrink-0"
             />
             <div>
-              <span
-                className="text-foreground tracking-widest"
-                style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500 }}
+              <p
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 500,
+                  fontSize: "1rem",
+                  letterSpacing: "0.01em",
+                  color: "hsl(var(--foreground))",
+                  marginBottom: "0.2rem",
+                }}
               >
                 Pangea Global Investments
-              </span>
+              </p>
               <p
-                className="text-muted-foreground"
-                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.55rem", letterSpacing: "0.1em", marginTop: "0.15rem" }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.68rem",
+                  letterSpacing: "0.04em",
+                  color: "hsl(var(--muted-foreground))",
+                  marginBottom: "0.1rem",
+                }}
               >
                 © 2026 Pangea Global Investments Inc.
               </p>
               <p
-                className="text-muted-foreground"
-                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.52rem", letterSpacing: "0.06em", marginTop: "0.1rem", opacity: 0.6 }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.06em",
+                  color: "hsl(var(--muted-foreground))",
+                  opacity: 0.65,
+                }}
               >
                 Toronto · Nairobi · Lagos
               </p>
@@ -55,12 +74,21 @@ export default function Footer() {
           </div>
 
           {/* Center — nav links */}
-          <nav className="flex flex-wrap gap-6">
+          <nav className="flex flex-wrap gap-6 md:gap-8">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => handleNav(link.href)}
-                className="nav-link text-muted-foreground hover:text-foreground transition-colors duration-200"
+                className="nav-link"
+                style={{ color: "hsl(var(--muted-foreground))" }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.color =
+                    "hsl(var(--foreground))";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.color =
+                    "hsl(var(--muted-foreground))";
+                }}
               >
                 {link.label}
               </button>
@@ -68,18 +96,44 @@ export default function Footer() {
           </nav>
 
           {/* Right — email links */}
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2.5">
             <a
               href="mailto:partners@investpangea.com"
-              className="text-muted-foreground hover:text-primary transition-colors duration-200"
-              style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.06em" }}
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.78rem",
+                color: "hsl(var(--muted-foreground))",
+                textDecoration: "none",
+                transition: "color 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--primary))";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--muted-foreground))";
+              }}
             >
               partners@investpangea.com
             </a>
             <a
               href="mailto:charles@pgi.fund"
-              className="text-muted-foreground hover:text-primary transition-colors duration-200"
-              style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.06em" }}
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.78rem",
+                color: "hsl(var(--muted-foreground))",
+                textDecoration: "none",
+                transition: "color 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--primary))";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--muted-foreground))";
+              }}
             >
               charles@pgi.fund
             </a>
@@ -87,8 +141,21 @@ export default function Footer() {
               href="https://pgi.fund"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors duration-200"
-              style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.06em" }}
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.78rem",
+                color: "hsl(var(--muted-foreground))",
+                textDecoration: "none",
+                transition: "color 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--primary))";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.color =
+                  "hsl(var(--muted-foreground))";
+              }}
             >
               pgi.fund
             </a>
@@ -103,22 +170,23 @@ export default function Footer() {
 
         {/* Legal disclaimer */}
         <p
-          className="text-muted-foreground leading-relaxed"
           style={{
-            fontFamily: "'DM Mono', monospace",
-            fontSize: "0.6rem",
-            letterSpacing: "0.04em",
-            lineHeight: 1.8,
-            maxWidth: "900px",
-            opacity: 0.55,
+            fontFamily: "'Inter', sans-serif",
+            fontSize: "0.7rem",
+            lineHeight: 1.85,
+            letterSpacing: "0.01em",
+            color: "hsl(var(--muted-foreground))",
+            opacity: 0.65,
+            maxWidth: "860px",
           }}
         >
-          This website is for informational purposes only and is directed solely at institutional investors,
-          accredited investors, and qualified purchasers. Nothing on this website constitutes an offer to sell
-          or a solicitation of an offer to purchase any securities or investment products. PGI Fund has not been
-          registered with any securities regulatory authority. Investments in private credit funds involve
-          significant risks, including illiquidity, loss of principal, and limited regulatory protections.
-          Target returns are illustrative and not guaranteed.
+          This website is for informational purposes only and is directed solely at institutional
+          investors, accredited investors, and qualified purchasers. Nothing on this website
+          constitutes an offer to sell or a solicitation of an offer to purchase any securities
+          or investment products. PGI Fund has not been registered with any securities regulatory
+          authority. Investments in private credit funds involve significant risks, including
+          illiquidity, loss of principal, and limited regulatory protections. Target returns are
+          illustrative and not guaranteed.
         </p>
       </div>
     </footer>

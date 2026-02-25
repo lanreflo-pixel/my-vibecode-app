@@ -34,31 +34,22 @@ export default function InvestmentStrategy() {
 
   const fadeUp = (show: boolean, delayMs = 0) => ({
     opacity: show ? 1 : 0,
-    transform: show ? "translateY(0)" : "translateY(32px)",
-    transition: `opacity 0.9s ease ${delayMs}ms, transform 0.9s ease ${delayMs}ms`,
+    transform: show ? "translateY(0)" : "translateY(28px)",
+    transition: `opacity 0.8s ease ${delayMs}ms, transform 0.8s ease ${delayMs}ms`,
   });
 
   return (
     <section
       id="strategy"
       className="relative py-24 md:py-36 overflow-hidden"
-      style={{ background: "hsl(var(--deep))" }}
+      style={{ background: "hsl(var(--hero-bg))" }}
     >
-      {/* Top rule */}
-      <div
-        className="absolute top-0 left-0 right-0"
-        style={{
-          height: "1px",
-          background: "linear-gradient(90deg, transparent, hsl(var(--gold) / 0.4), transparent)",
-        }}
-      />
-
-      {/* Subtle background texture */}
+      {/* Subtle radial texture */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 70% 20%, hsl(var(--gold) / 0.04) 0%, transparent 50%)",
+            "radial-gradient(ellipse at 80% 10%, hsl(158 60% 28% / 0.35) 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, hsl(158 60% 12% / 0.4) 0%, transparent 50%)",
         }}
       />
 
@@ -68,33 +59,49 @@ export default function InvestmentStrategy() {
           ref={headerRef as React.RefObject<HTMLDivElement>}
           className="max-w-2xl mb-16 md:mb-20"
         >
-          <div style={fadeUp(headerInView, 0)} className="mb-6">
-            <span className="label-mono">03 — Investment Strategy</span>
+          <div style={fadeUp(headerInView, 0)} className="mb-5">
+            <span
+              className="label-overline"
+              style={{ color: "hsl(var(--gold))", opacity: 0.85 }}
+            >
+              03 — Investment Strategy
+            </span>
           </div>
-          <div style={fadeUp(headerInView, 80)}>
-            <div className="gold-rule mb-6" />
+
+          <div style={fadeUp(headerInView, 80)} className="mb-6">
+            <div
+              style={{
+                width: "2.5rem",
+                height: "2px",
+                background: "hsl(var(--gold) / 0.6)",
+              }}
+            />
           </div>
+
           <h2
             style={{
               ...fadeUp(headerInView, 160),
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Playfair Display', serif",
               fontWeight: 400,
-              fontSize: "clamp(2rem, 4vw, 3.5rem)",
-              lineHeight: 1.05,
+              fontSize: "clamp(2rem, 4vw, 3.25rem)",
+              lineHeight: 1.1,
               letterSpacing: "-0.01em",
+              color: "hsl(45 30% 94%)",
             }}
-            className="text-foreground mb-4"
+            className="mb-4"
           >
             Four Sectors. One Coherent Thesis.
           </h2>
+
           <p
             style={{
               ...fadeUp(headerInView, 260),
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "0.78rem",
-              letterSpacing: "0.04em",
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.875rem",
+              letterSpacing: "0.01em",
+              lineHeight: 1.7,
+              color: "hsl(158 20% 70%)",
             }}
-            className="text-muted-foreground"
           >
             Financial inclusion is the trunk from which every other investment theme branches.
           </p>
@@ -103,39 +110,69 @@ export default function InvestmentStrategy() {
         {/* 2x2 Sector grid */}
         <div
           ref={gridRef as React.RefObject<HTMLDivElement>}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-px mb-16"
-          style={{ border: "1px solid hsl(var(--border))" }}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-px mb-20"
+          style={{
+            background: "hsl(158 40% 14%)",
+            border: "1px solid hsl(158 30% 28% / 0.5)",
+          }}
         >
           {sectors.map((sector, i) => (
             <div
               key={sector.number}
-              className="pangea-card bg-card p-8 md:p-10 group hover:bg-secondary transition-colors duration-500 cursor-default"
-              style={fadeUp(gridInView, i * 100)}
+              className="pangea-card group cursor-default p-8 md:p-10"
+              style={{
+                ...fadeUp(gridInView, i * 110),
+                background: "hsl(158 40% 20% / 0.55)",
+                backdropFilter: "blur(4px)",
+                border: "1px solid hsl(158 30% 30% / 0.3)",
+                transition:
+                  "background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLDivElement).style.background =
+                  "hsl(158 40% 22% / 0.75)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLDivElement).style.background =
+                  "hsl(158 40% 20% / 0.55)";
+              }}
             >
+              {/* Sector number in gold */}
               <div
-                className="label-mono mb-5 block"
+                className="mb-5"
                 style={{
-                  fontSize: "0.65rem",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.7rem",
+                  fontWeight: 600,
                   letterSpacing: "0.22em",
-                  color: "hsl(var(--gold) / 0.6)",
+                  color: "hsl(var(--gold))",
+                  opacity: 0.9,
                 }}
               >
                 {sector.number}
               </div>
+
               <h3
-                className="text-foreground mb-3 group-hover:text-primary transition-colors duration-500"
+                className="mb-3"
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Playfair Display', serif",
                   fontWeight: 400,
-                  fontSize: "clamp(1.3rem, 2vw, 1.75rem)",
+                  fontSize: "clamp(1.25rem, 2vw, 1.6rem)",
                   letterSpacing: "-0.01em",
+                  lineHeight: 1.2,
+                  color: "hsl(45 30% 93%)",
                 }}
               >
                 {sector.title}
               </h3>
+
               <p
-                className="text-muted-foreground leading-relaxed"
-                style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.73rem", letterSpacing: "0.02em" }}
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.84rem",
+                  lineHeight: 1.75,
+                  color: "hsl(158 15% 65%)",
+                }}
               >
                 {sector.description}
               </p>
@@ -143,37 +180,56 @@ export default function InvestmentStrategy() {
           ))}
         </div>
 
-        {/* Bottom quote block */}
+        {/* Bottom centered quote block */}
         <div
           ref={quoteRef as React.RefObject<HTMLDivElement>}
-          className="max-w-4xl mx-auto text-center"
+          className="max-w-3xl mx-auto text-center"
           style={fadeUp(quoteInView, 0)}
         >
           <div
-            className="py-12 px-8 border border-primary/20 bg-primary/5"
-            style={{ position: "relative" }}
+            className="relative px-10 py-12"
+            style={{
+              border: "1px solid hsl(var(--gold) / 0.22)",
+              background: "hsl(158 40% 15% / 0.6)",
+            }}
           >
-            {/* Decorative corners */}
-            <div
-              className="absolute top-0 left-0 w-8 h-8"
-              style={{ borderTop: "1px solid hsl(var(--gold))", borderLeft: "1px solid hsl(var(--gold))" }}
+            {/* Corner accents */}
+            <span
+              className="absolute top-0 left-0 w-6 h-6"
+              style={{
+                borderTop: "1.5px solid hsl(var(--gold) / 0.55)",
+                borderLeft: "1.5px solid hsl(var(--gold) / 0.55)",
+              }}
             />
-            <div
-              className="absolute top-0 right-0 w-8 h-8"
-              style={{ borderTop: "1px solid hsl(var(--gold))", borderRight: "1px solid hsl(var(--gold))" }}
+            <span
+              className="absolute top-0 right-0 w-6 h-6"
+              style={{
+                borderTop: "1.5px solid hsl(var(--gold) / 0.55)",
+                borderRight: "1.5px solid hsl(var(--gold) / 0.55)",
+              }}
             />
-            <div
-              className="absolute bottom-0 left-0 w-8 h-8"
-              style={{ borderBottom: "1px solid hsl(var(--gold))", borderLeft: "1px solid hsl(var(--gold))" }}
+            <span
+              className="absolute bottom-0 left-0 w-6 h-6"
+              style={{
+                borderBottom: "1.5px solid hsl(var(--gold) / 0.55)",
+                borderLeft: "1.5px solid hsl(var(--gold) / 0.55)",
+              }}
             />
-            <div
-              className="absolute bottom-0 right-0 w-8 h-8"
-              style={{ borderBottom: "1px solid hsl(var(--gold))", borderRight: "1px solid hsl(var(--gold))" }}
+            <span
+              className="absolute bottom-0 right-0 w-6 h-6"
+              style={{
+                borderBottom: "1.5px solid hsl(var(--gold) / 0.55)",
+                borderRight: "1.5px solid hsl(var(--gold) / 0.55)",
+              }}
             />
 
             <p
-              className="pull-quote text-foreground"
-              style={{ fontSize: "clamp(1rem, 2vw, 1.4rem)", lineHeight: 1.7 }}
+              className="pull-quote"
+              style={{
+                fontSize: "clamp(1rem, 1.8vw, 1.3rem)",
+                lineHeight: 1.75,
+                color: "hsl(45 25% 86%)",
+              }}
             >
               "The gap is structural. The capital is scarce. The returns are contractual.
               The impact is measurable. The tailwinds are accelerating."
