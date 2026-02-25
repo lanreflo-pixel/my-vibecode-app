@@ -59,6 +59,41 @@ const AfricaSVG = ({ opacity = 0.18 }: { opacity?: number }) => (
   </svg>
 );
 
+const TOTAL_SLIDES = 5;
+
+const citySlides = [
+  {
+    city: "Toronto",
+    image: "/toronto.jpg",
+    overline: "Toronto, Canada",
+    heading: ["Where Capital", "Meets", "African Ambition"],
+    italicLine: 1,
+    body: "From Toronto, we source and structure capital from North America's deepest institutional markets, channelling it into Africa's most promising credit opportunities.",
+    cta1: "Our Platform",
+    cta2: "PGI Fund",
+  },
+  {
+    city: "Nairobi",
+    image: "/nairobi.jpg",
+    overline: "Nairobi, Kenya",
+    heading: ["East Africa's", "Financial", "Frontier"],
+    italicLine: 2,
+    body: "Nairobi is the gateway to East Africa's rapidly growing digital finance ecosystem — home to world-leading fintechs, a mobile-first population, and an emerging private credit market.",
+    cta1: "Our Platform",
+    cta2: "PGI Fund",
+  },
+  {
+    city: "Lagos",
+    image: "/lagos.jpg",
+    overline: "Lagos, Nigeria",
+    heading: ["Africa's Largest", "Credit", "Opportunity"],
+    italicLine: 1,
+    body: "Lagos anchors West Africa's financial future. With over 200 million people, 3% formal credit penetration, and a booming fintech sector, Nigeria represents the continent's most compelling investment thesis.",
+    cta1: "Our Platform",
+    cta2: "PGI Fund",
+  },
+];
+
 export default function Hero() {
   const [slide, setSlide] = useState(0);
   const [animating, setAnimating] = useState(false);
@@ -80,8 +115,8 @@ export default function Hero() {
     }, 420);
   }, [animating]);
 
-  const goNext = useCallback(() => goTo((slide + 1) % 2, "next"), [slide, goTo]);
-  const goPrev = useCallback(() => goTo((slide + 1) % 2, "prev"), [slide, goTo]);
+  const goNext = useCallback(() => goTo((slide + 1) % TOTAL_SLIDES, "next"), [slide, goTo]);
+  const goPrev = useCallback(() => goTo((slide - 1 + TOTAL_SLIDES) % TOTAL_SLIDES, "prev"), [slide, goTo]);
 
   // Auto-advance every 6 seconds
   useEffect(() => {
@@ -97,26 +132,57 @@ export default function Hero() {
     transition: "opacity 0.42s ease, transform 0.42s ease",
   };
 
+  // City slides are indices 2, 3, 4
+  const citySlide = slide >= 2 ? citySlides[slide - 2] : null;
+
   return (
     <section
       className="relative overflow-hidden"
       style={{ background: "hsl(var(--hero-bg))" }}
       aria-label="Hero"
     >
-      {/* Background radial glows */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
-          zIndex: 0,
-        }}
-      />
+      {/* City photo background (slides 2–4) */}
+      {citySlide && (
+        <div
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage: `url(${citySlide.image})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: animating ? 0 : 1,
+            transition: "opacity 0.42s ease",
+          }}
+        />
+      )}
 
-      {/* Africa SVG */}
-      <div className="absolute inset-0 flex items-center justify-end pointer-events-none" style={{ zIndex: 1 }}>
-        <AfricaSVG />
-      </div>
+      {/* Dark overlay for city slides */}
+      {citySlide && (
+        <div
+          className="absolute inset-0 z-0"
+          style={{
+            background: "linear-gradient(to right, hsl(226 72% 8% / 0.88) 0%, hsl(226 72% 8% / 0.65) 50%, hsl(226 72% 8% / 0.4) 100%)",
+          }}
+        />
+      )}
+
+      {/* Background radial glows (non-city slides) */}
+      {!citySlide && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
+            zIndex: 0,
+          }}
+        />
+      )}
+
+      {/* Africa SVG (non-city slides only) */}
+      {!citySlide && (
+        <div className="absolute inset-0 flex items-center justify-end pointer-events-none" style={{ zIndex: 1 }}>
+          <AfricaSVG />
+        </div>
+      )}
 
       {/* Slide content */}
       <div
@@ -258,11 +324,84 @@ export default function Hero() {
           </div>
         )}
 
+        {/* City slides (Toronto, Nairobi, Lagos) — slides 2, 3, 4 */}
+        {citySlide && (
+          <div style={slideStyle}>
+            <div className="flex items-center gap-3 mb-10">
+              <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
+              <span className="label-overline" style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}>
+                {citySlide.overline}
+              </span>
+            </div>
+
+            <div className="mb-8 max-w-2xl">
+              <h1
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
+                  letterSpacing: "-0.01em",
+                  lineHeight: 1.08,
+                  color: "hsl(45 30% 96%)",
+                }}
+              >
+                {citySlide.heading.map((line, i) => (
+                  <span
+                    key={i}
+                    className="block"
+                    style={i === citySlide.italicLine ? { fontStyle: "italic", color: "hsl(var(--gold))" } : {}}
+                  >
+                    {line}
+                  </span>
+                ))}
+              </h1>
+            </div>
+
+            <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem" }} />
+
+            <div className="mb-10">
+              <p style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
+                fontWeight: 300,
+                lineHeight: 1.72,
+                maxWidth: "520px",
+                color: "hsl(45 15% 80%)",
+                letterSpacing: "0.005em",
+              }}>
+                {citySlide.body}
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 items-start">
+              <button
+                onClick={() => { document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 rounded-sm"
+                style={{ fontFamily: "'Inter', sans-serif", background: "hsl(var(--gold))", color: "hsl(45 20% 12%)", letterSpacing: "0.04em" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold-light))"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold))"; }}
+              >
+                {citySlide.cta1}
+              </button>
+              <button
+                onClick={() => { document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
+                style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.4)", color: "hsl(45 20% 82%)", letterSpacing: "0.04em" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.7)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)"; }}
+              >
+                {citySlide.cta2}
+                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Carousel controls */}
         <div className="flex items-center gap-5 mt-12">
           {/* Dots */}
           <div className="flex items-center gap-2">
-            {[0, 1].map((i) => (
+            {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i, i > slide ? "next" : "prev")}
