@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const navItems = [
+  { label: "What We Do", href: "/what-we-do", external: true },
   { label: "Thesis", href: "#thesis" },
   { label: "Approach", href: "#approach" },
   { label: "Strategy", href: "#strategy" },
@@ -12,6 +14,8 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 100);
@@ -23,10 +27,22 @@ export default function Navigation() {
     };
   }, []);
 
-  const handleNav = (href: string) => {
+  const handleNav = (href: string, external?: boolean) => {
     setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (external) {
+      navigate(href);
+      return;
+    }
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -47,7 +63,7 @@ export default function Navigation() {
 
           {/* Logo */}
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => navigate("/")}
             className="flex items-center gap-3 group flex-shrink-0"
           >
             <img
@@ -76,7 +92,7 @@ export default function Navigation() {
             {navItems.map((item) => (
               <button
                 key={item.label}
-                onClick={() => handleNav(item.href)}
+                onClick={() => handleNav(item.href, item.external)}
                 className="nav-link text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 {item.label}
@@ -137,7 +153,7 @@ export default function Navigation() {
           {navItems.map((item, i) => (
             <button
               key={item.label}
-              onClick={() => handleNav(item.href)}
+              onClick={() => handleNav(item.href, item.external)}
               className="text-left py-4 border-b border-border text-foreground hover:text-primary transition-colors duration-200"
               style={{
                 fontFamily: "'Playfair Display', serif",
