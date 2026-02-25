@@ -111,29 +111,9 @@ export default function Hero() {
         className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-32 pb-24"
         style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center" }}
       >
-        {/* Top label — logo + tagline */}
-        <div style={fadeUp(visible.label)} className="mb-12 flex items-center gap-5">
-          <img
-            src="/pgi-logo.png"
-            alt="PGI — Pangea Global Investments"
-            style={{
-              width: "144px",
-              height: "144px",
-              objectFit: "contain",
-              filter: "drop-shadow(0 0 12px hsl(var(--gold) / 0.25))",
-            }}
-          />
-          <div>
-            <p
-              className="text-foreground tracking-widest"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", fontWeight: 500 }}
-            >
-              Pangea Global Investments
-            </p>
-            <p className="label-mono mt-1" style={{ fontSize: "0.6rem", letterSpacing: "0.18em" }}>
-              Toronto · Nairobi · Lagos
-            </p>
-          </div>
+        {/* Top label */}
+        <div style={fadeUp(visible.label)} className="mb-10">
+          <span className="label-mono">— Toronto · Nairobi · Lagos</span>
         </div>
 
         {/* Headline */}
