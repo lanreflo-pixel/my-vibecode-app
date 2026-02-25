@@ -49,22 +49,17 @@ export default function Navigation() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-3 group"
           >
-            <div className="w-7 h-7">
-              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
-                {/* Globe circle */}
-                <circle cx="16" cy="16" r="13" stroke="hsl(var(--gold))" strokeWidth="1.2" />
-                {/* Latitude lines */}
-                <ellipse cx="16" cy="16" rx="7" ry="13" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.6" />
-                <line x1="3" y1="16" x2="29" y2="16" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.4" />
-                <path d="M5 10 Q16 12 27 10" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
-                <path d="M5 22 Q16 20 27 22" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
-              </svg>
-            </div>
+            <img
+              src="/pgi-logo.png"
+              alt="PGI — Pangea Global Investments"
+              className="w-9 h-9 object-contain"
+              style={{ filter: "drop-shadow(0 0 4px hsl(var(--gold) / 0.3))" }}
+            />
             <span
-              className="text-lg font-medium tracking-widest text-foreground group-hover:text-primary transition-colors duration-300"
+              className="text-base font-medium tracking-widest text-foreground group-hover:text-primary transition-colors duration-300"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              PGI
+              Pangea Global Investments
             </span>
           </button>
 
@@ -104,6 +99,12 @@ export default function Navigation() {
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
+        <img
+          src="/pgi-logo.png"
+          alt="PGI"
+          className="w-16 h-16 object-contain mb-2"
+          style={{ opacity: open ? 1 : 0, transition: "opacity 0.4s ease" }}
+        />
         {navItems.map((item, i) => (
           <button
             key={item.label}

@@ -26,21 +26,18 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
           {/* Left — logo + copyright */}
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 flex-shrink-0">
-              <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
-                <circle cx="16" cy="16" r="13" stroke="hsl(var(--gold))" strokeWidth="1.2" />
-                <ellipse cx="16" cy="16" rx="7" ry="13" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.6" />
-                <line x1="3" y1="16" x2="29" y2="16" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.4" />
-                <path d="M5 10 Q16 12 27 10" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
-                <path d="M5 22 Q16 20 27 22" stroke="hsl(var(--gold))" strokeWidth="0.8" opacity="0.3" fill="none" />
-              </svg>
-            </div>
+            <img
+              src="/pgi-logo.png"
+              alt="PGI"
+              className="w-10 h-10 object-contain flex-shrink-0"
+              style={{ filter: "drop-shadow(0 0 6px hsl(var(--gold) / 0.2))" }}
+            />
             <div>
               <span
                 className="text-foreground tracking-widest"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500 }}
               >
-                PGI
+                Pangea Global Investments
               </span>
               <p
                 className="text-muted-foreground"
