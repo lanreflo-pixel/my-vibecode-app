@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 const platformLinks = [
   { label: "What We Do", href: "/what-we-do", external: true },
   { label: "Our Approach", href: "/our-approach", external: true },
-  { label: "Investment Themes", href: "#strategy" },
-  { label: "The Market", href: "#thesis" },
+  { label: "Investment Themes", href: "/investment-thesis", external: true },
+  { label: "The Market", href: "/investment-thesis", external: true },
 ];
 
 const investmentLinks = [
