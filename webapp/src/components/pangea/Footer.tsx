@@ -29,7 +29,7 @@ export default function Footer() {
             <img
               src="/pgi-logo.png"
               alt="PGI"
-              className="w-10 h-10 object-contain flex-shrink-0"
+              className="w-20 h-20 object-contain flex-shrink-0"
               style={{ filter: "drop-shadow(0 0 6px hsl(var(--gold) / 0.2))" }}
             />
             <div>

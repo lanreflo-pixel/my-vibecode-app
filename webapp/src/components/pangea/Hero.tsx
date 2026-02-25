@@ -117,8 +117,8 @@ export default function Hero() {
             src="/pgi-logo.png"
             alt="PGI — Pangea Global Investments"
             style={{
-              width: "72px",
-              height: "72px",
+              width: "144px",
+              height: "144px",
               objectFit: "contain",
               filter: "drop-shadow(0 0 12px hsl(var(--gold) / 0.25))",
             }}

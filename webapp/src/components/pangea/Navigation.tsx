@@ -43,7 +43,7 @@ export default function Navigation() {
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
           {/* Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -52,7 +52,7 @@ export default function Navigation() {
             <img
               src="/pgi-logo.png"
               alt="PGI — Pangea Global Investments"
-              className="w-9 h-9 object-contain"
+              className="w-[72px] h-[72px] object-contain"
               style={{ filter: "drop-shadow(0 0 4px hsl(var(--gold) / 0.3))" }}
             />
             <span
