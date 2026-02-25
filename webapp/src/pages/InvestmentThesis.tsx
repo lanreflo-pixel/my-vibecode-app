@@ -197,6 +197,155 @@ function StatCard({ stat, index }: { stat: typeof marketStats[0]; index: number 
   );
 }
 
+function PGIFundSection() {
+  const { ref, inView } = useInView(0.08);
+  return (
+    <section
+      style={{
+        background: "hsl(var(--hero-bg))",
+        borderTop: "1px solid hsl(45 20% 75% / 0.1)",
+        borderBottom: "1px solid hsl(45 20% 75% / 0.1)",
+      }}
+    >
+      <div
+        ref={ref}
+        className="max-w-7xl mx-auto px-6 md:px-12 py-20"
+        style={{
+          opacity: inView ? 1 : 0,
+          transform: inView ? "translateY(0)" : "translateY(20px)",
+          transition: "opacity 0.7s ease, transform 0.7s ease",
+        }}
+      >
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          {/* Left — text */}
+          <div>
+            <div className="flex items-center gap-3 mb-8">
+              <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.6)" }} />
+              <span
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.62rem",
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase" as const,
+                  color: "hsl(var(--gold))",
+                }}
+              >
+                Investment Management
+              </span>
+            </div>
+
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 400,
+                fontSize: "clamp(2rem, 3.5vw, 3.2rem)",
+                lineHeight: 1.1,
+                color: "hsl(45 30% 96%)",
+                marginBottom: "1.5rem",
+              }}
+            >
+              The Investment Vehicle:{" "}
+              <span style={{ fontStyle: "italic", color: "hsl(var(--gold))" }}>PGI Fund</span>
+            </h2>
+
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.9rem",
+                lineHeight: 1.82,
+                color: "hsl(45 15% 68%)",
+                marginBottom: "1.25rem",
+                maxWidth: "520px",
+              }}
+            >
+              PGI Fund is Pangea's alternative investment management platform — a private credit vehicle designed to give institutional investors structured, governed access to Africa's financial inclusion opportunity. Built to the standards of international capital markets, anchored in Nigeria, and connected to Canadian and global investor networks.
+            </p>
+
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.78rem",
+                lineHeight: 1.7,
+                color: "hsl(45 12% 45%)",
+                maxWidth: "480px",
+                fontStyle: "italic",
+              }}
+            >
+              PGI Fund operates as a separate investment management entity. For investment terms, fund structure, and investor enquiries, please visit pgi.fund directly.
+            </p>
+          </div>
+
+          {/* Right — card */}
+          <div className="flex justify-center md:justify-end">
+            <div
+              style={{
+                border: "1px solid hsl(var(--gold) / 0.3)",
+                borderRadius: "2px",
+                padding: "2.5rem 3rem",
+                textAlign: "center" as const,
+                background: "hsl(226 72% 14% / 0.6)",
+                backdropFilter: "blur(8px)",
+                minWidth: "260px",
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 400,
+                  fontSize: "1.5rem",
+                  color: "hsl(var(--gold))",
+                  marginBottom: "1rem",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                pgi.fund
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "0.35rem", marginBottom: "1.75rem" }}>
+                {["Alternative Investments", "Private Credit Platform", "Africa Financial Inclusion"].map((tag) => (
+                  <span
+                    key={tag}
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.72rem",
+                      color: "hsl(45 15% 60%)",
+                      letterSpacing: "0.04em",
+                    }}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="https://pgi.fund"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-block",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase" as const,
+                  color: "hsl(45 20% 12%)",
+                  background: "hsl(var(--gold))",
+                  padding: "0.7rem 1.5rem",
+                  borderRadius: "2px",
+                  textDecoration: "none",
+                  transition: "background 0.25s ease",
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "hsl(var(--gold-light))"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "hsl(var(--gold))"; }}
+              >
+                Visit PGI Fund →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function InvestmentThesis() {
   const navigate = useNavigate();
   const heroAnim = useInView(0.05);
@@ -392,6 +541,9 @@ export default function InvestmentThesis() {
           </div>
         </div>
       </section>
+
+      {/* ── PGI Fund ── */}
+      <PGIFundSection />
 
       {/* ── The Market ── */}
       <section
