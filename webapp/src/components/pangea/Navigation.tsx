@@ -104,7 +104,7 @@ export default function Navigation() {
           <div className="hidden md:flex items-center">
             <button
               onClick={() => handleNav("#contact")}
-              className="px-5 py-2.5 bg-primary text-primary-foreground text-xs font-semibold tracking-widest uppercase hover:bg-[hsl(var(--green-light))] transition-colors duration-250 rounded-sm"
+              className="px-5 py-2.5 bg-primary text-primary-foreground text-xs font-semibold tracking-widest uppercase hover:bg-[hsl(226_55%_26%)] transition-colors duration-250 rounded-sm"
               style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "0.12em" }}
             >
               Inquire

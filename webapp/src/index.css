@@ -4,76 +4,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Pangea Global — Clean Institutional Design System (Nicola Wealth inspired) */
+/* Pangea Global — PGI Brand Design System (Navy + Gold) */
 
 @layer base {
   :root {
     /* Clean off-white background */
-    --background: 45 20% 97%;
-    --foreground: 210 20% 12%;
+    --background: 220 30% 97%;
+    --foreground: 226 60% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 12%;
+    --card-foreground: 226 60% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 12%;
+    --popover-foreground: 226 60% 10%;
 
-    /* Deep forest green — primary brand */
-    --primary: 158 42% 22%;
+    /* Deep navy — primary brand (matches PGI logo) */
+    --primary: 226 72% 18%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 45 15% 93%;
-    --secondary-foreground: 210 20% 12%;
+    --secondary: 220 25% 93%;
+    --secondary-foreground: 226 60% 10%;
 
-    --muted: 45 12% 91%;
-    --muted-foreground: 210 12% 48%;
+    --muted: 220 20% 91%;
+    --muted-foreground: 220 15% 48%;
 
-    /* Warm gold accent */
-    --accent: 38 62% 52%;
-    --accent-foreground: 0 0% 100%;
+    /* Gold accent (matches PGI logo globe) */
+    --accent: 43 52% 55%;
+    --accent-foreground: 226 72% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 210 12% 88%;
-    --input: 210 12% 88%;
-    --ring: 158 42% 22%;
+    --border: 220 18% 88%;
+    --input: 220 18% 88%;
+    --ring: 226 72% 18%;
 
     --radius: 0.375rem;
 
-    /* Custom Pangea tokens */
-    --green: 158 42% 22%;
-    --green-light: 158 30% 28%;
-    --green-deep: 158 50% 14%;
-    --green-muted: 158 20% 94%;
-    --gold: 38 62% 52%;
-    --gold-light: 38 70% 62%;
+    /* Custom Pangea tokens — navy palette */
+    --navy: 226 72% 18%;
+    --navy-light: 226 55% 26%;
+    --navy-deep: 226 80% 10%;
+    --navy-muted: 226 30% 94%;
+    --gold: 43 52% 55%;
+    --gold-light: 43 62% 65%;
     --warm-white: 45 30% 98%;
-    --cool-gray: 210 12% 55%;
-    --surface: 45 18% 95%;
-    --hero-bg: 158 45% 18%;
+    --cool-gray: 220 12% 55%;
+    --surface: 220 22% 95%;
+    --hero-bg: 226 72% 14%;
+
+    /* Keep --green aliases pointing to navy for backward compat */
+    --green: 226 72% 18%;
+    --green-light: 226 55% 26%;
+    --green-deep: 226 80% 10%;
   }
 
   .dark {
-    --background: 45 20% 97%;
-    --foreground: 210 20% 12%;
+    --background: 220 30% 97%;
+    --foreground: 226 60% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 12%;
+    --card-foreground: 226 60% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 12%;
-    --primary: 158 42% 22%;
+    --popover-foreground: 226 60% 10%;
+    --primary: 226 72% 18%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 15% 93%;
-    --secondary-foreground: 210 20% 12%;
-    --muted: 45 12% 91%;
-    --muted-foreground: 210 12% 48%;
-    --accent: 38 62% 52%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: 220 25% 93%;
+    --secondary-foreground: 226 60% 10%;
+    --muted: 220 20% 91%;
+    --muted-foreground: 220 15% 48%;
+    --accent: 43 52% 55%;
+    --accent-foreground: 226 72% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 210 12% 88%;
-    --input: 210 12% 88%;
-    --ring: 158 42% 22%;
+    --border: 220 18% 88%;
+    --input: 220 18% 88%;
+    --ring: 226 72% 18%;
+    --navy: 226 72% 18%;
+    --navy-light: 226 55% 26%;
+    --navy-deep: 226 80% 10%;
+    --gold: 43 52% 55%;
+    --gold-light: 43 62% 65%;
+    --surface: 220 22% 95%;
+    --hero-bg: 226 72% 14%;
+    --green: 226 72% 18%;
+    --green-light: 226 55% 26%;
+    --green-deep: 226 80% 10%;
   }
 }
 
@@ -100,11 +115,11 @@
   }
 }
 
-/* Green accent rule */
+/* Navy accent rule */
 .green-rule {
   width: 2.5rem;
   height: 2px;
-  background: hsl(var(--green));
+  background: hsl(var(--navy));
 }
 
 /* Overline label */
@@ -114,7 +129,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: hsl(var(--green));
+  color: hsl(var(--navy));
 }
 
 /* Serif italic pull quote style */
@@ -139,7 +154,7 @@
   left: 0;
   width: 0;
   height: 1.5px;
-  background: hsl(var(--green));
+  background: hsl(var(--navy));
   transition: width 0.25s ease;
 }
 
@@ -154,7 +169,7 @@
 }
 
 .pangea-card:hover {
-  box-shadow: 0 8px 32px hsl(var(--green) / 0.08);
+  box-shadow: 0 8px 32px hsl(var(--navy) / 0.08);
   transform: translateY(-2px);
 }
 
@@ -229,8 +244,8 @@
 /* Input focus ring */
 input:focus, textarea:focus {
   outline: none;
-  border-color: hsl(var(--green)) !important;
-  box-shadow: 0 0 0 2px hsl(var(--green) / 0.12);
+  border-color: hsl(var(--navy)) !important;
+  box-shadow: 0 0 0 2px hsl(var(--navy) / 0.12);
 }
 
 /* Custom scrollbar */
@@ -241,11 +256,11 @@ input:focus, textarea:focus {
   background: hsl(var(--background));
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--green) / 0.3);
+  background: hsl(var(--navy) / 0.3);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--green) / 0.55);
+  background: hsl(var(--navy) / 0.55);
 }
 
 /* Smooth scrolled sections */

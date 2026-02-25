@@ -99,7 +99,7 @@ export default function WhatWeDo() {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse at 20% 50%, hsl(158 55% 28% / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(158 60% 10% / 0.5) 0%, transparent 50%)",
+            background: "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
           }}
         />
         {/* Africa SVG background */}
@@ -438,7 +438,7 @@ export default function WhatWeDo() {
                     borderBottom: i < barriers.length - 1 ? "1px solid hsl(45 20% 75% / 0.12)" : "none",
                     transition: "background 0.3s ease",
                   }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 48% 16% / 0.6)"; }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(226 65% 18% / 0.6)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}
                 >
                   <div

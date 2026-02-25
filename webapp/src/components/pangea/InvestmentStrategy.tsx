@@ -49,7 +49,7 @@ export default function InvestmentStrategy() {
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 80% 10%, hsl(158 60% 28% / 0.35) 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, hsl(158 60% 12% / 0.4) 0%, transparent 50%)",
+            "radial-gradient(ellipse at 80% 10%, hsl(226 55% 35% / 0.3) 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
         }}
       />
 
@@ -100,7 +100,7 @@ export default function InvestmentStrategy() {
               fontSize: "0.875rem",
               letterSpacing: "0.01em",
               lineHeight: 1.7,
-              color: "hsl(158 20% 70%)",
+              color: "hsl(226 20% 70%)",
             }}
           >
             Financial inclusion is the trunk from which every other investment theme branches.
@@ -112,8 +112,8 @@ export default function InvestmentStrategy() {
           ref={gridRef as React.RefObject<HTMLDivElement>}
           className="grid grid-cols-1 sm:grid-cols-2 gap-px mb-20"
           style={{
-            background: "hsl(158 40% 14%)",
-            border: "1px solid hsl(158 30% 28% / 0.5)",
+            background: "hsl(226 55% 18%)",
+            border: "1px solid hsl(226 40% 28% / 0.5)",
           }}
         >
           {sectors.map((sector, i) => (
@@ -122,19 +122,19 @@ export default function InvestmentStrategy() {
               className="pangea-card group cursor-default p-8 md:p-10"
               style={{
                 ...fadeUp(gridInView, i * 110),
-                background: "hsl(158 40% 20% / 0.55)",
+                background: "hsl(226 65% 22% / 0.55)",
                 backdropFilter: "blur(4px)",
-                border: "1px solid hsl(158 30% 30% / 0.3)",
+                border: "1px solid hsl(226 40% 30% / 0.3)",
                 transition:
                   "background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLDivElement).style.background =
-                  "hsl(158 40% 22% / 0.75)";
+                  "hsl(226 65% 24% / 0.75)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.background =
-                  "hsl(158 40% 20% / 0.55)";
+                  "hsl(226 65% 22% / 0.55)";
               }}
             >
               {/* Sector number in gold */}
@@ -171,7 +171,7 @@ export default function InvestmentStrategy() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: "0.84rem",
                   lineHeight: 1.75,
-                  color: "hsl(158 15% 65%)",
+                  color: "hsl(226 15% 65%)",
                 }}
               >
                 {sector.description}
@@ -190,7 +190,7 @@ export default function InvestmentStrategy() {
             className="relative px-10 py-12"
             style={{
               border: "1px solid hsl(var(--gold) / 0.22)",
-              background: "hsl(158 40% 15% / 0.6)",
+              background: "hsl(226 55% 18% / 0.6)",
             }}
           >
             {/* Corner accents */}

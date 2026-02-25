@@ -425,7 +425,7 @@ export default function ContactSection() {
                     onMouseEnter={(e) => {
                       if (!isSubmitting) {
                         (e.currentTarget as HTMLButtonElement).style.background =
-                          "hsl(var(--green-deep))";
+                          "hsl(var(--navy-deep))";
                       }
                     }}
                     onMouseLeave={(e) => {

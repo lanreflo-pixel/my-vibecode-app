@@ -108,7 +108,7 @@ export default function Hero() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at 20% 50%, hsl(158 55% 28% / 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(158 60% 10% / 0.5) 0%, transparent 50%)",
+            "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
           zIndex: 0,
         }}
       />
@@ -328,7 +328,7 @@ export default function Hero() {
         className="relative z-10"
         style={{
           borderTop: "1px solid hsl(45 20% 75% / 0.15)",
-          background: "hsl(158 50% 13% / 0.7)",
+          background: "hsl(226 72% 11% / 0.7)",
           backdropFilter: "blur(8px)",
           opacity: statsVisible ? 1 : 0,
           transform: statsVisible ? "translateY(0)" : "translateY(12px)",
