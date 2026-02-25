@@ -59,40 +59,40 @@ const AfricaSVG = ({ opacity = 0.18 }: { opacity?: number }) => (
   </svg>
 );
 
+// Slide order: Toronto → Capital That Opens Doors → Nairobi → A Platform Built → Lagos
+const SLIDE_LABELS = ["Toronto", "Platform", "Nairobi", "Conviction", "Lagos"];
 const TOTAL_SLIDES = 5;
 
-const citySlides = [
-  {
-    city: "Toronto",
+// City slides at indices 0, 2, 4
+const cityData: Record<number, {
+  image: string;
+  overline: string;
+  heading: string[];
+  italicLine: number;
+  body: string;
+}> = {
+  0: {
     image: "/toronto.jpg",
     overline: "Toronto, Canada",
     heading: ["Where Capital", "Meets", "African Ambition"],
     italicLine: 1,
     body: "From Toronto, we source and structure capital from North America's deepest institutional markets, channelling it into Africa's most promising credit opportunities.",
-    cta1: "Our Platform",
-    cta2: "PGI Fund",
   },
-  {
-    city: "Nairobi",
+  2: {
     image: "/nairobi.jpg",
     overline: "Nairobi, Kenya",
     heading: ["East Africa's", "Financial", "Frontier"],
     italicLine: 2,
     body: "Nairobi is the gateway to East Africa's rapidly growing digital finance ecosystem — home to world-leading fintechs, a mobile-first population, and an emerging private credit market.",
-    cta1: "Our Platform",
-    cta2: "PGI Fund",
   },
-  {
-    city: "Lagos",
+  4: {
     image: "/lagos.jpg",
     overline: "Lagos, Nigeria",
     heading: ["Africa's Largest", "Credit", "Opportunity"],
     italicLine: 1,
     body: "Lagos anchors West Africa's financial future. With over 200 million people, 3% formal credit penetration, and a booming fintech sector, Nigeria represents the continent's most compelling investment thesis.",
-    cta1: "Our Platform",
-    cta2: "PGI Fund",
   },
-];
+};
 
 export default function Hero() {
   const [slide, setSlide] = useState(0);
@@ -118,7 +118,6 @@ export default function Hero() {
   const goNext = useCallback(() => goTo((slide + 1) % TOTAL_SLIDES, "next"), [slide, goTo]);
   const goPrev = useCallback(() => goTo((slide - 1 + TOTAL_SLIDES) % TOTAL_SLIDES, "prev"), [slide, goTo]);
 
-  // Auto-advance every 6 seconds
   useEffect(() => {
     const id = setInterval(goNext, 6000);
     return () => clearInterval(id);
@@ -132,8 +131,8 @@ export default function Hero() {
     transition: "opacity 0.42s ease, transform 0.42s ease",
   };
 
-  // City slides are indices 2, 3, 4
-  const citySlide = slide >= 2 ? citySlides[slide - 2] : null;
+  const city = cityData[slide] ?? null;
+  const isAbstract = slide === 1 || slide === 3;
 
   return (
     <section
@@ -141,44 +140,34 @@ export default function Hero() {
       style={{ background: "hsl(var(--hero-bg))" }}
       aria-label="Hero"
     >
-      {/* City photo background (slides 2–4) */}
-      {citySlide && (
+      {/* City photo backgrounds — preloaded but only visible on their slide */}
+      {Object.entries(cityData).map(([idx, c]) => (
         <div
+          key={idx}
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `url(${citySlide.image})`,
+            backgroundImage: `url(${c.image})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
-            opacity: animating ? 0 : 1,
+            opacity: slide === Number(idx) && !animating ? 1 : 0,
             transition: "opacity 0.42s ease",
           }}
         />
-      )}
+      ))}
 
-      {/* Dark overlay for city slides */}
-      {citySlide && (
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            background: "linear-gradient(to right, hsl(226 72% 8% / 0.88) 0%, hsl(226 72% 8% / 0.65) 50%, hsl(226 72% 8% / 0.4) 100%)",
-          }}
-        />
-      )}
+      {/* Dark gradient overlay — always present, stronger on abstract slides */}
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          background: city
+            ? "linear-gradient(to right, hsl(226 72% 8% / 0.9) 0%, hsl(226 72% 8% / 0.6) 55%, hsl(226 72% 8% / 0.35) 100%)"
+            : "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
+          transition: "background 0.42s ease",
+        }}
+      />
 
-      {/* Background radial glows (non-city slides) */}
-      {!citySlide && (
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 20% 50%, hsl(226 55% 35% / 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(226 72% 8% / 0.5) 0%, transparent 50%)",
-            zIndex: 0,
-          }}
-        />
-      )}
-
-      {/* Africa SVG (non-city slides only) */}
-      {!citySlide && (
+      {/* Africa SVG — abstract slides only */}
+      {isAbstract && (
         <div className="absolute inset-0 flex items-center justify-end pointer-events-none" style={{ zIndex: 1 }}>
           <AfricaSVG />
         </div>
@@ -187,122 +176,59 @@ export default function Hero() {
       {/* Slide content */}
       <div
         className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full"
-        style={{ paddingTop: "120px", paddingBottom: "72px" }}
+        style={{ paddingTop: "120px", paddingBottom: "64px" }}
       >
-        {/* Slide 1 — Capital That Opens Doors */}
+        {/* ── Slide 0: Toronto ── */}
         {slide === 0 && (
           <div style={slideStyle}>
-            <div className="flex items-center gap-3 mb-10">
-              <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
-              <span className="label-overline" style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}>
-                Africa Financial Inclusion Platform
-              </span>
-            </div>
-
-            <div className="mb-8 max-w-2xl">
-              <h1
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontWeight: 400,
-                  fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
-                  letterSpacing: "-0.01em",
-                  lineHeight: 1.08,
-                  color: "hsl(45 30% 96%)",
-                }}
-              >
-                <span className="block">Capital That</span>
-                <span className="block italic" style={{ color: "hsl(var(--gold))" }}>Opens Doors</span>
-                <span className="block">Across Africa</span>
-              </h1>
-            </div>
-
-            <div className="mb-10">
-              <p style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
-                fontWeight: 300,
-                lineHeight: 1.72,
-                maxWidth: "500px",
-                color: "hsl(45 15% 72%)",
-                letterSpacing: "0.005em",
-              }}>
-                Pangea is an Africa-focused financial inclusion platform deploying structured private capital
-                into the institutions, fintechs, and entrepreneurs that are building the formal financial system
-                from the ground up.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <button
-                onClick={() => { document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 rounded-sm"
-                style={{ fontFamily: "'Inter', sans-serif", background: "hsl(var(--gold))", color: "hsl(45 20% 12%)", letterSpacing: "0.04em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold-light))"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold))"; }}
-              >
-                Our Platform
-              </button>
-              <button
-                onClick={() => { document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
-                style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.4)", color: "hsl(45 20% 82%)", letterSpacing: "0.04em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.7)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)"; }}
-              >
-                PGI Fund
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
-            </div>
+            <SlideOverline text="Toronto, Canada" />
+            <SlideHeading lines={cityData[0].heading} italicLine={cityData[0].italicLine} />
+            <SlideRule />
+            <SlideBody text={cityData[0].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
 
-        {/* Slide 2 — A Platform Built Around One Conviction */}
+        {/* ── Slide 1: Capital That Opens Doors ── */}
         {slide === 1 && (
           <div style={slideStyle}>
-            <div className="flex items-center gap-3 mb-10">
-              <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
-              <span className="label-overline" style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}>
-                Toronto · Nairobi · Lagos
-              </span>
-            </div>
-
-            <div className="mb-8 max-w-3xl">
-              <h1
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontWeight: 400,
-                  fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
-                  letterSpacing: "-0.01em",
-                  lineHeight: 1.08,
-                  color: "hsl(45 30% 96%)",
-                }}
-              >
-                <span className="block">A Platform Built</span>
-                <span className="block italic" style={{ color: "hsl(45 55% 88%)" }}>Around One Conviction</span>
-              </h1>
-            </div>
-
-            <div
-              style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem" }}
+            <SlideOverline text="Africa Financial Inclusion Platform" />
+            <SlideHeading
+              lines={["Capital That", "Opens Doors", "Across Africa"]}
+              italicLine={1}
+              italicColor="hsl(var(--gold))"
             />
+            <SlideRule />
+            <SlideBody text="Pangea is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, fintechs, and entrepreneurs that are building the formal financial system from the ground up." />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
+          </div>
+        )}
 
-            <div className="mb-10">
-              <p style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
-                fontWeight: 300,
-                lineHeight: 1.72,
-                maxWidth: "480px",
-                color: "hsl(45 15% 72%)",
-                letterSpacing: "0.005em",
-              }}>
-                Private credit as infrastructure for Africa's financial inclusion.
-              </p>
-            </div>
+        {/* ── Slide 2: Nairobi ── */}
+        {slide === 2 && (
+          <div style={slideStyle}>
+            <SlideOverline text="Nairobi, Kenya" />
+            <SlideHeading lines={cityData[2].heading} italicLine={cityData[2].italicLine} />
+            <SlideRule />
+            <SlideBody text={cityData[2].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
+          </div>
+        )}
 
+        {/* ── Slide 3: A Platform Built Around One Conviction ── */}
+        {slide === 3 && (
+          <div style={slideStyle}>
+            <SlideOverline text="Toronto · Nairobi · Lagos" />
+            <SlideHeading
+              lines={["A Platform Built", "Around One Conviction"]}
+              italicLine={1}
+              italicColor="hsl(45 55% 88%)"
+            />
+            <SlideRule />
+            <SlideBody text="Private credit as infrastructure for Africa's financial inclusion." />
             <div className="flex flex-col sm:flex-row gap-4 items-start">
               <button
-                onClick={() => { document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={() => document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" })}
                 className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm"
                 style={{ fontFamily: "'Inter', sans-serif", background: "hsl(45 30% 96%)", color: "hsl(210 20% 12%)", letterSpacing: "0.03em" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(0 0% 100%)"; }}
@@ -311,7 +237,7 @@ export default function Hero() {
                 Explore the Thesis
               </button>
               <button
-                onClick={() => { document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                 className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
                 style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.45)", color: "hsl(45 20% 82%)", letterSpacing: "0.03em" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.75)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
@@ -324,140 +250,146 @@ export default function Hero() {
           </div>
         )}
 
-        {/* City slides (Toronto, Nairobi, Lagos) — slides 2, 3, 4 */}
-        {citySlide && (
+        {/* ── Slide 4: Lagos ── */}
+        {slide === 4 && (
           <div style={slideStyle}>
-            <div className="flex items-center gap-3 mb-10">
-              <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
-              <span className="label-overline" style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}>
-                {citySlide.overline}
-              </span>
-            </div>
-
-            <div className="mb-8 max-w-2xl">
-              <h1
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontWeight: 400,
-                  fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
-                  letterSpacing: "-0.01em",
-                  lineHeight: 1.08,
-                  color: "hsl(45 30% 96%)",
-                }}
-              >
-                {citySlide.heading.map((line, i) => (
-                  <span
-                    key={i}
-                    className="block"
-                    style={i === citySlide.italicLine ? { fontStyle: "italic", color: "hsl(var(--gold))" } : {}}
-                  >
-                    {line}
-                  </span>
-                ))}
-              </h1>
-            </div>
-
-            <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem" }} />
-
-            <div className="mb-10">
-              <p style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
-                fontWeight: 300,
-                lineHeight: 1.72,
-                maxWidth: "520px",
-                color: "hsl(45 15% 80%)",
-                letterSpacing: "0.005em",
-              }}>
-                {citySlide.body}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <button
-                onClick={() => { document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 rounded-sm"
-                style={{ fontFamily: "'Inter', sans-serif", background: "hsl(var(--gold))", color: "hsl(45 20% 12%)", letterSpacing: "0.04em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold-light))"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold))"; }}
-              >
-                {citySlide.cta1}
-              </button>
-              <button
-                onClick={() => { document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
-                style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.4)", color: "hsl(45 20% 82%)", letterSpacing: "0.04em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.7)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)"; }}
-              >
-                {citySlide.cta2}
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
-            </div>
+            <SlideOverline text="Lagos, Nigeria" />
+            <SlideHeading lines={cityData[4].heading} italicLine={cityData[4].italicLine} />
+            <SlideRule />
+            <SlideBody text={cityData[4].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
 
-        {/* Carousel controls */}
-        <div className="flex items-center gap-5 mt-12">
-          {/* Dots */}
-          <div className="flex items-center gap-2">
-            {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i, i > slide ? "next" : "prev")}
-                style={{
-                  width: slide === i ? "1.75rem" : "0.5rem",
-                  height: "0.5rem",
-                  borderRadius: "999px",
-                  background: slide === i ? "hsl(var(--gold))" : "hsl(45 20% 75% / 0.35)",
-                  transition: "all 0.35s ease",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: 0,
-                }}
-                aria-label={`Go to slide ${i + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Arrow buttons */}
-          <div className="flex items-center gap-2 ml-2">
+        {/* ── Carousel controls ── */}
+        <div className="flex items-center gap-6 mt-12">
+          {/* Prev / Next arrows — pill style */}
+          <div className="flex items-center gap-1">
             <button
               onClick={goPrev}
-              className="flex items-center justify-center transition-colors duration-200"
+              className="group flex items-center justify-center transition-all duration-200"
               style={{
-                width: "2.2rem",
-                height: "2.2rem",
-                border: "1px solid hsl(45 20% 75% / 0.25)",
-                borderRadius: "50%",
-                color: "hsl(45 20% 70%)",
-                background: "transparent",
+                width: "2.75rem",
+                height: "2.75rem",
+                borderRadius: "4px",
+                border: "1px solid hsl(45 20% 75% / 0.2)",
+                background: "hsl(226 72% 16% / 0.5)",
+                backdropFilter: "blur(8px)",
+                color: "hsl(45 20% 65%)",
                 cursor: "pointer",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 85% / 0.5)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 92%)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.25)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 70%)"; }}
+              onMouseEnter={(e) => {
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = "hsl(226 72% 22% / 0.7)";
+                el.style.borderColor = "hsl(var(--gold) / 0.4)";
+                el.style.color = "hsl(var(--gold))";
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = "hsl(226 72% 16% / 0.5)";
+                el.style.borderColor = "hsl(45 20% 75% / 0.2)";
+                el.style.color = "hsl(45 20% 65%)";
+              }}
               aria-label="Previous slide"
             >
-              <ChevronLeft size={14} />
+              <ChevronLeft size={16} />
             </button>
             <button
               onClick={goNext}
-              className="flex items-center justify-center transition-colors duration-200"
+              className="group flex items-center justify-center transition-all duration-200"
               style={{
-                width: "2.2rem",
-                height: "2.2rem",
-                border: "1px solid hsl(45 20% 75% / 0.25)",
-                borderRadius: "50%",
-                color: "hsl(45 20% 70%)",
-                background: "transparent",
+                width: "2.75rem",
+                height: "2.75rem",
+                borderRadius: "4px",
+                border: "1px solid hsl(45 20% 75% / 0.2)",
+                background: "hsl(226 72% 16% / 0.5)",
+                backdropFilter: "blur(8px)",
+                color: "hsl(45 20% 65%)",
                 cursor: "pointer",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 85% / 0.5)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 92%)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.25)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 70%)"; }}
+              onMouseEnter={(e) => {
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = "hsl(226 72% 22% / 0.7)";
+                el.style.borderColor = "hsl(var(--gold) / 0.4)";
+                el.style.color = "hsl(var(--gold))";
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = "hsl(226 72% 16% / 0.5)";
+                el.style.borderColor = "hsl(45 20% 75% / 0.2)";
+                el.style.color = "hsl(45 20% 65%)";
+              }}
               aria-label="Next slide"
             >
-              <ChevronRight size={14} />
+              <ChevronRight size={16} />
             </button>
+          </div>
+
+          {/* Slide tabs — labelled tick marks */}
+          <div className="flex items-center gap-0">
+            {SLIDE_LABELS.map((label, i) => {
+              const active = slide === i;
+              return (
+                <button
+                  key={i}
+                  onClick={() => goTo(i, i > slide ? "next" : "prev")}
+                  className="group relative flex flex-col items-center gap-1.5 transition-all duration-300"
+                  style={{
+                    padding: "0 0.75rem",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
+                  aria-label={`Go to slide: ${label}`}
+                >
+                  {/* Track line */}
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "2px",
+                      borderRadius: "1px",
+                      background: active
+                        ? "hsl(var(--gold))"
+                        : "hsl(45 20% 75% / 0.22)",
+                      transition: "background 0.3s ease, transform 0.3s ease",
+                      transform: active ? "scaleY(1.5)" : "scaleY(1)",
+                      transformOrigin: "bottom",
+                      minWidth: "2.5rem",
+                    }}
+                  />
+                  {/* Label */}
+                  <span
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.6rem",
+                      letterSpacing: "0.12em",
+                      fontWeight: active ? 600 : 400,
+                      color: active ? "hsl(var(--gold))" : "hsl(45 15% 48%)",
+                      textTransform: "uppercase",
+                      transition: "color 0.3s ease, font-weight 0.3s ease",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Counter */}
+          <div
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.68rem",
+              color: "hsl(45 15% 45%)",
+              letterSpacing: "0.06em",
+              marginLeft: "auto",
+            }}
+          >
+            <span style={{ color: "hsl(45 30% 72%)", fontWeight: 500 }}>{String(slide + 1).padStart(2, "0")}</span>
+            <span style={{ margin: "0 4px" }}>/</span>
+            {String(TOTAL_SLIDES).padStart(2, "0")}
           </div>
         </div>
       </div>
@@ -511,5 +443,106 @@ export default function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+// ─── Shared sub-components ────────────────────────────────────────────────
+
+function SlideOverline({ text }: { text: string }) {
+  return (
+    <div className="flex items-center gap-3 mb-10">
+      <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.7)" }} />
+      <span
+        className="label-overline"
+        style={{ color: "hsl(var(--gold))", letterSpacing: "0.2em", fontSize: "0.65rem" }}
+      >
+        {text}
+      </span>
+    </div>
+  );
+}
+
+function SlideHeading({
+  lines,
+  italicLine,
+  italicColor = "hsl(var(--gold))",
+}: {
+  lines: string[];
+  italicLine: number;
+  italicColor?: string;
+}) {
+  return (
+    <div className="mb-8 max-w-2xl">
+      <h1
+        style={{
+          fontFamily: "'Playfair Display', serif",
+          fontWeight: 400,
+          fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
+          letterSpacing: "-0.01em",
+          lineHeight: 1.08,
+          color: "hsl(45 30% 96%)",
+        }}
+      >
+        {lines.map((line, i) => (
+          <span
+            key={i}
+            className="block"
+            style={i === italicLine ? { fontStyle: "italic", color: italicColor } : {}}
+          >
+            {line}
+          </span>
+        ))}
+      </h1>
+    </div>
+  );
+}
+
+function SlideRule() {
+  return (
+    <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem" }} />
+  );
+}
+
+function SlideBody({ text }: { text: string }) {
+  return (
+    <div className="mb-10">
+      <p style={{
+        fontFamily: "'Inter', sans-serif",
+        fontSize: "clamp(0.88rem, 1.3vw, 1rem)",
+        fontWeight: 300,
+        lineHeight: 1.72,
+        maxWidth: "520px",
+        color: "hsl(45 15% 78%)",
+        letterSpacing: "0.005em",
+      }}>
+        {text}
+      </p>
+    </div>
+  );
+}
+
+function SlideButtons({ primary, secondary }: { primary: string; secondary: string }) {
+  return (
+    <div className="flex flex-col sm:flex-row gap-4 items-start">
+      <button
+        onClick={() => document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" })}
+        className="px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 rounded-sm"
+        style={{ fontFamily: "'Inter', sans-serif", background: "hsl(var(--gold))", color: "hsl(45 20% 12%)", letterSpacing: "0.04em" }}
+        onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold-light))"; }}
+        onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(var(--gold))"; }}
+      >
+        {primary}
+      </button>
+      <button
+        onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+        className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
+        style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.4)", color: "hsl(45 20% 82%)", letterSpacing: "0.04em" }}
+        onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.7)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
+        onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)"; }}
+      >
+        {secondary}
+        <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+      </button>
+    </div>
   );
 }
