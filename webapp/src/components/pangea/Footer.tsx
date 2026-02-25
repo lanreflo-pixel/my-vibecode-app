@@ -210,33 +210,58 @@ export default function Footer() {
           and consult independent professional advisors.
         </p>
 
-        {/* Download link */}
-        <a
-          href="/api/download/html-export"
-          download="pangea-global-website.html"
-          style={{
-            display: "inline-block",
-            marginTop: "1rem",
-            fontFamily: "'Inter', sans-serif",
-            fontSize: "0.68rem",
-            color: "hsl(45 15% 50%)",
-            textDecoration: "none",
-            border: "1px solid hsl(45 15% 30%)",
-            padding: "0.28rem 0.7rem",
-            borderRadius: "4px",
-            transition: "color 0.2s, border-color 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "hsl(45 30% 70%)";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(45 30% 45%)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "hsl(45 15% 50%)";
-            (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(45 15% 30%)";
-          }}
-        >
-          Download as HTML
-        </a>
+        {/* Download links */}
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "1rem" }}>
+          <a
+            href="/api/download/zip"
+            style={{
+              display: "inline-block",
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.68rem",
+              color: "hsl(43 52% 55%)",
+              textDecoration: "none",
+              border: "1px solid hsl(43 40% 35%)",
+              padding: "0.28rem 0.7rem",
+              borderRadius: "4px",
+              transition: "color 0.2s, border-color 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(43 62% 65%)";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(43 50% 50%)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(43 52% 55%)";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(43 40% 35%)";
+            }}
+          >
+            ↓ Download ZIP
+          </a>
+          <a
+            href="/api/download/html-export"
+            download="pangea-global-website.html"
+            style={{
+              display: "inline-block",
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.68rem",
+              color: "hsl(45 15% 50%)",
+              textDecoration: "none",
+              border: "1px solid hsl(45 15% 30%)",
+              padding: "0.28rem 0.7rem",
+              borderRadius: "4px",
+              transition: "color 0.2s, border-color 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(45 30% 70%)";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(45 30% 45%)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(45 15% 50%)";
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(45 15% 30%)";
+            }}
+          >
+            Download HTML
+          </a>
+        </div>
       </div>
     </footer>
   );
