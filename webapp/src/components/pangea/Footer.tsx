@@ -1,192 +1,213 @@
-const navLinks = [
-  { label: "Thesis", href: "#thesis" },
-  { label: "Approach", href: "#approach" },
-  { label: "Strategy", href: "#strategy" },
-  { label: "Contact", href: "#contact" },
+import { useNavigate } from "react-router-dom";
+
+const platformLinks = [
+  { label: "What We Do", href: "/what-we-do", external: true },
+  { label: "Our Approach", href: "#approach" },
+  { label: "Investment Themes", href: "#strategy" },
+  { label: "The Market", href: "#thesis" },
 ];
 
+const investmentLinks = [
+  { label: "PGI Fund", href: "#contact" },
+  { label: "Investment Strategy", href: "#strategy" },
+  { label: "For Investors", href: "#contact" },
+  { label: "Investor Enquiries", href: "#contact" },
+];
+
+const connectLinks = [
+  { label: "Contact", href: "#contact" },
+  { label: "hello@investpangea.com", href: "mailto:hello@investpangea.com" },
+  { label: "LinkedIn", href: "https://linkedin.com", external: true },
+];
+
+const linkStyle: React.CSSProperties = {
+  fontFamily: "'Inter', sans-serif",
+  fontSize: "0.85rem",
+  fontWeight: 400,
+  color: "hsl(45 15% 70%)",
+  textDecoration: "none",
+  display: "block",
+  transition: "color 0.2s ease",
+  background: "none",
+  border: "none",
+  cursor: "pointer",
+  padding: 0,
+  textAlign: "left" as const,
+};
+
+const columnHeadStyle: React.CSSProperties = {
+  fontFamily: "'Inter', sans-serif",
+  fontSize: "0.65rem",
+  fontWeight: 600,
+  letterSpacing: "0.18em",
+  textTransform: "uppercase" as const,
+  color: "hsl(45 30% 88%)",
+  marginBottom: "1.25rem",
+};
+
 export default function Footer() {
-  const handleNav = (href: string) => {
+  const navigate = useNavigate();
+
+  const handleNav = (href: string, external?: boolean) => {
+    if (external) {
+      if (href.startsWith("http")) {
+        window.open(href, "_blank", "noopener noreferrer");
+      } else {
+        navigate(href);
+      }
+      return;
+    }
+    if (href.startsWith("mailto:")) {
+      window.location.href = href;
+      return;
+    }
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const hoverIn = (e: React.MouseEvent<HTMLElement>) => {
+    (e.currentTarget as HTMLElement).style.color = "hsl(45 30% 95%)";
+  };
+  const hoverOut = (e: React.MouseEvent<HTMLElement>) => {
+    (e.currentTarget as HTMLElement).style.color = "hsl(45 15% 70%)";
+  };
+
   return (
     <footer
-      className="relative"
-      style={{ background: "hsl(var(--card))", borderTop: "1px solid hsl(var(--border))" }}
+      style={{ background: "hsl(var(--hero-bg))" }}
     >
-      {/* Green top accent bar */}
-      <div
-        style={{
-          height: "3px",
-          background: "hsl(var(--primary))",
-        }}
-      />
+      {/* Main footer content */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-14">
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
-        {/* Main footer row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10 mb-10">
-
-          {/* Left — logo + company name */}
-          <div className="flex items-center gap-4">
-            <img
-              src="/pgi-logo.png"
-              alt="PGI"
-              className="w-14 h-14 object-contain flex-shrink-0"
-            />
-            <div>
-              <p
+          {/* Col 1 — Brand */}
+          <div className="md:col-span-1">
+            <div className="flex items-center gap-2 mb-4">
+              <span
                 style={{
                   fontFamily: "'Playfair Display', serif",
                   fontWeight: 500,
-                  fontSize: "1rem",
+                  fontSize: "1.15rem",
+                  color: "hsl(45 30% 96%)",
                   letterSpacing: "0.01em",
-                  color: "hsl(var(--foreground))",
-                  marginBottom: "0.2rem",
                 }}
               >
-                Pangea Global Investments
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.68rem",
-                  letterSpacing: "0.04em",
-                  color: "hsl(var(--muted-foreground))",
-                  marginBottom: "0.1rem",
-                }}
-              >
-                © 2026 Pangea Global Investments Inc.
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.06em",
-                  color: "hsl(var(--muted-foreground))",
-                  opacity: 0.65,
-                }}
-              >
-                Toronto · Nairobi · Lagos
-              </p>
+                Invest<span style={{ color: "hsl(var(--gold))" }}>Pangea</span>
+              </span>
+            </div>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.8rem",
+                lineHeight: 1.75,
+                color: "hsl(45 12% 58%)",
+                maxWidth: "220px",
+              }}
+            >
+              An Africa-focused financial inclusion platform deploying structured private capital into the
+              institutions building formal financial access across the continent.
+            </p>
+          </div>
+
+          {/* Col 2 — Platform */}
+          <div>
+            <p style={columnHeadStyle}>Platform</p>
+            <div className="flex flex-col gap-3">
+              {platformLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => handleNav(link.href, link.external)}
+                  style={linkStyle}
+                  onMouseEnter={hoverIn}
+                  onMouseLeave={hoverOut}
+                >
+                  {link.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Center — nav links */}
-          <nav className="flex flex-wrap gap-6 md:gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className="nav-link"
-                style={{ color: "hsl(var(--muted-foreground))" }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.color =
-                    "hsl(var(--foreground))";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLButtonElement).style.color =
-                    "hsl(var(--muted-foreground))";
-                }}
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* Right — email links */}
-          <div className="flex flex-col gap-2.5">
-            <a
-              href="mailto:partners@investpangea.com"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.78rem",
-                color: "hsl(var(--muted-foreground))",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--primary))";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--muted-foreground))";
-              }}
-            >
-              partners@investpangea.com
-            </a>
-            <a
-              href="mailto:charles@pgi.fund"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.78rem",
-                color: "hsl(var(--muted-foreground))",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--primary))";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--muted-foreground))";
-              }}
-            >
-              charles@pgi.fund
-            </a>
-            <a
-              href="https://pgi.fund"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.78rem",
-                color: "hsl(var(--muted-foreground))",
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--primary))";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color =
-                  "hsl(var(--muted-foreground))";
-              }}
-            >
-              pgi.fund
-            </a>
+          {/* Col 3 — Investment Management */}
+          <div>
+            <p style={columnHeadStyle}>Investment Management</p>
+            <div className="flex flex-col gap-3">
+              {investmentLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => handleNav(link.href)}
+                  style={linkStyle}
+                  onMouseEnter={hoverIn}
+                  onMouseLeave={hoverOut}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {/* Col 4 — Connect */}
+          <div>
+            <p style={columnHeadStyle}>Connect</p>
+            <div className="flex flex-col gap-3">
+              {connectLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => handleNav(link.href, link.external)}
+                  style={linkStyle}
+                  onMouseEnter={hoverIn}
+                  onMouseLeave={hoverOut}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
         </div>
 
         {/* Divider */}
-        <div
-          className="mb-8"
-          style={{ height: "1px", background: "hsl(var(--border))" }}
-        />
+        <div style={{ height: "1px", background: "hsl(45 20% 75% / 0.12)", marginBottom: "1.5rem" }} />
+
+        {/* Bottom row — copyright + locations */}
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+          <p
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.72rem",
+              color: "hsl(45 12% 48%)",
+              letterSpacing: "0.02em",
+            }}
+          >
+            © 2026 Pangea Global Investments. All rights reserved.
+          </p>
+          <p
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.72rem",
+              color: "hsl(45 12% 48%)",
+              letterSpacing: "0.06em",
+            }}
+          >
+            Lagos · Toronto
+          </p>
+        </div>
 
         {/* Legal disclaimer */}
         <p
           style={{
             fontFamily: "'Inter', sans-serif",
-            fontSize: "0.7rem",
-            lineHeight: 1.85,
-            letterSpacing: "0.01em",
-            color: "hsl(var(--muted-foreground))",
-            opacity: 0.65,
-            maxWidth: "860px",
+            fontSize: "0.68rem",
+            lineHeight: 1.8,
+            color: "hsl(45 10% 40%)",
+            maxWidth: "900px",
           }}
         >
-          This website is for informational purposes only and is directed solely at institutional
-          investors, accredited investors, and qualified purchasers. Nothing on this website
-          constitutes an offer to sell or a solicitation of an offer to purchase any securities
-          or investment products. PGI Fund has not been registered with any securities regulatory
-          authority. Investments in private credit funds involve significant risks, including
-          illiquidity, loss of principal, and limited regulatory protections. Target returns are
-          illustrative and not guaranteed.
+          This website is for informational purposes only and does not constitute an offer to sell or a
+          solicitation of an offer to buy any securities or investment products. Investment in private
+          credit involves significant risks, including the risk of loss of principal. Past performance is
+          not indicative of future results. Nothing on this website should be construed as investment,
+          legal, tax, or regulatory advice. Prospective investors should conduct their own due diligence
+          and consult independent professional advisors.
         </p>
       </div>
     </footer>
