@@ -16,7 +16,6 @@ type FormData = z.infer<typeof schema>;
 const contactLines = [
   { label: "Investor Relations", value: "partners@investpangea.com", href: "mailto:partners@investpangea.com" },
   { label: "General", value: "info@pgi.fund", href: "mailto:info@pgi.fund" },
-  { label: "Managing Partner", value: "charles@pgi.fund", href: "mailto:charles@pgi.fund" },
 ];
 
 const inputBase: React.CSSProperties = {
@@ -132,55 +131,6 @@ export default function ContactSection() {
               and accredited investors. We welcome inquiries from prospective LPs, DFI partners,
               and aligned co-investors.
             </p>
-
-            {/* Managing partner card */}
-            <div
-              style={{
-                ...fadeUp(leftInView, 320),
-                background: "hsl(var(--card))",
-                border: "1px solid hsl(var(--border))",
-                borderLeft: "3px solid hsl(var(--primary))",
-                borderRadius: "0.375rem",
-                padding: "1.25rem 1.5rem",
-                marginBottom: "2rem",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontWeight: 500,
-                  fontSize: "1.05rem",
-                  color: "hsl(var(--foreground))",
-                  marginBottom: "0.25rem",
-                }}
-              >
-                Charles 'F. Sanda
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.68rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: "hsl(var(--primary))",
-                  marginBottom: "0.6rem",
-                }}
-              >
-                Managing Partner · PGI Fund I
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.8rem",
-                  lineHeight: 1.65,
-                  color: "hsl(var(--muted-foreground))",
-                }}
-              >
-                1609–576 Front Street West<br />
-                Toronto, Ontario, M5V 0P8
-              </p>
-            </div>
 
             {/* Contact lines */}
             <div style={fadeUp(leftInView, 380)} className="space-y-3">
