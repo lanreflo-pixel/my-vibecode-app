@@ -71,20 +71,12 @@ export default function Navigation() {
               alt="PGI — Pangea Global Investments"
               className="w-[52px] h-[52px] object-contain"
             />
-            <div className="flex flex-col items-start leading-tight">
-              <span
-                className="text-sm font-semibold tracking-wide text-foreground group-hover:text-primary transition-colors duration-300"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                Pangea Global
-              </span>
-              <span
-                className="text-xs tracking-widest uppercase text-muted-foreground"
-                style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.6rem", letterSpacing: "0.16em" }}
-              >
-                Investments
-              </span>
-            </div>
+            <span
+              className="text-foreground group-hover:text-primary transition-colors duration-300"
+              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", whiteSpace: "nowrap" }}
+            >
+              PANGEA GLOBAL INVESTMENTS
+            </span>
           </button>
 
           {/* Desktop Nav — centered */}
@@ -134,10 +126,10 @@ export default function Navigation() {
           <div className="flex items-center gap-3">
             <img src="/pgi-logo.png" alt="PGI" className="w-[44px] h-[44px] object-contain" />
             <span
-              className="text-sm font-semibold text-foreground tracking-wide"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="text-foreground"
+              style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", whiteSpace: "nowrap" }}
             >
-              Pangea Global
+              PANGEA GLOBAL INVESTMENTS
             </span>
           </div>
           <button

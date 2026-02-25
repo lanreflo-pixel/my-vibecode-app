@@ -28,8 +28,7 @@ function nav(active: string) {
     <a href="index.html" class="nav-logo">
       <img src="images/pgi-logo.png" alt="PGI" class="nav-logo-img"/>
       <div class="nav-logo-text">
-        <span class="nav-brand">Pangea Global</span>
-        <span class="nav-sub">Investments</span>
+        <span class="nav-brand">PANGEA GLOBAL INVESTMENTS</span>
       </div>
     </a>
     <div class="nav-links">
@@ -166,8 +165,7 @@ img{max-width:100%;display:block;}
 .nav-logo{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
 .nav-logo-img{width:52px;height:52px;object-fit:contain;}
 .nav-logo-text{display:flex;flex-direction:column;line-height:1.2;}
-.nav-brand{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:500;color:var(--fg);letter-spacing:.01em;}
-.nav-sub{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-fg);}
+.nav-brand{font-family:'Inter',sans-serif;font-size:.72rem;font-weight:600;color:var(--fg);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;}
 .nav-links{display:flex;align-items:center;gap:2rem;position:absolute;left:50%;transform:translateX(-50%);}
 @media(max-width:900px){.nav-links{display:none;}}
 .nav-link{font-size:.82rem;font-weight:500;color:var(--muted-fg);transition:color .2s;position:relative;padding-bottom:2px;}
