@@ -294,7 +294,7 @@ export default function WhatWeDo() {
         </div>
       </section>
 
-      {/* The Problem */}
+      {/* The Problem — left: text, right: stats data */}
       <section
         className="py-24 md:py-32"
         style={{ background: "hsl(var(--surface))" }}
@@ -317,9 +317,10 @@ export default function WhatWeDo() {
               The Problem
             </span>
           </div>
-          <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--green))", marginBottom: "1.5rem", ...fadeUp(problemInView, 60) }} />
+          <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--green))", marginBottom: "2.5rem", ...fadeUp(problemInView, 60) }} />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+            {/* Left — headline + body */}
             <div>
               <h2
                 style={{
@@ -369,61 +370,57 @@ export default function WhatWeDo() {
               </div>
             </div>
 
-            {/* Barriers list */}
+            {/* Right — stats data */}
             <div
-              ref={barriersRef}
-              className="space-y-0 border border-border bg-card"
+              ref={statsRef}
+              className="grid grid-cols-2 border border-border"
             >
-              {barriers.map((b, i) => (
+              {stats.map((stat, i) => (
                 <div
-                  key={b.number}
-                  className="flex gap-5 p-6 group hover:bg-secondary transition-colors duration-300"
+                  key={stat.value}
+                  className="p-6 bg-card group hover:bg-secondary transition-colors duration-300"
                   style={{
-                    ...fadeUp(barriersInView, i * 100),
-                    borderBottom: i < barriers.length - 1 ? "1px solid hsl(var(--border))" : "none",
+                    ...fadeUp(statsInView, i * 80),
+                    borderRight: i % 2 === 0 ? "1px solid hsl(var(--border))" : "none",
+                    borderBottom: i < stats.length - 2 ? "1px solid hsl(var(--border))" : "none",
                   }}
                 >
-                  <div
-                    className="flex-shrink-0 flex items-center justify-center"
+                  <p
                     style={{
-                      width: "2rem",
-                      height: "2rem",
-                      border: "1px solid hsl(var(--green) / 0.35)",
-                      borderRadius: "0.25rem",
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "0.65rem",
-                      fontWeight: 600,
-                      color: "hsl(var(--green))",
-                      letterSpacing: "0.05em",
-                      flexShrink: 0,
-                      marginTop: "2px",
+                      fontFamily: "'Playfair Display', serif",
+                      fontSize: "clamp(1.6rem, 2.8vw, 2.25rem)",
+                      fontWeight: 400,
+                      color: "hsl(var(--primary))",
+                      lineHeight: 1,
+                      marginBottom: "0.6rem",
                     }}
                   >
-                    {b.number}
-                  </div>
-                  <div>
-                    <h4
-                      style={{
-                        fontFamily: "'Playfair Display', serif",
-                        fontWeight: 400,
-                        fontSize: "1rem",
-                        color: "hsl(var(--foreground))",
-                        marginBottom: "0.4rem",
-                      }}
-                    >
-                      {b.title}
-                    </h4>
-                    <p
-                      style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: "0.8rem",
-                        lineHeight: 1.7,
-                        color: "hsl(var(--muted-foreground))",
-                      }}
-                    >
-                      {b.body}
-                    </p>
-                  </div>
+                    {stat.value}
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.72rem",
+                      fontWeight: 500,
+                      letterSpacing: "0.04em",
+                      color: "hsl(var(--foreground))",
+                      lineHeight: 1.5,
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    {stat.label}
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.6rem",
+                      color: "hsl(var(--muted-foreground))",
+                      letterSpacing: "0.06em",
+                      textTransform: "uppercase" as const,
+                    }}
+                  >
+                    {stat.source}
+                  </p>
                 </div>
               ))}
             </div>
@@ -431,16 +428,16 @@ export default function WhatWeDo() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Scale of Opportunity — barriers list below the problem */}
       <section
         className="py-24 md:py-32"
         style={{ background: "hsl(var(--hero-bg))" }}
       >
         <div
-          ref={statsRef}
+          ref={barriersRef}
           className="max-w-7xl mx-auto px-6 md:px-12"
         >
-          <div style={fadeUp(statsInView, 0)} className="mb-4">
+          <div style={fadeUp(barriersInView, 0)} className="mb-4">
             <span
               style={{
                 fontFamily: "'Inter', sans-serif",
@@ -454,10 +451,10 @@ export default function WhatWeDo() {
               The Data
             </span>
           </div>
-          <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem", ...fadeUp(statsInView, 60) }} />
+          <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem", ...fadeUp(barriersInView, 60) }} />
           <h2
             style={{
-              ...fadeUp(statsInView, 120),
+              ...fadeUp(barriersInView, 120),
               fontFamily: "'Playfair Display', serif",
               fontWeight: 400,
               fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
@@ -470,58 +467,61 @@ export default function WhatWeDo() {
             The Scale of the Opportunity
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3" style={{ border: "1px solid hsl(45 20% 75% / 0.12)" }}>
-            {stats.map((stat, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "hsl(45 20% 75% / 0.1)", border: "1px solid hsl(45 20% 75% / 0.12)" }}>
+            {barriers.map((b, i) => (
               <div
-                key={stat.value}
-                className="p-8 group"
+                key={b.number}
+                className="flex gap-5 p-8 group"
                 style={{
-                  ...fadeUp(statsInView, 180 + i * 70),
-                  borderRight: (i % 3 !== 2) ? "1px solid hsl(45 20% 75% / 0.12)" : "none",
-                  borderBottom: i < 3 ? "1px solid hsl(45 20% 75% / 0.12)" : "none",
+                  ...fadeUp(barriersInView, 160 + i * 90),
                   background: "hsl(158 50% 13% / 0.5)",
                   transition: "background 0.3s ease",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 48% 16% / 0.7)"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 50% 13% / 0.5)"; }}
               >
-                <p
+                <div
+                  className="flex-shrink-0 flex items-center justify-center"
                   style={{
-                    fontFamily: "'Playfair Display', serif",
-                    fontSize: "clamp(2rem, 3.5vw, 2.75rem)",
-                    fontWeight: 400,
-                    color: "hsl(var(--gold))",
-                    lineHeight: 1,
-                    marginBottom: "0.75rem",
-                  }}
-                >
-                  {stat.value}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.7rem",
-                    fontWeight: 600,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase" as const,
-                    color: "hsl(45 20% 72%)",
-                    lineHeight: 1.5,
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {stat.label}
-                </p>
-                <p
-                  style={{
+                    width: "2rem",
+                    height: "2rem",
+                    border: "1px solid hsl(var(--gold) / 0.4)",
+                    borderRadius: "0.25rem",
                     fontFamily: "'Inter', sans-serif",
                     fontSize: "0.62rem",
-                    color: "hsl(45 12% 48%)",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase" as const,
+                    fontWeight: 600,
+                    color: "hsl(var(--gold))",
+                    letterSpacing: "0.05em",
+                    flexShrink: 0,
+                    marginTop: "3px",
                   }}
                 >
-                  {stat.source}
-                </p>
+                  {b.number}
+                </div>
+                <div>
+                  <h4
+                    style={{
+                      fontFamily: "'Playfair Display', serif",
+                      fontWeight: 400,
+                      fontSize: "1.05rem",
+                      color: "hsl(45 30% 93%)",
+                      marginBottom: "0.45rem",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {b.title}
+                  </h4>
+                  <p
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.8rem",
+                      lineHeight: 1.72,
+                      color: "hsl(45 12% 60%)",
+                    }}
+                  >
+                    {b.body}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
