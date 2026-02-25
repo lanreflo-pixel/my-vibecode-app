@@ -5,7 +5,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 const navItems = [
   { label: "What We Do", href: "/what-we-do", external: true },
   { label: "Thesis", href: "#thesis" },
-  { label: "Approach", href: "#approach" },
+  { label: "Approach", href: "/our-approach", external: true },
   { label: "Strategy", href: "#strategy" },
   { label: "Contact", href: "#contact" },
 ];
