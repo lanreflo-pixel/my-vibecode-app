@@ -294,7 +294,7 @@ export default function WhatWeDo() {
         </div>
       </section>
 
-      {/* The Problem — left: text, right: stats data */}
+      {/* The Problem */}
       <section
         className="py-24 md:py-32"
         style={{ background: "hsl(var(--surface))" }}
@@ -319,211 +319,172 @@ export default function WhatWeDo() {
           </div>
           <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--green))", marginBottom: "2.5rem", ...fadeUp(problemInView, 60) }} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-            {/* Left — headline + body */}
-            <div>
-              <h2
+          {/* Credit gap — full width */}
+          <div style={fadeUp(problemInView, 120)} className="mb-14">
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontWeight: 400,
+                fontSize: "clamp(1.9rem, 3.5vw, 3rem)",
+                lineHeight: 1.08,
+                letterSpacing: "-0.01em",
+                color: "hsl(var(--foreground))",
+                marginBottom: "1.5rem",
+                maxWidth: "700px",
+              }}
+            >
+              The Credit Gap Is{" "}
+              <span className="italic" style={{ color: "hsl(var(--primary))" }}>Structural.</span>
+              {" "}Not Cyclical.
+            </h2>
+            <div
+              style={fadeUp(problemInView, 200)}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl"
+            >
+              <p
                 style={{
-                  ...fadeUp(problemInView, 120),
-                  fontFamily: "'Playfair Display', serif",
-                  fontWeight: 400,
-                  fontSize: "clamp(1.9rem, 3.5vw, 3rem)",
-                  lineHeight: 1.08,
-                  letterSpacing: "-0.01em",
-                  color: "hsl(var(--foreground))",
-                  marginBottom: "1.75rem",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.88rem",
+                  lineHeight: 1.8,
+                  color: "hsl(var(--muted-foreground))",
                 }}
               >
-                The Credit Gap Is{" "}
-                <span className="italic" style={{ color: "hsl(var(--primary))" }}>Structural.</span>
-                <br />
-                Not Cyclical.
-              </h2>
-
-              <div style={fadeUp(problemInView, 200)} className="space-y-5">
-                <p
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.88rem",
-                    lineHeight: 1.8,
-                    color: "hsl(var(--muted-foreground))",
-                  }}
-                >
-                  Africa has made remarkable progress in financial account ownership. Mobile money has
-                  connected hundreds of millions of people to the financial system for the first time.
-                  But account ownership is not the same as financial access. The real crisis — and the
-                  real opportunity — is the credit gap.
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.88rem",
-                    lineHeight: 1.8,
-                    color: "hsl(var(--muted-foreground))",
-                  }}
-                >
-                  African banks are constrained by short-term deposit bases, rigid collateral requirements,
-                  and capital adequacy rules designed for a different kind of economy. They will not solve
-                  this problem. Fintechs can reach the underserved, but they need debt capital to lend at
-                  scale. Private credit is the missing infrastructure.
-                </p>
-              </div>
+                Africa has made remarkable progress in financial account ownership. Mobile money has
+                connected hundreds of millions of people to the financial system for the first time.
+                But account ownership is not the same as financial access. The real crisis — and the
+                real opportunity — is the credit gap.
+              </p>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.88rem",
+                  lineHeight: 1.8,
+                  color: "hsl(var(--muted-foreground))",
+                }}
+              >
+                African banks are constrained by short-term deposit bases, rigid collateral requirements,
+                and capital adequacy rules designed for a different kind of economy. They will not solve
+                this problem. Fintechs can reach the underserved, but they need debt capital to lend at
+                scale. Private credit is the missing infrastructure.
+              </p>
             </div>
+          </div>
 
-            {/* Right — stats data */}
-            <div
-              ref={statsRef}
-              className="grid grid-cols-2 border border-border"
-            >
-              {stats.map((stat, i) => (
+          {/* Stats + barriers — 3 columns */}
+          <div
+            ref={statsRef}
+            className="grid grid-cols-1 md:grid-cols-3 border border-border"
+          >
+            {/* Col 1 — stats left */}
+            <div className="grid grid-cols-1 border-r border-border">
+              {stats.slice(0, 3).map((stat, i) => (
                 <div
                   key={stat.value}
-                  className="p-6 bg-card group hover:bg-secondary transition-colors duration-300"
+                  className="p-6 bg-card hover:bg-secondary transition-colors duration-300"
                   style={{
-                    ...fadeUp(statsInView, i * 80),
-                    borderRight: i % 2 === 0 ? "1px solid hsl(var(--border))" : "none",
-                    borderBottom: i < stats.length - 2 ? "1px solid hsl(var(--border))" : "none",
+                    ...fadeUp(statsInView, i * 70),
+                    borderBottom: i < 2 ? "1px solid hsl(var(--border))" : "none",
                   }}
                 >
-                  <p
-                    style={{
-                      fontFamily: "'Playfair Display', serif",
-                      fontSize: "clamp(1.6rem, 2.8vw, 2.25rem)",
-                      fontWeight: 400,
-                      color: "hsl(var(--primary))",
-                      lineHeight: 1,
-                      marginBottom: "0.6rem",
-                    }}
-                  >
+                  <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 400, color: "hsl(var(--primary))", lineHeight: 1, marginBottom: "0.5rem" }}>
                     {stat.value}
                   </p>
-                  <p
-                    style={{
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "0.72rem",
-                      fontWeight: 500,
-                      letterSpacing: "0.04em",
-                      color: "hsl(var(--foreground))",
-                      lineHeight: 1.5,
-                      marginBottom: "0.35rem",
-                    }}
-                  >
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", fontWeight: 500, color: "hsl(var(--foreground))", lineHeight: 1.5, marginBottom: "0.3rem" }}>
                     {stat.label}
                   </p>
-                  <p
-                    style={{
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "0.6rem",
-                      color: "hsl(var(--muted-foreground))",
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase" as const,
-                    }}
-                  >
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.58rem", color: "hsl(var(--muted-foreground))", letterSpacing: "0.06em", textTransform: "uppercase" as const }}>
                     {stat.source}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Scale of Opportunity — barriers list below the problem */}
-      <section
-        className="py-24 md:py-32"
-        style={{ background: "hsl(var(--hero-bg))" }}
-      >
-        <div
-          ref={barriersRef}
-          className="max-w-7xl mx-auto px-6 md:px-12"
-        >
-          <div style={fadeUp(barriersInView, 0)} className="mb-4">
-            <span
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.68rem",
-                fontWeight: 600,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase" as const,
-                color: "hsl(var(--gold))",
-              }}
-            >
-              The Data
-            </span>
-          </div>
-          <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)", marginBottom: "1.5rem", ...fadeUp(barriersInView, 60) }} />
-          <h2
-            style={{
-              ...fadeUp(barriersInView, 120),
-              fontFamily: "'Playfair Display', serif",
-              fontWeight: 400,
-              fontSize: "clamp(1.8rem, 3.5vw, 3rem)",
-              lineHeight: 1.1,
-              letterSpacing: "-0.01em",
-              color: "hsl(45 30% 95%)",
-              marginBottom: "3rem",
-            }}
-          >
-            The Scale of the Opportunity
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "hsl(45 20% 75% / 0.1)", border: "1px solid hsl(45 20% 75% / 0.12)" }}>
-            {barriers.map((b, i) => (
-              <div
-                key={b.number}
-                className="flex gap-5 p-8 group"
-                style={{
-                  ...fadeUp(barriersInView, 160 + i * 90),
-                  background: "hsl(158 50% 13% / 0.5)",
-                  transition: "background 0.3s ease",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 48% 16% / 0.7)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 50% 13% / 0.5)"; }}
-              >
+            {/* Col 2 — stats right */}
+            <div className="grid grid-cols-1 border-r border-border">
+              {stats.slice(3).map((stat, i) => (
                 <div
-                  className="flex-shrink-0 flex items-center justify-center"
+                  key={stat.value}
+                  className="p-6 bg-card hover:bg-secondary transition-colors duration-300"
                   style={{
-                    width: "2rem",
-                    height: "2rem",
-                    border: "1px solid hsl(var(--gold) / 0.4)",
-                    borderRadius: "0.25rem",
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.62rem",
-                    fontWeight: 600,
-                    color: "hsl(var(--gold))",
-                    letterSpacing: "0.05em",
-                    flexShrink: 0,
-                    marginTop: "3px",
+                    ...fadeUp(statsInView, (i + 3) * 70),
+                    borderBottom: i < 2 ? "1px solid hsl(var(--border))" : "none",
                   }}
                 >
-                  {b.number}
-                </div>
-                <div>
-                  <h4
-                    style={{
-                      fontFamily: "'Playfair Display', serif",
-                      fontWeight: 400,
-                      fontSize: "1.05rem",
-                      color: "hsl(45 30% 93%)",
-                      marginBottom: "0.45rem",
-                      lineHeight: 1.3,
-                    }}
-                  >
-                    {b.title}
-                  </h4>
-                  <p
-                    style={{
-                      fontFamily: "'Inter', sans-serif",
-                      fontSize: "0.8rem",
-                      lineHeight: 1.72,
-                      color: "hsl(45 12% 60%)",
-                    }}
-                  >
-                    {b.body}
+                  <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 400, color: "hsl(var(--primary))", lineHeight: 1, marginBottom: "0.5rem" }}>
+                    {stat.value}
+                  </p>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", fontWeight: 500, color: "hsl(var(--foreground))", lineHeight: 1.5, marginBottom: "0.3rem" }}>
+                    {stat.label}
+                  </p>
+                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.58rem", color: "hsl(var(--muted-foreground))", letterSpacing: "0.06em", textTransform: "uppercase" as const }}>
+                    {stat.source}
                   </p>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            {/* Col 3 — barriers (Scale of Opportunity) */}
+            <div
+              ref={barriersRef}
+              className="grid grid-cols-1"
+              style={{ background: "hsl(var(--hero-bg))" }}
+            >
+              {barriers.map((b, i) => (
+                <div
+                  key={b.number}
+                  className="flex gap-4 p-6 group"
+                  style={{
+                    ...fadeUp(barriersInView, i * 80),
+                    borderBottom: i < barriers.length - 1 ? "1px solid hsl(45 20% 75% / 0.12)" : "none",
+                    transition: "background 0.3s ease",
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = "hsl(158 48% 16% / 0.6)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}
+                >
+                  <div
+                    className="flex-shrink-0 flex items-center justify-center"
+                    style={{
+                      width: "1.75rem",
+                      height: "1.75rem",
+                      border: "1px solid hsl(var(--gold) / 0.4)",
+                      borderRadius: "0.25rem",
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.58rem",
+                      fontWeight: 600,
+                      color: "hsl(var(--gold))",
+                      flexShrink: 0,
+                      marginTop: "2px",
+                    }}
+                  >
+                    {b.number}
+                  </div>
+                  <div>
+                    <h4
+                      style={{
+                        fontFamily: "'Playfair Display', serif",
+                        fontWeight: 400,
+                        fontSize: "0.95rem",
+                        color: "hsl(45 30% 93%)",
+                        marginBottom: "0.35rem",
+                        lineHeight: 1.3,
+                      }}
+                    >
+                      {b.title}
+                    </h4>
+                    <p
+                      style={{
+                        fontFamily: "'Inter', sans-serif",
+                        fontSize: "0.75rem",
+                        lineHeight: 1.68,
+                        color: "hsl(45 12% 58%)",
+                      }}
+                    >
+                      {b.body}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
