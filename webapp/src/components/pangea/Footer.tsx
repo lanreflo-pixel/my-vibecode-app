@@ -213,7 +213,7 @@ export default function Footer() {
               letterSpacing: "0.06em",
             }}
           >
-            Toronto · Nairobi · Lagos
+            Toronto · Calgary · Lagos · Accra · Abidjan
           </p>
         </div>
 
