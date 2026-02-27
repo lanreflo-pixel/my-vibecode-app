@@ -79,11 +79,11 @@ const cityData: Record<number, {
     body: "From Toronto, we source and structure capital from North America's deepest institutional markets, channelling it into Africa's most promising credit opportunities.",
   },
   2: {
-    image: "/nairobi.jpg",
-    overline: "Nairobi, Kenya",
-    heading: ["East Africa's", "Financial", "Frontier"],
+    image: "/accra.jpg",
+    overline: "Accra, Ghana",
+    heading: ["West Africa's", "Rising", "Capital"],
     italicLine: 2,
-    body: "Nairobi is the gateway to East Africa's rapidly growing digital finance ecosystem — home to world-leading fintechs, a mobile-first population, and an emerging private credit market.",
+    body: "Accra is the beating heart of West Africa's financial transformation — a city of dynamic entrepreneurs, a stable regulatory environment, and an emerging private credit market poised for exponential growth.",
   },
   4: {
     image: "/lagos.jpg",
