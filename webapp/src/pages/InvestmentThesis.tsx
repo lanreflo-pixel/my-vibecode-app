@@ -258,7 +258,7 @@ function PGIFundSection() {
                 maxWidth: "520px",
               }}
             >
-              PGI Fund is Pangea's alternative investment management platform, a private credit vehicle designed to give institutional investors structured, governed access to Africa's financial inclusion opportunity. Built to the standards of international capital markets, anchored in Nigeria, and connected to Canadian and global investor networks.
+              PGI Fund is Pangea's alternative investment management platform, a private credit vehicle designed to give institutional investors structured, governed access to Africa's financial inclusion opportunity. Built to the standards of international capital markets, anchored in Nigeria, and connected to global investor networks.
             </p>
 
             <p
