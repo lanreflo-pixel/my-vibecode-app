@@ -26,22 +26,22 @@ const pillars = [
   {
     icon: Users,
     title: "Impact by Architecture",
-    body: "Impact is embedded in our credit agreements — not reported as a post-hoc narrative. Borrowing base definitions, covenant packages, and reporting requirements are all tied to inclusion metrics. Every loan disbursed by every borrower is traceable to a real outcome.",
+    body: "Impact is embedded in our credit agreements, not reported as a post-hoc narrative. Borrowing base definitions, covenant packages, and reporting requirements are all tied to inclusion metrics. Every loan disbursed is traceable to a real outcome.",
   },
   {
     icon: Globe,
     title: "Cross-Border Intelligence",
-    body: "Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment, and the Canadian and international investor landscape. This dual-axis perspective — local depth and global reach — is how we source, structure, and distribute deals that others cannot access.",
+    body: "Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment, and the international investor landscape. This dual-axis perspective — local depth and global reach — is how we source, structure, and distribute deals that others cannot access.",
   },
   {
     icon: Zap,
     title: "Blended Finance Architecture",
-    body: "By aligning with DFI co-investors — IFC, FMO, Proparco, and development banks — we construct capital stacks where concessional first-loss tranches absorb risk and enhance risk-adjusted returns for commercial capital. Impact arbitrage is a return strategy, not a constraint.",
+    body: "By aligning with institutional impact investors and development banks, we structure capital stacks where concessional first-loss tranches absorb risk and enhance risk-adjusted returns for commercial capital. Impact arbitrage is a return strategy, not a constraint.",
   },
   {
     icon: Shield,
     title: "Institutional-Grade Governance",
-    body: "Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards — GIIN IRIS+ impact measurement, 2X Challenge gender lens criteria, LMA-compliant documentation, and quarterly financial reporting.",
+    body: "Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards — 2X Challenge gender lens criteria, LMA-compliant documentation, and quarterly financial reporting.",
   },
   {
     icon: RefreshCw,
@@ -236,7 +236,7 @@ export default function OurApproach() {
                   color: "hsl(var(--foreground))",
                 }}
               >
-                We do not invest in fintechs. We are the debt infrastructure behind them.
+                We do invest in fintechs. We are the debt infrastructure behind financial inclusion platforms in Africa.
               </p>
             </div>
             <div>
