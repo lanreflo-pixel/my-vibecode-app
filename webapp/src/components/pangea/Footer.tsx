@@ -14,6 +14,13 @@ const investmentLinks = [
   { label: "Investor Enquiries", href: "#contact" },
 ];
 
+const investorRelationsLinks = [
+  { label: "Invest with Pangea", href: "https://investpangea.com", external: true },
+  { label: "Investor Portal", href: "https://investpangea.com", external: true },
+  { label: "Fund Documents", href: "https://investpangea.com", external: true },
+  { label: "Investor Enquiries", href: "#contact" },
+];
+
 const connectLinks = [
   { label: "Contact", href: "#contact" },
   { label: "hello@investpangea.com", href: "mailto:hello@investpangea.com" },
@@ -78,7 +85,7 @@ export default function Footer() {
     >
       {/* Main footer content */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8 mb-14">
 
           {/* Col 1 — Brand */}
           <div className="md:col-span-1">
@@ -145,7 +152,25 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 4 — Connect */}
+          {/* Col 4 — Investor Relations */}
+          <div>
+            <p style={columnHeadStyle}>Investor Relations</p>
+            <div className="flex flex-col gap-3">
+              {investorRelationsLinks.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => handleNav(link.href, link.external)}
+                  style={linkStyle}
+                  onMouseEnter={hoverIn}
+                  onMouseLeave={hoverOut}
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Col 5 — Connect */}
           <div>
             <p style={columnHeadStyle}>Connect</p>
             <div className="flex flex-col gap-3">
