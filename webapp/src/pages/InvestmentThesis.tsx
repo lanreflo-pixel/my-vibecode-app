@@ -32,7 +32,7 @@ const investmentVerticals = [
     tagColor: "hsl(var(--gold))",
     tagBg: "hsl(43 52% 55% / 0.08)",
     title: "Gender Lens Investing",
-    body: "Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion, executed with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock DFI concessional capital and represent a systematically underpriced segment.",
+    body: "Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion, executed with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock concessional capital and represent a systematically underpriced segment.",
   },
   {
     num: "03",
