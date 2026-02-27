@@ -236,7 +236,7 @@ export default function OurApproach() {
                   color: "hsl(var(--foreground))",
                 }}
               >
-                We do invest in fintechs. We are the debt infrastructure behind financial inclusion platforms in Africa.
+                We do invest in fintechs. We are the debt infrastructure behind financial inclusion platforms in Africa, the warehouse line that allows a Nigerian digital lender to grow from 5,000 to 50,000 borrowers.
               </p>
             </div>
             <div>
@@ -249,8 +249,7 @@ export default function OurApproach() {
                   color: "hsl(var(--muted-foreground))",
                 }}
               >
-                The warehouse line that allows a Nigerian digital lender to grow from 5,000 to 50,000
-                borrowers. Our return is contractual. Our impact is measurable. Our approach is institutional.
+                Our return is contractual. Our impact is measurable. Our approach is institutional.
               </p>
 
               {/* Three attributes */}
