@@ -99,7 +99,7 @@ export default function TheProblem() {
                 ownership. Mobile money has connected hundreds of millions of
                 people to the financial system for the first time. But account
                 ownership is not the same as financial access. The real crisis
-                — and the real opportunity — is the credit gap.
+                and the real opportunity is the credit gap.
               </p>
               <p
                 className="text-muted-foreground leading-relaxed"
