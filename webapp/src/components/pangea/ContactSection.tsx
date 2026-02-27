@@ -18,6 +18,31 @@ const contactLines = [
   { label: "General", value: "info@pgi.fund", href: "mailto:info@pgi.fund" },
 ];
 
+const offices = [
+  {
+    city: "Toronto, ON",
+    address: "576 Front Street West",
+    cityLine: "Toronto, ON  M5V 0P8",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=576+Front+Street+West+Toronto+ON+M5V+0P8",
+    mapEmbed: "https://maps.googleapis.com/maps/api/staticmap?center=576+Front+Street+West,Toronto,ON,M5V+0P8&zoom=15&size=400x200&markers=color:red%7C576+Front+Street+West,Toronto,ON&key=AIzaSyD-placeholder",
+    mapsSearch: "576 Front Street West, Toronto, ON M5V 0P8",
+  },
+  {
+    city: "Calgary, AB",
+    address: "Suite 1900, 350 7th Avenue SW",
+    cityLine: "Calgary, AB  T2P 3N9",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=350+7th+Avenue+SW+Calgary+AB+T2P+3N9",
+    mapsSearch: "350 7th Avenue SW, Calgary, AB T2P 3N9",
+  },
+  {
+    city: "Lagos, Nigeria",
+    address: "Office 7, Black Pearl Tower (Tower A)",
+    cityLine: "Eko Pearl Towers, Eko Atlantic City, Victoria Island, Lagos",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Eko+Pearl+Towers+Eko+Atlantic+City+Victoria+Island+Lagos",
+    mapsSearch: "Eko Pearl Towers, Eko Atlantic City, Victoria Island, Lagos",
+  },
+];
+
 const inputBase: React.CSSProperties = {
   display: "block",
   width: "100%",
@@ -133,7 +158,7 @@ export default function ContactSection() {
             </p>
 
             {/* Contact lines */}
-            <div style={fadeUp(leftInView, 380)} className="space-y-3">
+            <div style={fadeUp(leftInView, 380)} className="space-y-3 mb-12">
               {contactLines.map((line) => (
                 <div
                   key={line.label}
@@ -179,6 +204,116 @@ export default function ContactSection() {
                   </a>
                 </div>
               ))}
+            </div>
+
+            {/* Phone */}
+            <div style={fadeUp(leftInView, 440)} className="mb-12">
+              <div style={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: "0.75rem",
+                padding: "0.6rem 0",
+                borderBottom: "1px solid hsl(var(--border))",
+              }}>
+                <span style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.7rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "hsl(var(--muted-foreground))",
+                  minWidth: "9rem",
+                  flexShrink: 0,
+                }}>Phone</span>
+                <a href="tel:+15875868028" style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.875rem",
+                  color: "hsl(var(--foreground))",
+                  textDecoration: "none",
+                  transition: "color 0.2s ease",
+                }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--primary))"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--foreground))"; }}
+                >+1 (587) 586 8028</a>
+              </div>
+            </div>
+
+            {/* Offices */}
+            <div style={fadeUp(leftInView, 500)}>
+              <p style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.65rem",
+                fontWeight: 600,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "hsl(var(--muted-foreground))",
+                marginBottom: "1rem",
+              }}>Our Offices</p>
+              <div className="flex flex-col gap-4">
+                {offices.map((office) => (
+                  <a
+                    key={office.city}
+                    href={office.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "none" }}
+                  >
+                    <div
+                      style={{
+                        border: "1px solid hsl(var(--border))",
+                        borderRadius: "6px",
+                        overflow: "hidden",
+                        transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                        cursor: "pointer",
+                      }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLDivElement).style.borderColor = "hsl(var(--primary) / 0.5)";
+                        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 12px hsl(var(--primary) / 0.08)";
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLDivElement).style.borderColor = "hsl(var(--border))";
+                        (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                      }}
+                    >
+                      {/* Map thumbnail via OpenStreetMap iframe */}
+                      <div style={{ width: "100%", height: "120px", background: "hsl(var(--surface))", overflow: "hidden", position: "relative" }}>
+                        <iframe
+                          title={office.city}
+                          src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapsSearch)}&output=embed&z=15`}
+                          style={{ width: "100%", height: "200px", border: "none", marginTop: "-40px", pointerEvents: "none" }}
+                          loading="lazy"
+                        />
+                        {/* Overlay to block iframe interaction and make whole card clickable */}
+                        <div style={{ position: "absolute", inset: 0 }} />
+                      </div>
+                      {/* Address text */}
+                      <div style={{ padding: "0.75rem 1rem", background: "hsl(var(--card))" }}>
+                        <p style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: "hsl(var(--primary))",
+                          marginBottom: "0.2rem",
+                        }}>{office.city}</p>
+                        <p style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.8rem",
+                          color: "hsl(var(--foreground))",
+                          lineHeight: 1.5,
+                        }}>{office.address}</p>
+                        <p style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontSize: "0.75rem",
+                          color: "hsl(var(--muted-foreground))",
+                          lineHeight: 1.5,
+                        }}>{office.cityLine}</p>
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
