@@ -216,7 +216,7 @@ function PGIFundSection() {
           transition: "opacity 0.7s ease, transform 0.7s ease",
         }}
       >
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="grid md:grid-cols-3 gap-12 items-center">
           {/* Left — text */}
           <div>
             <div className="flex items-center gap-3 mb-8">
@@ -285,6 +285,20 @@ function PGIFundSection() {
             >
               PGI Fund operates as a separate investment management entity. For investment terms, fund structure, and investor enquiries, please visit pgi.fund directly.
             </p>
+          </div>
+
+          {/* Middle — fund details image */}
+          <div className="flex justify-center">
+            <img
+              src="/fund-details.png"
+              alt="Fund Details"
+              style={{
+                width: "100%",
+                maxWidth: "300px",
+                borderRadius: "4px",
+                display: "block",
+              }}
+            />
           </div>
 
           {/* Right — card */}
