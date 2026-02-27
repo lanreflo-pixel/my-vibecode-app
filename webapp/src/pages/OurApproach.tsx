@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Layers, Users, Globe, Zap, Shield, RefreshCw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Navigation from "@/components/pangea/Navigation";
 import Footer from "@/components/pangea/Footer";
 
@@ -15,103 +15,6 @@ function useInView(threshold = 0.15) {
     return () => obs.disconnect();
   }, [threshold]);
   return { ref, inView };
-}
-
-const pillars = [
-  {
-    icon: Layers,
-    title: "Structured Private Debt",
-    body: "We deploy capital as senior secured debt, warehouse lines, revolvers, and term loans, not equity. This means we sit first in the repayment waterfall, earn contractually, and have enforceable covenants over borrower behaviour. Structure is our edge.",
-  },
-  {
-    icon: Users,
-    title: "Impact by Architecture",
-    body: "Impact is embedded in our credit agreements, not reported as a post-hoc narrative. Borrowing base definitions, covenant packages, and reporting requirements are all tied to inclusion metrics. Every loan disbursed is traceable to a real outcome.",
-  },
-  {
-    icon: Globe,
-    title: "Cross-Border Intelligence",
-    body: "Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment, and the international investor landscape. This dual-axis perspective, local depth and global reach, is how we source, structure, and distribute deals that others cannot access.",
-  },
-  {
-    icon: Zap,
-    title: "Blended Finance Architecture",
-    body: "By aligning with institutional impact investors and development banks, we structure capital stacks where concessional first-loss tranches absorb risk and enhance risk-adjusted returns for commercial capital. Impact arbitrage is a return strategy, not a constraint.",
-  },
-  {
-    icon: Shield,
-    title: "Institutional-Grade Governance",
-    body: "Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards, 2X Challenge gender lens criteria, LMA-compliant documentation, and quarterly financial reporting.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Recycling & Compounding",
-    body: "Short-tenor debt facilities, 12 to 36 months, allow capital to be recycled two to three times over a fund life. This compounding effect amplifies impact and returns simultaneously. A $5M warehouse line deployed twice generates $10M in credit access from a single allocation.",
-  },
-];
-
-function PillarCard({ pillar, index }: { pillar: typeof pillars[0]; index: number }) {
-  const { ref, inView } = useInView(0.1);
-  const Icon = pillar.icon;
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "translateY(0)" : "translateY(24px)",
-        transition: `opacity 0.6s ease ${index * 80}ms, transform 0.6s ease ${index * 80}ms`,
-        background: "hsl(var(--card))",
-        border: "1px solid hsl(var(--border))",
-        borderRadius: "2px",
-        padding: "2rem",
-        display: "flex",
-        flexDirection: "column" as const,
-        gap: "1rem",
-      }}
-    >
-      {/* Icon block */}
-      <div
-        style={{
-          width: "2.75rem",
-          height: "2.75rem",
-          background: "hsl(var(--hero-bg))",
-          borderRadius: "4px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0,
-        }}
-      >
-        <Icon size={16} color="hsl(var(--gold))" strokeWidth={1.5} />
-      </div>
-
-      {/* Title */}
-      <h3
-        style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: "1.1rem",
-          fontWeight: 400,
-          color: "hsl(var(--gold))",
-          lineHeight: 1.3,
-        }}
-      >
-        {pillar.title}
-      </h3>
-
-      {/* Body */}
-      <p
-        style={{
-          fontFamily: "'Inter', sans-serif",
-          fontSize: "0.875rem",
-          fontWeight: 400,
-          lineHeight: 1.75,
-          color: "hsl(var(--muted-foreground))",
-        }}
-      >
-        {pillar.body}
-      </p>
-    </div>
-  );
 }
 
 export default function OurApproach() {
@@ -284,10 +187,9 @@ export default function OurApproach() {
         </div>
       </section>
 
-      {/* ── Six Pillars ── */}
+      {/* ── The Debt Investor's Lens ── */}
       <section style={{ padding: "80px 0 100px" }}>
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Section label */}
           <div className="flex items-center gap-3 mb-14">
             <div style={{ width: "2rem", height: "1px", background: "hsl(var(--gold) / 0.5)" }} />
             <span
@@ -299,14 +201,66 @@ export default function OurApproach() {
                 color: "hsl(var(--gold))",
               }}
             >
-              Six Pillars
+              Our Lens
             </span>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {pillars.map((pillar, i) => (
-              <PillarCard key={pillar.title} pillar={pillar} index={i} />
-            ))}
+          <div className="grid md:grid-cols-2 gap-16 items-start">
+            {/* Left — headline */}
+            <div>
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(2rem, 3.8vw, 3.2rem)",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.015em",
+                  color: "hsl(var(--foreground))",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                We are Capital Aggregators{" "}
+                <span style={{ fontStyle: "italic", color: "hsl(var(--gold))" }}>
+                  and Economic Athletes…
+                </span>
+              </h2>
+              <div style={{ width: "2.5rem", height: "2px", background: "hsl(var(--gold) / 0.6)" }} />
+            </div>
+
+            {/* Right — body text */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+              <h3
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontWeight: 400,
+                  fontSize: "1.25rem",
+                  color: "hsl(var(--foreground))",
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                The Debt Investor's Lens
+              </h3>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.9375rem",
+                  lineHeight: 1.8,
+                  color: "hsl(var(--muted-foreground))",
+                }}
+              >
+                Pangea structures senior secured debt facilities to proven operators in West Africa and beyond. Our facilities are USD-denominated, senior-secured, and covenant-rich. We sit at the top of the capital stack, with legal frameworks designed for institutional investors.
+              </p>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.9375rem",
+                  lineHeight: 1.8,
+                  color: "hsl(var(--muted-foreground))",
+                }}
+              >
+                Every borrower undergoes rigorous credit underwriting: operating history, portfolio quality, team assessment, regulatory compliance, and ESG alignment. We lend where we have conviction.
+              </p>
+            </div>
           </div>
         </div>
       </section>
