@@ -356,6 +356,8 @@ export default function OurApproach() {
         </div>
       </section>
 
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, hsl(var(--border)), transparent)" }} />
+
       <Footer />
     </div>
   );
