@@ -234,6 +234,38 @@ export default function Footer() {
           legal, tax, or regulatory advice. Prospective investors should conduct their own due diligence
           and consult independent professional advisors.
         </p>
+
+        {/* Download static site */}
+        <div style={{ marginTop: "1.5rem" }}>
+          <a
+            href="/pangea-website.zip"
+            download
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.72rem",
+              fontWeight: 500,
+              color: "hsl(var(--gold))",
+              textDecoration: "none",
+              border: "1px solid hsl(var(--gold) / 0.5)",
+              borderRadius: "4px",
+              padding: "0.3rem 0.65rem",
+              background: "transparent",
+              letterSpacing: "0.02em",
+              display: "inline-block",
+              transition: "border-color 0.2s ease, color 0.2s ease",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(var(--gold))";
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--gold))";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = "hsl(var(--gold) / 0.5)";
+              (e.currentTarget as HTMLAnchorElement).style.color = "hsl(var(--gold))";
+            }}
+          >
+            ↓ Download Static Site
+          </a>
+        </div>
       </div>
     </footer>
   );
