@@ -59,11 +59,11 @@ const AfricaSVG = ({ opacity = 0.18 }: { opacity?: number }) => (
   </svg>
 );
 
-// Slide order: Toronto → Capital That Opens Doors → Nairobi → A Platform Built → Lagos
-const SLIDE_LABELS = ["Toronto", "Platform", "Accra", "Conviction", "Ivory Coast"];
+// Slide order: Platform → Toronto → Calgary → Accra → Abidjan
+const SLIDE_LABELS = ["Platform", "Toronto", "Calgary", "Accra", "Ivory Coast"];
 const TOTAL_SLIDES = 5;
 
-// City slides at indices 0, 2, 4
+// City slides at indices 1, 2, 3, 4
 const cityData: Record<number, {
   image: string;
   overline: string;
@@ -71,7 +71,7 @@ const cityData: Record<number, {
   italicLine: number;
   body: string;
 }> = {
-  0: {
+  1: {
     image: "/toronto.jpg",
     overline: "Toronto, Canada",
     heading: ["Where Capital", "Meets", "African Ambition"],
@@ -79,18 +79,25 @@ const cityData: Record<number, {
     body: "From Toronto, we source and structure capital from North America's deepest institutional markets, channelling it into Africa's most promising credit opportunities.",
   },
   2: {
+    image: "/lagos.jpg",
+    overline: "Calgary, Canada",
+    heading: ["Where Energy Capital", "Meets African", "Transition"],
+    italicLine: 2,
+    body: "From Calgary, we draw on Canada's energy investment expertise and one of North America's most sophisticated pools of resource and infrastructure capital, directing it toward Africa's just energy transition and the private credit opportunities that sit behind it.",
+  },
+  3: {
     image: "/accra.jpg",
     overline: "Accra, Ghana",
-    heading: ["West Africa's", "Rising", "Capital"],
-    italicLine: 2,
-    body: "Accra is the beating heart of West Africa's financial transformation — a city of dynamic entrepreneurs, a stable regulatory environment, and an emerging private credit market poised for exponential growth.",
+    heading: ["West Africa's", "Gateway", "Economy"],
+    italicLine: 1,
+    body: "Accra is the region's most stable financial market — investment-grade sovereign, a maturing capital markets ecosystem, and a fintech sector growing at 40% annually. Ghana anchors our West Africa expansion as the credible bridge between Nigerian scale and Francophone opportunity.",
   },
   4: {
     image: "/ivorycoast.jpg",
     overline: "Abidjan, Côte d'Ivoire",
-    heading: ["The Pearl of", "West Africa's", "Finance"],
-    italicLine: 1,
-    body: "Abidjan is Francophone Africa's premier financial hub — a cosmopolitan city with deep trade finance roots, a thriving business climate, and a rapidly expanding private credit landscape.",
+    heading: ["The Francophone", "Frontier"],
+    italicLine: 0,
+    body: "Abidjan is the economic capital of Francophone West Africa, home to the BRVM regional stock exchange, the WAEMU monetary union, and a financial inclusion gap larger than its GDP growth story suggests. We deploy here where the credit opportunity is structural and the competition for institutional capital is nearly absent.",
   },
 };
 
@@ -132,7 +139,7 @@ export default function Hero() {
   };
 
   const city = cityData[slide] ?? null;
-  const isAbstract = slide === 1 || slide === 3;
+  const isAbstract = slide === 0;
 
   return (
     <section
@@ -178,19 +185,8 @@ export default function Hero() {
         className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full"
         style={{ paddingTop: "120px", paddingBottom: "64px" }}
       >
-        {/* ── Slide 0: Toronto ── */}
+        {/* ── Slide 0: Platform ── */}
         {slide === 0 && (
-          <div style={slideStyle}>
-            <SlideOverline text="Toronto, Canada" />
-            <SlideHeading lines={cityData[0].heading} italicLine={cityData[0].italicLine} />
-            <SlideRule />
-            <SlideBody text={cityData[0].body} />
-            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
-          </div>
-        )}
-
-        {/* ── Slide 1: Capital That Opens Doors ── */}
-        {slide === 1 && (
           <div style={slideStyle}>
             <SlideOverline text="Africa Financial Inclusion Platform" />
             <SlideHeading
@@ -199,15 +195,26 @@ export default function Hero() {
               italicColor="hsl(var(--gold))"
             />
             <SlideRule />
-            <SlideBody text="Pangea is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, fintechs, and entrepreneurs that are building the formal financial system from the ground up." />
+            <SlideBody text="PANGEA is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, FinTechs and entrepreneurs that are building the formal financial ecosystem from the ground up." />
             <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
 
-        {/* ── Slide 2: Nairobi ── */}
+        {/* ── Slide 1: Toronto ── */}
+        {slide === 1 && (
+          <div style={slideStyle}>
+            <SlideOverline text={cityData[1].overline} />
+            <SlideHeading lines={cityData[1].heading} italicLine={cityData[1].italicLine} />
+            <SlideRule />
+            <SlideBody text={cityData[1].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
+          </div>
+        )}
+
+        {/* ── Slide 2: Calgary ── */}
         {slide === 2 && (
           <div style={slideStyle}>
-            <SlideOverline text="Nairobi, Kenya" />
+            <SlideOverline text={cityData[2].overline} />
             <SlideHeading lines={cityData[2].heading} italicLine={cityData[2].italicLine} />
             <SlideRule />
             <SlideBody text={cityData[2].body} />
@@ -215,45 +222,21 @@ export default function Hero() {
           </div>
         )}
 
-        {/* ── Slide 3: A Platform Built Around One Conviction ── */}
+        {/* ── Slide 3: Accra ── */}
         {slide === 3 && (
           <div style={slideStyle}>
-            <SlideOverline text="Toronto · Nairobi · Lagos" />
-            <SlideHeading
-              lines={["A Platform Built", "Around One Conviction"]}
-              italicLine={1}
-              italicColor="hsl(45 55% 88%)"
-            />
+            <SlideOverline text={cityData[3].overline} />
+            <SlideHeading lines={cityData[3].heading} italicLine={cityData[3].italicLine} />
             <SlideRule />
-            <SlideBody text="Private credit as infrastructure for Africa's financial inclusion." />
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <button
-                onClick={() => document.getElementById("thesis")?.scrollIntoView({ behavior: "smooth" })}
-                className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm"
-                style={{ fontFamily: "'Inter', sans-serif", background: "hsl(45 30% 96%)", color: "hsl(210 20% 12%)", letterSpacing: "0.03em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(0 0% 100%)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = "hsl(45 30% 96%)"; }}
-              >
-                Explore the Thesis
-              </button>
-              <button
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-                className="px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm flex items-center gap-2 group"
-                style={{ fontFamily: "'Inter', sans-serif", border: "1.5px solid hsl(45 20% 75% / 0.45)", color: "hsl(45 20% 82%)", letterSpacing: "0.03em" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 30% 90% / 0.75)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 30% 95%)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(45 20% 75% / 0.45)"; (e.currentTarget as HTMLButtonElement).style.color = "hsl(45 20% 82%)"; }}
-              >
-                Request Information
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </button>
-            </div>
+            <SlideBody text={cityData[3].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
 
-        {/* ── Slide 4: Lagos ── */}
+        {/* ── Slide 4: Abidjan, Ivory Coast ── */}
         {slide === 4 && (
           <div style={slideStyle}>
-            <SlideOverline text="Lagos, Nigeria" />
+            <SlideOverline text={cityData[4].overline} />
             <SlideHeading lines={cityData[4].heading} italicLine={cityData[4].italicLine} />
             <SlideRule />
             <SlideBody text={cityData[4].body} />
