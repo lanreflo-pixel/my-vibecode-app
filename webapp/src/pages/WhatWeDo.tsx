@@ -21,32 +21,32 @@ const services = [
   {
     number: "01",
     title: "Capital Deployment",
-    body: "We channel institutional and impact capital into structured debt facilities — warehouse lines, revolving credit, and term loans — for the fintechs, microfinance institutions, and SME lenders that are expanding formal financial access across West Africa and beyond.",
+    body: "We channel institutional and impact capital into structured debt facilities, warehouse lines, revolving credit, and term loans, for the fintechs, microfinance institutions, and SME lenders that are expanding formal financial access across West Africa and beyond.",
   },
   {
     number: "02",
     title: "Ecosystem Engagement",
-    body: "We work alongside regulators, development finance institutions, and private sector partners to build the operating environment that enables financial inclusion at scale — from policy dialogue to market infrastructure development.",
+    body: "We work alongside regulators, development finance institutions, and private sector partners to build the operating environment that enables financial inclusion at scale, from policy dialogue to market infrastructure development.",
   },
   {
     number: "03",
     title: "Investor Access",
-    body: "Through our investment management platform at PGI Fund, we provide institutional investors — commercial, impact, and concessional — with structured access to Africa's private credit opportunity with institutional-grade reporting, governance, and risk management.",
+    body: "Through our investment management platform at PGI Fund, we provide institutional investors, commercial, impact, and concessional, with structured access to Africa's private credit opportunity with institutional-grade reporting, governance, and risk management.",
   },
   {
     number: "04",
     title: "Knowledge & Insight",
-    body: "We publish research, data, and analysis on Africa's financial inclusion landscape — helping investors, policymakers, and practitioners make more informed decisions. Our cross-border lens, spanning Nigeria, West Africa, and North America, is central to how we think.",
+    body: "We publish research, data, and analysis on Africa's financial inclusion landscape, helping investors, policymakers, and practitioners make more informed decisions. Our cross-border lens, spanning Nigeria, West Africa, and North America, is central to how we think.",
   },
 ];
 
 const stats = [
   { value: "26%", label: "Nigerian Adults Remain Formally Unbanked", source: "EFInA / CBN, 2023" },
   { value: "3%", label: "Formal Credit Penetration in Nigeria vs 40% CBN Target", source: "CBN, 2023" },
-  { value: "$9B", label: "Unmet Annual SME Credit Demand — Nigeria Alone", source: "IFC, 2022" },
-  { value: "600M", label: "Africans Without Reliable Electricity — Served via Fintech-Enabled PAYG", source: "IEA, 2024" },
+  { value: "$9B", label: "Unmet Annual SME Credit Demand, Nigeria Alone", source: "IFC, 2022" },
+  { value: "600M", label: "Africans Without Reliable Electricity, Served via Fintech-Enabled PAYG", source: "IEA, 2024" },
   { value: "55%", label: "Of the Global Unbanked Population Are Women", source: "World Bank Findex, 2025" },
-  { value: "$100B", label: "Annual African Remittances — Cross-Border Fintech Opportunity", source: "World Bank, 2024" },
+  { value: "$100B", label: "Annual African Remittances, Cross-Border Fintech Opportunity", source: "World Bank, 2024" },
 ];
 
 const barriers = [
@@ -351,8 +351,8 @@ export default function WhatWeDo() {
               >
                 Africa has made remarkable progress in financial account ownership. Mobile money has
                 connected hundreds of millions of people to the financial system for the first time.
-                But account ownership is not the same as financial access. The real crisis — and the
-                real opportunity — is the credit gap.
+                But account ownership is not the same as financial access. The real crisis and the
+                real opportunity is the credit gap.
               </p>
               <p
                 style={{
@@ -540,7 +540,7 @@ export default function WhatWeDo() {
                 color: "hsl(var(--muted-foreground))",
               }}
             >
-              — The Pangea Investment Thesis, 2026
+              — The Pangea Group
             </p>
           </div>
         </div>

@@ -21,7 +21,7 @@ const pillars = [
   {
     icon: Layers,
     title: "Structured Private Debt",
-    body: "We deploy capital as senior secured debt — warehouse lines, revolvers, and term loans — not equity. This means we sit first in the repayment waterfall, earn contractually, and have enforceable covenants over borrower behaviour. Structure is our edge.",
+    body: "We deploy capital as senior secured debt, warehouse lines, revolvers, and term loans, not equity. This means we sit first in the repayment waterfall, earn contractually, and have enforceable covenants over borrower behaviour. Structure is our edge.",
   },
   {
     icon: Users,
@@ -31,7 +31,7 @@ const pillars = [
   {
     icon: Globe,
     title: "Cross-Border Intelligence",
-    body: "Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment, and the international investor landscape. This dual-axis perspective — local depth and global reach — is how we source, structure, and distribute deals that others cannot access.",
+    body: "Our institutional knowledge spans Nigeria's capital markets, West Africa's regulatory environment, and the international investor landscape. This dual-axis perspective, local depth and global reach, is how we source, structure, and distribute deals that others cannot access.",
   },
   {
     icon: Zap,
@@ -41,12 +41,12 @@ const pillars = [
   {
     icon: Shield,
     title: "Institutional-Grade Governance",
-    body: "Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards — 2X Challenge gender lens criteria, LMA-compliant documentation, and quarterly financial reporting.",
+    body: "Our fund vehicles, reporting frameworks, and credit processes are designed to institutional standards, 2X Challenge gender lens criteria, LMA-compliant documentation, and quarterly financial reporting.",
   },
   {
     icon: RefreshCw,
     title: "Recycling & Compounding",
-    body: "Short-tenor debt facilities — 12 to 36 months — allow capital to be recycled two to three times over a fund life. This compounding effect amplifies impact and returns simultaneously. A $5M warehouse line deployed twice generates $10M in credit access from a single allocation.",
+    body: "Short-tenor debt facilities, 12 to 36 months, allow capital to be recycled two to three times over a fund life. This compounding effect amplifies impact and returns simultaneously. A $5M warehouse line deployed twice generates $10M in credit access from a single allocation.",
   },
 ];
 

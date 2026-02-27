@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const stats = [
   { value: "$330B+", label: "Unmet Credit Demand Across Africa" },
   { value: "3%", label: "Formal Credit Penetration in Nigeria" },
-  { value: "1,000+", label: "African Fintechs in Operation — and Growing" },
+  { value: "1,000+", label: "African Fintechs in Operation and Growing" },
   { value: "0.3%", label: "Of Global Private Credit Deployed in Africa" },
 ];
 

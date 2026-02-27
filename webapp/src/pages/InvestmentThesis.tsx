@@ -32,7 +32,7 @@ const investmentVerticals = [
     tagColor: "hsl(var(--gold))",
     tagBg: "hsl(43 52% 55% / 0.08)",
     title: "Gender Lens Investing",
-    body: "Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion — executed with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock DFI concessional capital and represent a systematically underpriced segment.",
+    body: "Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion, executed with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock DFI concessional capital and represent a systematically underpriced segment.",
   },
   {
     num: "03",
@@ -40,7 +40,7 @@ const investmentVerticals = [
     tagColor: "hsl(158 40% 45%)",
     tagBg: "hsl(158 40% 45% / 0.08)",
     title: "Climate & Energy Transition",
-    body: "Pay-as-you-go solar, mini-grids, and e-mobility are delivered via mobile-money-enabled micropayments — a fintech model at its core. Clean energy access and financial inclusion are the same transaction. 600 million Africans without electricity represent both a climate imperative and a credit market.",
+    body: "Pay-as-you-go solar, mini-grids, and e-mobility are delivered via mobile-money-enabled micropayments, a fintech model at its core. Clean energy access and financial inclusion are the same transaction. 600 million Africans without electricity represent both a climate imperative and a credit market.",
   },
   {
     num: "04",
@@ -48,15 +48,15 @@ const investmentVerticals = [
     tagColor: "hsl(158 40% 45%)",
     tagBg: "hsl(158 40% 45% / 0.08)",
     title: "Agricultural Finance",
-    body: "80 million African farmers receive agricultural payments in cash. Digitising agricultural supply chains via agri-fintech is the next frontier of inclusion — and a large, underserved credit market. Supply chain finance facilities to agri-fintechs generate inclusion at scale through every digital payment made to a smallholder farmer.",
+    body: "80 million African farmers receive agricultural payments in cash. Digitising agricultural supply chains via agri-fintech is the next frontier of inclusion, and a large, underserved credit market. Supply chain finance facilities to agri-fintechs generate inclusion at scale through every digital payment made to a smallholder farmer.",
   },
 ];
 
 const marketStats = [
-  { value: "$9B", label: "Unmet SME credit demand — Nigeria alone", source: "IFC, 2022" },
-  { value: "1,000+", label: "Fintech companies operating in Africa — nearly tripled since 2020", source: "European Investment Bank, 2024" },
-  { value: "$65B", label: "Projected Africa fintech revenue by 2030 — 13x growth from today", source: "McKinsey & Company" },
-  { value: "475M", label: "African mobile internet users by 2025 — expanding addressable market for our borrowers", source: "GSMA, 2024" },
+  { value: "$9B", label: "Unmet SME credit demand, Nigeria alone", source: "IFC, 2022" },
+  { value: "1,000+", label: "Fintech companies operating in Africa, nearly tripled since 2020", source: "European Investment Bank, 2024" },
+  { value: "$65B", label: "Projected Africa fintech revenue by 2030, 13x growth from today", source: "McKinsey & Company" },
+  { value: "475M", label: "African mobile internet users by 2025, expanding addressable market for our borrowers", source: "GSMA, 2024" },
 ];
 
 function VerticalCard({ v, index }: { v: typeof investmentVerticals[0]; index: number }) {
@@ -258,7 +258,7 @@ function PGIFundSection() {
                 maxWidth: "520px",
               }}
             >
-              PGI Fund is Pangea's alternative investment management platform — a private credit vehicle designed to give institutional investors structured, governed access to Africa's financial inclusion opportunity. Built to the standards of international capital markets, anchored in Nigeria, and connected to Canadian and global investor networks.
+              PGI Fund is Pangea's alternative investment management platform, a private credit vehicle designed to give institutional investors structured, governed access to Africa's financial inclusion opportunity. Built to the standards of international capital markets, anchored in Nigeria, and connected to Canadian and global investor networks.
             </p>
 
             <p
@@ -480,7 +480,7 @@ export default function InvestmentThesis() {
                   maxWidth: "560px",
                 }}
               >
-                We do not need to be a generalist to be diversified. We need to be a specialist in the right place. Africa's structural credit gap is not a temporary dislocation — it is the operating environment. Our thesis is built for it.
+                We do not need to be a generalist to be diversified. We need to be a specialist in the right place. Africa's structural credit gap is not a temporary dislocation. It is the operating environment. Our thesis is built for it.
               </p>
 
               <div
@@ -615,7 +615,7 @@ export default function InvestmentThesis() {
                     color: "hsl(45 15% 65%)",
                   }}
                 >
-                  Our West Africa anchor reflects a deliberate sequencing strategy. We build deep expertise, relationships, and track record in Nigeria before expanding into neighbouring markets. The regulatory frameworks, fintech ecosystems, and institutional networks are increasingly aligned across ECOWAS — our Nigeria foundation is the natural launchpad.
+                  Our West Africa anchor reflects a deliberate sequencing strategy. We build deep expertise, relationships, and track record in Nigeria before expanding into neighbouring markets. The regulatory frameworks, fintech ecosystems, and institutional networks are increasingly aligned across ECOWAS. Our Nigeria foundation is the natural launchpad.
                 </p>
                 <p
                   style={{
