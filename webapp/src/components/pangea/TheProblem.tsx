@@ -146,7 +146,7 @@ export default function TheProblem() {
                   letterSpacing: "0.14em",
                 }}
               >
-                — The Pangea Investment Thesis, 2026
+                — The Pangea Group
               </cite>
             </div>
           </div>
