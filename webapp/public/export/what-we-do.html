@@ -4,298 +4,335 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What We Do — Pangea Global Investments</title>
-  <meta name="description" content="Pangea channels institutional capital into structured debt facilities for African fintechs, microfinance institutions, and SME lenders expanding financial access across West Africa." />
+  <meta name="description" content="Pangea deploys structured private credit into West Africa's financial inclusion economy — funding MFIs, FinTechs, SME lenders and trade finance operators." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav nav-light" id="mainNav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Invest<span>Pangea</span></a>
+      <a href="index.html" class="nav-logo">Invest<span class="gold">Pangea</span></a>
       <div class="nav-links">
-        <a href="what-we-do.html" style="color:var(--gold);">What We Do</a>
+        <a href="what-we-do.html" class="active">What We Do</a>
         <a href="our-approach.html">Our Approach</a>
         <a href="investment-thesis.html">Investment Thesis</a>
         <a href="https://pgi.fund" target="_blank" rel="noopener">pgi.fund</a>
-        <a href="index.html#contact" class="nav-cta nav-cta-desktop">Inquire</a>
       </div>
-      <button class="nav-hamburger" id="navToggle" aria-label="Open menu">
+      <a href="index.html#contact" class="btn-nav">Inquire</a>
+      <button class="nav-mobile-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <div class="nav-mobile" id="navMobile">
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
     <a href="what-we-do.html">What We Do</a>
     <a href="our-approach.html">Our Approach</a>
     <a href="investment-thesis.html">Investment Thesis</a>
     <a href="https://pgi.fund" target="_blank" rel="noopener">pgi.fund</a>
-    <a href="index.html#contact" class="nav-cta">Inquire</a>
+    <a href="index.html#contact">Inquire</a>
   </div>
 
-  <!-- Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="section-label" style="color:var(--gold-light);">WHAT WE DO</div>
-      <h1>What We Do<br><em style="font-size:0.75em;">How We Do It</em></h1>
-      <p>From capital deployment to market development, investment management to research — Pangea operates across four integrated disciplines to accelerate financial inclusion in Africa.</p>
-    </div>
-  </section>
-
-  <!-- Four Service Cards -->
-  <section class="section bg-white">
-    <div class="container">
-      <div style="display:grid; grid-template-columns:1fr; gap:0;">
-
-        <!-- Card 1 -->
-        <div style="padding:56px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start;" class="service-row">
-          <div>
-            <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">01</div>
-            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); color:var(--navy); line-height:1.2;">Capital Deployment</h2>
-            <div class="gold-rule" style="margin-top:20px;"></div>
-          </div>
-          <div>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:24px;">
-              We channel institutional and impact capital into structured debt facilities — warehouse lines, revolving credit, and term loans — for the fintechs, microfinance institutions, and SME lenders that are expanding formal financial access across West Africa and beyond.
-            </p>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:32px;">
-              Our facilities are USD-denominated and senior-secured, designed to sit at the top of a borrower's capital stack. We do not take equity. We take covenants, security interests, and contractual cash flows.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <span class="tag tag-gold">Warehouse Lines</span>
-              <span class="tag tag-gold">Revolving Credit</span>
-              <span class="tag tag-gold">Term Loans</span>
-              <span class="tag">Senior Secured</span>
-              <span class="tag">USD-Denominated</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div style="padding:56px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start;" class="service-row">
-          <div>
-            <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">02</div>
-            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); color:var(--navy); line-height:1.2;">Market Development</h2>
-            <div class="gold-rule" style="margin-top:20px;"></div>
-          </div>
-          <div>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:24px;">
-              We work alongside regulators, development finance institutions, and private sector partners to build the operating environment that enables financial inclusion at scale — from policy dialogue to market infrastructure development.
-            </p>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:32px;">
-              A healthy ecosystem requires more than capital. It requires regulatory clarity, digital infrastructure, consumer protection frameworks, and data standards. Pangea engages actively in market development because it directly enhances the quality and quantity of our deal pipeline.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <span class="tag">Policy Dialogue</span>
-              <span class="tag">DFI Partnerships</span>
-              <span class="tag">Market Infrastructure</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div style="padding:56px 0; border-bottom:1px solid var(--border); display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start;" class="service-row">
-          <div>
-            <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">03</div>
-            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); color:var(--navy); line-height:1.2;">Investment Management</h2>
-            <div class="gold-rule" style="margin-top:20px;"></div>
-          </div>
-          <div>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:24px;">
-              Through our investment management platform at PGI Fund, we provide institutional investors — commercial, impact, and concessional — with structured access to Africa's private credit opportunity, with institutional-grade reporting, governance, and risk management.
-            </p>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:32px;">
-              We aggregate capital across LP categories, structure it into tranched vehicles where appropriate, and deploy it with a consistent credit underwriting process across every facility. Quarterly reports. Annual audits. Independent fund administration.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <span class="tag tag-gold">Institutional LPs</span>
-              <span class="tag tag-gold">DFI Partners</span>
-              <span class="tag">Impact Investors</span>
-              <span class="tag">Family Offices</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div style="padding:56px 0; display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start;" class="service-row">
-          <div>
-            <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">04</div>
-            <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); color:var(--navy); line-height:1.2;">Research &amp; Intelligence</h2>
-            <div class="gold-rule" style="margin-top:20px;"></div>
-          </div>
-          <div>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:24px;">
-              We publish research, data, and analysis on Africa's financial inclusion landscape — helping investors, policymakers, and practitioners make more informed decisions.
-            </p>
-            <p style="font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:32px;">
-              Our research function is not a marketing exercise. It is an investment tool. The same data and analysis that inform our credit decisions are made available to LPs, partners, and the broader ecosystem as part of our market development mission.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <span class="tag">Market Analysis</span>
-              <span class="tag">Portfolio Data</span>
-              <span class="tag">Impact Reporting</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats Section -->
-  <section class="section bg-surface">
-    <div class="container">
-      <div class="section-label">THE MARKET OPPORTUNITY</div>
-      <h2 style="font-size:clamp(1.75rem,3vw,2.5rem); color:var(--navy); margin-bottom:16px; max-width:560px;">The Numbers Behind the Thesis</h2>
-      <p style="font-size:1rem; color:var(--muted); max-width:600px; line-height:1.7; margin-bottom:56px;">Africa's financial inclusion gap is not anecdotal. It is measurable, documented, and growing. Every number below represents an opportunity for the right capital, deployed the right way.</p>
-
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden;" class="stats-big-grid">
-        <div style="padding:40px 32px; border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">26%</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Formally Unbanked</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Nigerian adults remain formally unbanked — a massive untapped market for digital financial services.</p>
-        </div>
-        <div style="padding:40px 32px; border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">3%</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Formal Credit Penetration</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Formal credit penetration as a share of GDP in Nigeria — among the lowest of any major economy globally.</p>
-        </div>
-        <div style="padding:40px 32px;">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">$9B</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Unmet SME Credit Demand</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Unmet SME credit demand in Nigeria alone — across the continent, the figure reaches into the hundreds of billions.</p>
-        </div>
-        <div style="padding:40px 32px; border-top:1px solid var(--border); border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">600M</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Without Electricity</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Africans without reliable electricity access — a massive market for pay-as-you-go solar and energy finance.</p>
-        </div>
-        <div style="padding:40px 32px; border-top:1px solid var(--border); border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">55%</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Global Unbanked Are Women</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Of the global unbanked population, 55% are women — a structural credit gap that is also a gender equity imperative.</p>
-        </div>
-        <div style="padding:40px 32px; border-top:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:600; color:var(--navy); margin-bottom:8px;">$100B</div>
-          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Annual African Remittances</div>
-          <p style="font-size:0.875rem; color:var(--muted); line-height:1.5; margin:0;">Annual remittances into Africa — a financial flow that underscores the depth of diaspora engagement and cross-border payment infrastructure needs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Image Strip -->
-  <section style="padding:0; overflow:hidden;">
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); height:240px;">
-      <div style="overflow:hidden; position:relative;">
-        <img src="images/toronto.jpg" alt="Toronto" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.background='var(--navy)'" />
-        <div style="position:absolute; bottom:16px; left:16px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.4); padding:4px 10px; border-radius:4px;">Toronto</div>
-      </div>
-      <div style="overflow:hidden; position:relative;">
-        <img src="images/lagos.jpg" alt="Lagos" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.background='var(--navy-mid)'" />
-        <div style="position:absolute; bottom:16px; left:16px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.4); padding:4px 10px; border-radius:4px;">Lagos</div>
-      </div>
-      <div style="overflow:hidden; position:relative;">
-        <img src="images/accra.jpg" alt="Accra" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.background='var(--navy)'" />
-        <div style="position:absolute; bottom:16px; left:16px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.4); padding:4px 10px; border-radius:4px;">Accra</div>
-      </div>
-      <div style="overflow:hidden; position:relative;">
-        <img src="images/ivorycoast.jpg" alt="Ivory Coast" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.background='var(--navy-mid)'" />
-        <div style="position:absolute; bottom:16px; left:16px; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.4); padding:4px 10px; border-radius:4px;">Ivory Coast</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <div class="deploy-section">
-    <div class="container" style="position:relative; z-index:1;">
-      <div class="section-label" style="color:var(--gold-light); text-align:center;">WORK WITH US</div>
-      <h2>Ready to <em>deploy alongside us?</em></h2>
-      <p>We welcome institutional investors, DFI partners, family offices, and aligned co-investors. Begin a conversation with our team.</p>
-      <div class="deploy-buttons">
-        <a href="index.html#contact" class="btn btn-gold">Begin a Conversation</a>
-        <a href="investment-thesis.html" class="btn btn-outline-white">Investment Thesis</a>
-      </div>
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('images/lagos.jpg');"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-overline">What We Do</div>
+      <h1 class="page-hero-title">Structured Private Credit<br><em>for Africa's Financial Future</em></h1>
+      <p class="page-hero-subtitle">We deploy senior secured debt facilities to the institutions building formal financial access across West Africa — the MFIs, FinTechs, credit funds, and trade finance operators that are doing the work the banks won't do.</p>
     </div>
   </div>
+
+  <!-- Section: The Overview -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header centered fade-up">
+        <div class="section-eyebrow">The Platform</div>
+        <h2 class="section-title">One Platform. Four <em>Asset Classes</em>.</h2>
+        <p class="section-subtitle">Pangea is not a generalist Africa fund. We focus exclusively on the private credit opportunity within West Africa's financial inclusion economy — the most undercapitalized and fastest-growing segment of global emerging market debt.</p>
+      </div>
+
+      <div class="cards-grid cards-grid-2 stagger-children">
+        <div class="card fade-up" style="border-top: 3px solid var(--gold);">
+          <div class="card-label">Asset Class 01</div>
+          <h3 class="card-title">Microfinance Institution (MFI) Debt</h3>
+          <p class="card-text" style="margin-bottom: 16px;">We provide senior warehouse facilities to licensed MFIs with established loan portfolios, regulatory track records, and demonstrated capacity to service hard currency debt. Our facilities fund portfolio growth and replace expensive local bank lines with institutional capital structured for their needs.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag">Senior Secured</span>
+            <span class="tag">12–36 Month Tenor</span>
+            <span class="tag">USD Denominated</span>
+          </div>
+        </div>
+        <div class="card fade-up" style="border-top: 3px solid var(--gold);">
+          <div class="card-label">Asset Class 02</div>
+          <h3 class="card-title">FinTech Lending Platform Facilities</h3>
+          <p class="card-text" style="margin-bottom: 16px;">Digital lending platforms have built the data infrastructure and distribution channels to extend credit at scale to borrowers that traditional banks cannot serve. We fund their loan books as senior secured lenders — capturing yields in the 18–25% USD range while staying senior in the capital stack.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag">Portfolio-Backed</span>
+            <span class="tag">Revolving Facilities</span>
+            <span class="tag">Digital Reporting</span>
+          </div>
+        </div>
+        <div class="card fade-up" style="border-top: 3px solid var(--gold);">
+          <div class="card-label">Asset Class 03</div>
+          <h3 class="card-title">SME Credit Funds &amp; CDFIs</h3>
+          <p class="card-text" style="margin-bottom: 16px;">Fund-of-funds capital at the wholesale level — we lend to SME credit funds and community development finance institutions with institutional governance, external audit, and diversified loan books. This structure provides portfolio diversification while maintaining the security and covenant package of a direct lending relationship.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag">Fund Level</span>
+            <span class="tag">Institutional Governance</span>
+            <span class="tag">Impact Aligned</span>
+          </div>
+        </div>
+        <div class="card fade-up" style="border-top: 3px solid var(--gold);">
+          <div class="card-label">Asset Class 04</div>
+          <h3 class="card-title">Trade Finance &amp; Supply Chain</h3>
+          <p class="card-text" style="margin-bottom: 16px;">Short-duration, self-liquidating trade finance structures for West African importers and exporters. Hard currency receivables, 60–180 day tenors, and known counterparties create a natural hedge against FX and credit risk. Trade finance is the highest-velocity, lowest-duration component of our portfolio.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag">Self-Liquidating</span>
+            <span class="tag">60–180 Day Tenor</span>
+            <span class="tag">Hard Currency</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Section: The Problem We Solve -->
+  <section class="section section-surface">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Problem We Solve</div>
+        <h2 class="section-title">Where Banks Have <em>Failed</em></h2>
+        <p class="section-subtitle">West Africa's formal banking sector is structurally incapable of meeting the credit needs of its most economically active populations. The gap they leave is not a risk to manage — it is an opportunity to capture.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="two-col-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/wwd-barriers.png" alt="Barriers to finance in West Africa" loading="lazy" />
+          </div>
+        </div>
+        <div class="two-col-text fade-up">
+          <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
+            Sub-Saharan Africa's banking sector is concentrated, risk-averse, and collateral-obsessed. The top 5 banks in Nigeria control over 60% of sector assets — but they serve fewer than 10% of adults with any form of credit. The rest are left to informal lenders, family networks, and expensive money markets.
+          </p>
+          <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
+            This is not a new problem. It is a structural feature of markets where formal credit infrastructure was built for colonial commerce, not inclusive development. The institutions filling the gap — MFIs, FinTechs, savings cooperatives — have been doing so for decades. What they lack is not competence. It is access to institutional-grade capital.
+          </p>
+          <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 32px;">
+            Pangea bridges this gap. We connect North American institutional capital — patient, structured, covenanted — to West African operators who have built the capacity to absorb it, deploy it responsibly, and service it on commercial terms.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; border-top: 2px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); margin-bottom: 4px;">$2.1T</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">Credit gap in Sub-Saharan Africa (IFC estimate)</div>
+            </div>
+            <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; border-top: 2px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); margin-bottom: 4px;">600M+</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">Adults without access to formal financial services</div>
+            </div>
+            <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; border-top: 2px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); margin-bottom: 4px;">68%</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">SMEs that cite lack of finance as their top growth constraint</div>
+            </div>
+            <div style="background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; border-top: 2px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); margin-bottom: 4px;">40%</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">Annual FinTech sector growth rate in West Africa (2022–2025)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Section: Markets -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header centered fade-up">
+        <div class="section-eyebrow">Our Markets</div>
+        <h2 class="section-title">West Africa's <em>Three Credit Pillars</em></h2>
+        <p class="section-subtitle">We operate across three jurisdictions that together represent the core of West Africa's financial inclusion opportunity — each with distinct market dynamics, regulatory environments, and investment profiles.</p>
+      </div>
+
+      <div class="cards-grid cards-grid-3 stagger-children">
+        <div class="card fade-up">
+          <div class="two-col-image" style="border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 24px;">
+            <img src="images/lagos.jpg" alt="Lagos, Nigeria" loading="lazy" style="width: 100%; height: 180px; object-fit: cover;" />
+          </div>
+          <div class="card-label">Nigeria</div>
+          <h3 class="card-title">Africa's Largest Credit Market</h3>
+          <p class="card-text" style="margin-bottom: 16px;">With 220 million people, 3% formal credit penetration, and over 200 licensed MFBs and digital lenders, Nigeria is the continent's most compelling private credit opportunity. Lagos is our primary origination hub for the Nigerian market.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="badge">220M Population</span>
+            <span class="badge">3% Credit/GDP</span>
+            <span class="badge">200+ Licensed MFBs</span>
+          </div>
+        </div>
+        <div class="card fade-up">
+          <div class="two-col-image" style="border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 24px;">
+            <img src="images/accra.jpg" alt="Accra, Ghana" loading="lazy" style="width: 100%; height: 180px; object-fit: cover;" />
+          </div>
+          <div class="card-label">Ghana</div>
+          <h3 class="card-title">The Stable Gateway Economy</h3>
+          <p class="card-text" style="margin-bottom: 16px;">Ghana is West Africa's most stable financial market — investment-grade sovereign (until recent restructuring), a maturing capital markets ecosystem, and a FinTech sector growing at 40% annually. The cedi's post-restructuring stabilization creates a compelling entry window for USD lenders.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="badge">Stable Regulations</span>
+            <span class="badge">BoG Oversight</span>
+            <span class="badge">40% FinTech Growth</span>
+          </div>
+        </div>
+        <div class="card fade-up">
+          <div class="two-col-image" style="border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 24px;">
+            <img src="images/ivorycoast.jpg" alt="Abidjan, Côte d'Ivoire" loading="lazy" style="width: 100%; height: 180px; object-fit: cover;" />
+          </div>
+          <div class="card-label">Côte d'Ivoire</div>
+          <h3 class="card-title">The Francophone Frontier</h3>
+          <p class="card-text" style="margin-bottom: 16px;">Abidjan is the economic capital of Francophone West Africa, home to the BRVM regional stock exchange and the WAEMU monetary union. The FCFA currency provides inherent USD stability. Competition for institutional capital is nearly absent — creating exceptional risk/return dynamics for first movers.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span class="badge">FCFA Stability</span>
+            <span class="badge">BCEAO Regulated</span>
+            <span class="badge">Low Competition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Section: Services -->
+  <section class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">What We Provide</div>
+        <h2 class="section-title" style="color: var(--white);">More Than <em>Capital</em></h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.65);">We are not passive capital. Alongside financing, we bring structuring expertise, governance support, reporting infrastructure, and network access that help our operators grow responsibly and efficiently.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="two-col-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/wwd-services.png" alt="Our services" loading="lazy" />
+          </div>
+        </div>
+        <div class="two-col-text fade-up">
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: rgba(201,168,76,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">&#128200;</div>
+              <div>
+                <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 6px;">Facility Structuring</div>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">We structure facilities tailored to each operator's balance sheet, regulatory environment, and business model — not off-the-shelf templates from developed market playbooks.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: rgba(201,168,76,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">&#128203;</div>
+              <div>
+                <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 6px;">Reporting &amp; Governance Support</div>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Our covenant packages and reporting requirements help operators build the institutional infrastructure needed to access larger pools of capital over time. We see ourselves as a stepping stone to Basel III-compliant institutional borrowers.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: rgba(201,168,76,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">&#127758;</div>
+              <div>
+                <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 6px;">Network &amp; Market Access</div>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">We actively facilitate connections between our portfolio operators — cross-market intelligence sharing, co-lending opportunities, and introductions to other capital providers in our network.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: rgba(201,168,76,0.12); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">&#127381;</div>
+              <div>
+                <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 6px;">Impact Measurement</div>
+                <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">We provide standardized impact data frameworks aligned with IRIS+ and SDG reporting requirements — helping operators attract DFI and concessional capital from multilateral institutions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider divider-dark"></div>
+
+  <!-- Section: CTA -->
+  <section class="section section-surface">
+    <div class="section-inner">
+      <div class="section-header centered fade-up">
+        <div class="section-eyebrow">Ready to Deploy</div>
+        <h2 class="section-title">Invest in Africa's<br><em>Credit Infrastructure</em></h2>
+        <p class="section-subtitle">Whether you are a family office seeking yield outside conventional markets, an institutional investor building an Africa allocation, or a DFI looking for a local implementation partner — we'd like to hear from you.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px;">
+          <a href="index.html#contact" class="btn-primary">Investor Enquiry</a>
+          <a href="investment-thesis.html" class="btn-outline">Read the Thesis</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-logo">Invest<span>Pangea</span></div>
-        <p class="footer-brand-desc">Pangea Global Investments Inc. is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, FinTechs, and entrepreneurs building Africa's formal financial ecosystem from the ground up.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="what-we-do.html">What We Do</a></li>
-          <li><a href="our-approach.html">Our Approach</a></li>
-          <li><a href="investment-thesis.html">Investment Themes</a></li>
-          <li><a href="index.html#problem">The Market</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Investment Management</h4>
-        <ul>
-          <li><a href="https://pgi.fund" target="_blank" rel="noopener">PGI Fund</a></li>
-          <li><a href="investment-thesis.html">Investment Strategy</a></li>
-          <li><a href="index.html#contact">For Investors</a></li>
-          <li><a href="index.html#contact">Investor Enquiries</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Investor Relations</h4>
-        <ul>
-          <li><a href="https://investpangea.com" target="_blank" rel="noopener">Invest with Pangea</a></li>
-          <li><a href="https://pgi.fund" target="_blank" rel="noopener">Investor Portal</a></li>
-          <li><a href="index.html#contact">Fund Documents</a></li>
-          <li><a href="index.html#contact">Investor Enquiries</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="mailto:hello@investpangea.com">hello@investpangea.com</a></li>
-          <li><a href="https://linkedin.com/company/pangea-global-investments" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Invest<span class="gold">Pangea</span></a>
+          <p class="footer-tagline">An Africa-focused financial inclusion platform deploying structured private capital into the institutions building formal financial access across the continent.</p>
+          <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn-outline" style="display: inline-flex; font-size: 0.75rem; padding: 9px 20px;">Visit pgi.fund</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="what-we-do.html">What We Do</a></li>
+            <li><a href="our-approach.html">Our Approach</a></li>
+            <li><a href="investment-thesis.html">Investment Themes</a></li>
+            <li><a href="investment-thesis.html">The Market</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Investment Management</div>
+          <ul class="footer-links">
+            <li><a href="https://pgi.fund" target="_blank" rel="noopener">PGI Fund</a></li>
+            <li><a href="investment-thesis.html">Investment Strategy</a></li>
+            <li><a href="index.html#contact">For Investors</a></li>
+            <li><a href="index.html#contact">Investor Enquiries</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Investor Relations</div>
+          <ul class="footer-links">
+            <li><a href="https://investpangea.com" target="_blank" rel="noopener">Invest with Pangea &#8599;</a></li>
+            <li><a href="https://investpangea.com" target="_blank" rel="noopener">Investor Portal</a></li>
+            <li><a href="index.html#contact">Fund Documents</a></li>
+            <li><a href="index.html#contact">Investor Enquiries</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="mailto:hello@investpangea.com">hello@investpangea.com</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-bottom-row">
-        <span class="footer-copy">© 2026 Pangea Global Investments. All rights reserved.</span>
-        <span class="footer-copy">Toronto · Calgary · Lagos · Accra · Abidjan</span>
+      <div class="footer-inner">
+        <div class="footer-bottom-inner">
+          <span class="footer-copyright">&copy; 2026 Pangea Global Investments. All rights reserved.</span>
+          <span class="footer-locations">Toronto &middot; Calgary &middot; Lagos &middot; Accra &middot; Abidjan</span>
+        </div>
+        <p class="footer-disclaimer">This website is for informational purposes only and does not constitute an offer or solicitation of an offer to buy or sell any securities. Past performance is not indicative of future results. Investing in private credit and emerging market debt involves significant risk, including the potential loss of principal. Pangea Global Investments is not a registered investment adviser and this material has not been reviewed by any regulatory authority. Prospective investors should conduct their own due diligence and consult with qualified financial, legal and tax advisers before making any investment decision.</p>
       </div>
-      <p class="footer-disclaimer">
-        This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities. Pangea Global Investments Inc. is not a registered investment adviser. Past performance is not indicative of future results. All investments involve risk, including the possible loss of principal. This material is intended for sophisticated and institutional investors only.
-      </p>
     </div>
   </footer>
 
-  <style>
-    @media (max-width: 768px) {
-      .service-row { grid-template-columns: 1fr !important; gap: 24px !important; }
-      .stats-big-grid { grid-template-columns: 1fr !important; }
-      .stats-big-grid > div { border-right: none !important; border-top: 1px solid var(--border) !important; }
-      .stats-big-grid > div:first-child { border-top: none !important; }
-      section[style*="repeat(4,1fr)"] > div > div { height: auto; min-height: 160px; }
-    }
-  </style>
-
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navMobile = document.getElementById('navMobile');
-    navToggle.addEventListener('click', function() {
-      navMobile.classList.toggle('open');
-    });
-    document.addEventListener('click', function(e) {
-      if (!navToggle.contains(e.target) && !navMobile.contains(e.target)) {
-        navMobile.classList.remove('open');
-      }
-    });
-  </script>
+  <script src="main.js"></script>
 </body>
 </html>

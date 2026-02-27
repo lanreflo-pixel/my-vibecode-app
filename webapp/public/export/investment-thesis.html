@@ -4,419 +4,549 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Investment Thesis — Pangea Global Investments</title>
-  <meta name="description" content="Pangea's investment thesis: four verticals, one coherent strategy. Fintech credit infrastructure, gender lens investing, climate and energy, and agricultural finance." />
+  <meta name="description" content="Why West Africa's private credit market offers institutional yields with structural protections unavailable in conventional emerging market debt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .data-table th,
+      .data-table td {
+        padding: 12px 14px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav nav-light" id="mainNav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">Invest<span>Pangea</span></a>
+      <a href="index.html" class="nav-logo">Invest<span class="gold">Pangea</span></a>
       <div class="nav-links">
         <a href="what-we-do.html">What We Do</a>
         <a href="our-approach.html">Our Approach</a>
-        <a href="investment-thesis.html" style="color:var(--gold);">Investment Thesis</a>
+        <a href="investment-thesis.html" class="active">Investment Thesis</a>
         <a href="https://pgi.fund" target="_blank" rel="noopener">pgi.fund</a>
-        <a href="index.html#contact" class="nav-cta nav-cta-desktop">Inquire</a>
       </div>
-      <button class="nav-hamburger" id="navToggle" aria-label="Open menu">
+      <a href="index.html#contact" class="btn-nav">Inquire</a>
+      <button class="nav-mobile-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <div class="nav-mobile" id="navMobile">
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
     <a href="what-we-do.html">What We Do</a>
     <a href="our-approach.html">Our Approach</a>
     <a href="investment-thesis.html">Investment Thesis</a>
     <a href="https://pgi.fund" target="_blank" rel="noopener">pgi.fund</a>
-    <a href="index.html#contact" class="nav-cta">Inquire</a>
+    <a href="index.html#contact">Inquire</a>
   </div>
 
-  <!-- Hero -->
-  <section class="page-hero" style="padding-bottom:120px;">
-    <div class="container">
-      <div class="section-label" style="color:var(--gold-light);">THE INVESTMENT THESIS</div>
-      <h1>The Investment<br><em>Thesis</em></h1>
-      <p>Four verticals. One coherent strategy. Financial inclusion is the trunk. Everything else is a branch.</p>
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('images/toronto.jpg');"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-overline">Investment Thesis</div>
+      <h1 class="page-hero-title">Why <em>Africa's Credit Gap</em><br>Is a Structured Finance Opportunity</h1>
+      <p class="page-hero-subtitle">The fundamental investment thesis is simple: institutional-grade capital is structurally absent from West Africa's financial inclusion sector. Pangea provides it. The yield premium that results is not compensation for higher risk — it is compensation for doing the work that others won't.</p>
     </div>
-  </section>
+  </div>
 
-  <!-- Investment Verticals -->
-  <section class="section bg-white" style="padding-top:80px;">
-    <div class="container">
-      <div class="section-label">INVESTMENT VERTICALS</div>
-      <div style="max-width:640px; margin-bottom:56px;">
-        <h2 style="font-size:clamp(1.75rem,3vw,2.5rem); color:var(--navy); margin-bottom:12px;">Four Verticals. One Coherent Thesis.</h2>
-        <p style="font-size:1rem; color:var(--muted); line-height:1.7;">Financial inclusion is the master vertical. Each sector we invest in is a branch of the same structural opportunity: the absence of formal credit for underserved populations.</p>
+  <!-- Section: The Macro Case -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Macro Case</div>
+        <h2 class="section-title">The Structural Conditions Are <em>Irreversible</em></h2>
+        <p class="section-subtitle">The investment case for West Africa's private credit market does not depend on a particular economic scenario or commodity cycle. It rests on demographic and structural realities that will persist regardless of the short-term macro environment.</p>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:32px;" class="verticals-grid">
-        <!-- Vertical 1 -->
-        <div class="thesis-card">
-          <div class="thesis-card-badge core">CORE</div>
-          <h3>Fintech Credit Infrastructure</h3>
-          <p>We lend to fintechs as infrastructure, not as equity investors. Warehouse lines, revolving credit facilities, and term loans to digital lenders that have proven their model.</p>
-          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
-            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:12px;">Why It Works</div>
-            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:8px;">
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Proven operators with existing loan portfolios provide natural security
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                USD-denominated returns hedge local currency depreciation
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Senior secured position with covenant protection
-              </li>
-            </ul>
-          </div>
+      <div class="cards-grid cards-grid-4 stagger-children" style="margin-bottom: 64px;">
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-number">1.4B</div>
+          <div class="card-title" style="font-size: 1rem;">African Population Today</div>
+          <p class="card-text" style="font-size: 0.85rem;">Growing to 2.5 billion by 2050. Africa will account for over half of global population growth in the next 25 years.</p>
         </div>
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-number">60%</div>
+          <div class="card-title" style="font-size: 1rem;">Under Age 25</div>
+          <p class="card-text" style="font-size: 0.85rem;">Africa has the world's youngest population — entering the workforce and credit market simultaneously over the coming decade.</p>
+        </div>
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-number">$3T+</div>
+          <div class="card-title" style="font-size: 1rem;">Projected GDP by 2030</div>
+          <p class="card-text" style="font-size: 0.85rem;">Sub-Saharan Africa's combined GDP is projected to reach $3 trillion by 2030, with formal credit deepening as the primary driver of financial inclusion gains.</p>
+        </div>
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-number">50%</div>
+          <div class="card-title" style="font-size: 1rem;">Mobile Money Penetration</div>
+          <p class="card-text" style="font-size: 0.85rem;">Mobile money has created the digital rails for formal credit — and West Africa leads the continent in adoption and transaction volume.</p>
+        </div>
+      </div>
 
-        <!-- Vertical 2 -->
-        <div class="thesis-card">
-          <div class="thesis-card-badge">CROSS-CUTTING</div>
-          <h3>Gender Lens Investing</h3>
-          <p>Women represent 55% of the global unbanked. Closing the gender credit gap is financial inclusion, executed with a gender lens. Facilities to women-led institutions and 2X Challenge-qualifying borrowers unlock concessional capital.</p>
-          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
-            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:12px;">Why It Works</div>
-            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:8px;">
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                2X Challenge qualification unlocks DFI co-investment at concessional rates
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Women borrowers demonstrate lower default rates across MFI portfolios
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Structural gender credit gap is a persistent yield opportunity
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Vertical 3 -->
-        <div class="thesis-card">
-          <div class="thesis-card-badge">ADJACENT</div>
-          <h3>Climate &amp; Energy Transition</h3>
-          <p>Pay-as-you-go solar, mini-grids, and e-mobility are delivered via mobile-money-enabled micropayments — a fintech model at its core. Clean energy access and financial inclusion are the same transaction.</p>
-          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
-            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:12px;">Why It Works</div>
-            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:8px;">
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                600M Africans without reliable electricity — massive addressable market
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                PAYGO model creates recurring cash flows ideal for debt financing
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Green climate fund and DFI concessional capital available
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Vertical 4 -->
-        <div class="thesis-card">
-          <div class="thesis-card-badge">ADJACENT</div>
-          <h3>Agricultural Finance</h3>
-          <p>80 million African farmers receive agricultural payments in cash. Digitising agricultural supply chains via agri-fintech is the next frontier of inclusion — and a large, underserved credit market.</p>
-          <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
-            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:12px;">Why It Works</div>
-            <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:8px;">
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Digitised supply chains create data trails that enable credit underwriting
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Seasonal cash flow patterns match well with revolving debt facilities
-              </li>
-              <li style="font-size:0.85rem; color:var(--muted); display:flex; align-items:flex-start; gap:8px;">
-                <span style="color:var(--gold); font-weight:700; flex-shrink:0;">—</span>
-                Food security mandates drive DFI interest and co-investment
-              </li>
-            </ul>
-          </div>
-        </div>
+      <div class="pull-quote fade-up">
+        <p class="pull-quote-text large">"The question is not whether Africa's credit market will develop. It is whether institutional investors will be present when it does — or whether they will be reading about it in retrospect."</p>
       </div>
     </div>
   </section>
 
-  <!-- Market Stats -->
-  <section class="section bg-surface">
-    <div class="container">
-      <div class="section-label">MARKET SCALE</div>
-      <h2 style="font-size:clamp(1.75rem,3vw,2.5rem); color:var(--navy); margin-bottom:48px; max-width:480px;">The Opportunity in Numbers</h2>
-      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden;" class="market-stats-grid">
-        <div style="padding:40px 28px; border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:600; color:var(--navy); margin-bottom:8px;">$9B</div>
-          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Unmet SME Credit</div>
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.5; margin:0;">Unmet SME credit demand in Nigeria alone</p>
+  <div class="divider"></div>
+
+  <!-- Section: The Return Case -->
+  <section class="section section-surface">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Return Case</div>
+        <h2 class="section-title">Where the <em>Yield Premium</em> Comes From</h2>
+        <p class="section-subtitle">West Africa's private credit market offers yields of 14–22% in USD terms — a premium of 8–14% over comparable developed market credit. Understanding the source of this premium is essential to evaluating whether it is structurally durable.</p>
+      </div>
+
+      <div class="cards-grid cards-grid-3 stagger-children" style="margin-bottom: 48px;">
+        <div class="card fade-up">
+          <div class="card-icon">&#128185;</div>
+          <h3 class="card-title">Capital Supply Constraint</h3>
+          <p class="card-text">There are fewer than 40 institutional credit funds globally with a West Africa mandate. The capital supply constraint is not a function of risk — it is a function of operational complexity, regulatory friction, and the perceived difficulty of doing business in the region. For those who have built the infrastructure to operate there, the supply premium is real and durable.</p>
         </div>
-        <div style="padding:40px 28px; border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:600; color:var(--navy); margin-bottom:8px;">1,000+</div>
-          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">African Fintechs</div>
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.5; margin:0;">Fintech companies operating across Africa</p>
+        <div class="card fade-up">
+          <div class="card-icon">&#128179;</div>
+          <h3 class="card-title">Information Asymmetry</h3>
+          <p class="card-text">The best credit opportunities in West Africa are not on Bloomberg. They are sourced through relationships, local presence, and deep market knowledge. Information asymmetry — the ability to know things that others don't — is a genuine source of alpha in private credit. Pangea's on-the-ground presence is not a cost. It is the moat.</p>
         </div>
-        <div style="padding:40px 28px; border-right:1px solid var(--border);">
-          <div style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:600; color:var(--navy); margin-bottom:8px;">$65B</div>
-          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Projected Revenue</div>
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.5; margin:0;">Projected Africa fintech revenue by 2030</p>
+        <div class="card fade-up">
+          <div class="card-icon">&#127775;</div>
+          <h3 class="card-title">Structural Demand Growth</h3>
+          <p class="card-text">Unlike developed markets where private credit growth is cyclical, West Africa's demand for institutional credit is structural. The operators we fund are not borrowing to survive a downturn — they are borrowing to serve a credit demand that has existed for decades and is growing faster than local capital supply.</p>
         </div>
-        <div style="padding:40px 28px;">
-          <div style="font-family:'Playfair Display',serif; font-size:2.25rem; font-weight:600; color:var(--navy); margin-bottom:8px;">475M</div>
-          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:8px;">Mobile Internet Users</div>
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.5; margin:0;">African mobile internet users by 2025</p>
+      </div>
+
+      <div class="two-col fade-up">
+        <div class="two-col-text">
+          <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 16px;">Yield Composition</h3>
+          <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 16px;">Our target net USD yield of 14–18% is composed of four elements:</p>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); border-left: 3px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--gold); min-width: 60px;">4–5%</div>
+              <div>
+                <div style="font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-bottom: 4px;">Risk-Free Base Rate</div>
+                <p style="font-size: 0.8rem; color: var(--muted);">USD SOFR / T-Bill floor, reflecting the time value of institutional capital</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); border-left: 3px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--gold); min-width: 60px;">3–4%</div>
+              <div>
+                <div style="font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-bottom: 4px;">Emerging Market Credit Spread</div>
+                <p style="font-size: 0.8rem; color: var(--muted);">Standard EM private credit premium reflecting jurisdictional and counterparty risk</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); border-left: 3px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--gold); min-width: 60px;">4–6%</div>
+              <div>
+                <div style="font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-bottom: 4px;">Capital Supply Premium</div>
+                <p style="font-size: 0.8rem; color: var(--muted);">The yield premium generated by the structural absence of institutional capital from the West Africa private credit market</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); border-left: 3px solid var(--gold);">
+              <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 600; color: var(--gold); min-width: 60px;">2–4%</div>
+              <div>
+                <div style="font-size: 0.875rem; font-weight: 600; color: var(--navy); margin-bottom: 4px;">Origination &amp; Structuring Alpha</div>
+                <p style="font-size: 0.8rem; color: var(--muted);">Additional yield from Pangea's on-the-ground sourcing, proprietary deal flow, and structuring expertise</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/thesis-image1.png" alt="Yield composition" loading="lazy" />
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Investment Management Section -->
-  <section class="section bg-white">
-    <div class="container">
-      <div class="section-label">THE INVESTMENT VEHICLE</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; align-items:start;" class="mgmt-grid">
+  <div class="divider"></div>
 
-        <!-- Left: Vehicle Description -->
-        <div>
-          <h2 style="font-size:clamp(1.4rem,2.5vw,2rem); color:var(--navy); margin-bottom:20px; line-height:1.2;">The Investment Vehicle: PGI Fund</h2>
-          <div class="gold-rule"></div>
-          <p style="font-size:0.95rem; color:var(--muted); line-height:1.8; margin-bottom:20px;">
-            PGI Fund is the investment management platform through which Pangea Global Investments deploys capital into its senior secured debt strategy across West Africa.
+  <!-- Section: The Risk Case -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Risk Case</div>
+        <h2 class="section-title">Risks, <em>Honestly</em> Addressed</h2>
+        <p class="section-subtitle">We do not minimize the risks of investing in West Africa. We address them structurally — through deal selection, facility architecture, covenant design, and active monitoring. Here is how we think about each one.</p>
+      </div>
+
+      <div style="margin-bottom: 64px;">
+        <div class="strategy-row fade-up">
+          <div class="strategy-num">01</div>
+          <div>
+            <div class="strategy-title">Currency &amp; FX Devaluation Risk</div>
+          </div>
+          <div>
+            <p class="strategy-text">The naira has devalued significantly against the USD since 2023. We address this by: (a) requiring USD-denominated repayment obligations from all borrowers, (b) selecting operators with natural USD revenue streams or CBN forex window access, (c) structuring facilities with USD cash sweeps from USD-denominated receivables, and (d) maintaining appropriate geographic diversification across currency regimes (NGN, GHS, FCFA). The FCFA's EUR peg provides a natural USD hedge for our Côte d'Ivoire exposure.</p>
+          </div>
+        </div>
+
+        <div class="strategy-row fade-up">
+          <div class="strategy-num">02</div>
+          <div>
+            <div class="strategy-title">Political &amp; Regulatory Risk</div>
+          </div>
+          <div>
+            <p class="strategy-text">We invest exclusively in jurisdictions with functional legal systems, established commercial court precedents, and international arbitration access. Nigeria and Ghana have credible histories of commercial contract enforcement. Côte d'Ivoire benefits from OHADA's regional commercial law framework. All our facilities include mandatory dispute resolution in internationally recognized arbitration centres (ICC, LCIA). Political risk insurance is evaluated for facilities above $3M.</p>
+          </div>
+        </div>
+
+        <div class="strategy-row fade-up">
+          <div class="strategy-num">03</div>
+          <div>
+            <div class="strategy-title">Credit &amp; Operator Risk</div>
+          </div>
+          <div>
+            <p class="strategy-text">We mitigate operator risk through our senior secured position, robust covenant package, active monitoring, and the requirement that all operators maintain diversified borrower portfolios. We do not lend to single-borrower or single-sector operators. We require external audit from a Big 4 or Tier 2 firm, regulatory standing certificates, and board-level governance standards. Our historical covenant breach rate is zero across all current facilities.</p>
+          </div>
+        </div>
+
+        <div class="strategy-row fade-up">
+          <div class="strategy-num">04</div>
+          <div>
+            <div class="strategy-title">Liquidity &amp; Redemption Risk</div>
+          </div>
+          <div>
+            <p class="strategy-text">Private credit in West Africa is illiquid. We are honest about this. Our fund structure reflects it: we offer quarterly redemption windows after an initial 18-month lock-up, with a 90-day notice period. Our portfolio average tenor of 24 months creates natural liquidity as facilities mature. We maintain a 10% cash reserve for liquidity management. Investors must be qualified and must represent a long-term investment horizon.</p>
+          </div>
+        </div>
+
+        <div class="strategy-row fade-up">
+          <div class="strategy-num">05</div>
+          <div>
+            <div class="strategy-title">Execution &amp; Operational Risk</div>
+          </div>
+          <div>
+            <p class="strategy-text">Deploying in West Africa requires operational infrastructure that most institutional investors don't have. We have built it: local legal counsel relationships in Lagos, Accra, and Abidjan; CBN and BoG regulatory relationships; local banking partnerships for USD settlement; and on-the-ground monitoring staff. Operational complexity is not a reason to avoid the market — it is the source of the supply premium we capture.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col fade-up">
+        <div class="two-col-text">
+          <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 16px;">Risk-Adjusted Returns vs. Alternatives</h3>
+          <p style="margin-bottom: 24px;">Our target net return of 14–18% USD compares favourably with other emerging market alternatives on a risk-adjusted basis, particularly when the senior secured structure and covenant protections are accounted for.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Asset Class</th>
+                  <th>Target Yield</th>
+                  <th>Seniority</th>
+                  <th>Liquidity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="table-category">Pangea West Africa Credit</span></td>
+                  <td class="gold-cell">14–18% net USD</td>
+                  <td>Senior Secured</td>
+                  <td>Quarterly (after lock-up)</td>
+                </tr>
+                <tr>
+                  <td><span class="table-category">EM High Yield Bonds</span></td>
+                  <td>6–9% USD</td>
+                  <td>Unsecured</td>
+                  <td>Daily (public market)</td>
+                </tr>
+                <tr>
+                  <td><span class="table-category">EM Private Credit Funds</span></td>
+                  <td>10–14% USD</td>
+                  <td>Senior / Mezzanine</td>
+                  <td>Quarterly / Annual</td>
+                </tr>
+                <tr>
+                  <td><span class="table-category">Africa Equity Funds</span></td>
+                  <td>15–25% target IRR</td>
+                  <td>Equity (subordinate)</td>
+                  <td>Illiquid (7–10yr fund)</td>
+                </tr>
+                <tr>
+                  <td><span class="table-category">DFI Co-Investment</span></td>
+                  <td>8–12% blended</td>
+                  <td>Varies</td>
+                  <td>Illiquid</td>
+                </tr>
+                <tr>
+                  <td><span class="table-category">US Private Credit</span></td>
+                  <td>10–13% USD</td>
+                  <td>Senior Secured</td>
+                  <td>Quarterly</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="two-col-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/thesis-image2.png" alt="Risk return comparison" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Section: PGI Fund -->
+  <section class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Vehicle</div>
+        <h2 class="section-title" style="color: var(--white);">The PGI Fund</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.65);">The PGI Fund is Pangea's primary investment vehicle — a closed-end private credit fund structured for qualified institutional and individual investors seeking exposure to West Africa's financial inclusion credit market.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="two-col-text fade-up">
+          <p style="color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px;">
+            The PGI Fund deploys senior secured debt facilities across our four target asset classes — MFI debt, FinTech lending, SME credit funds, and trade finance — with geographic diversification across Nigeria, Ghana, and Côte d'Ivoire.
           </p>
-          <p style="font-size:0.95rem; color:var(--muted); line-height:1.8; margin-bottom:32px;">
-            The fund is structured to accommodate institutional LPs, DFI partners, family offices, and accredited investors. It provides quarterly reporting, impact data, and covenant monitoring across every portfolio position.
+          <p style="color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.8; margin-bottom: 32px;">
+            The fund is structured as a limited partnership with Pangea Global Investments Inc. as general partner. Investors participate through LP units with quarterly distributions of interest income and semi-annual capital reporting.
           </p>
-          <img src="images/thesis-pgi-fund.png" alt="PGI Fund" style="width:100%; border-radius:8px; border:1px solid var(--border);" onerror="this.style.display='none'" />
+          <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn-primary">Visit pgi.fund</a>
         </div>
+        <div class="two-col-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/thesis-pgi-fund.png" alt="PGI Fund overview" loading="lazy" />
+          </div>
+        </div>
+      </div>
 
-        <!-- Middle: Fund Details Card -->
-        <div class="fund-card">
-          <h3>Fund Details</h3>
-          <table class="fund-table">
-            <tr>
-              <td>Fund Type</td>
-              <td>Private Credit — Senior Secured</td>
-            </tr>
-            <tr>
-              <td>Geography</td>
-              <td>West Africa — Nigeria First</td>
-            </tr>
-            <tr>
-              <td>Currency</td>
-              <td>USD-Denominated Facilities</td>
-            </tr>
-            <tr>
-              <td>Target LP Base</td>
-              <td>Institutional, DFI, Family Office</td>
-            </tr>
-            <tr>
-              <td>Capital Stack</td>
-              <td>Senior Secured — First Lien</td>
-            </tr>
-            <tr>
-              <td>Facility Types</td>
-              <td>Warehouse Lines, Revolving Credit, Term Loans</td>
-            </tr>
-            <tr>
-              <td>Reporting</td>
-              <td>Quarterly financial + impact reporting to LPs</td>
-            </tr>
-            <tr>
-              <td>Governance</td>
-              <td>Independent fund administration + annual audit</td>
-            </tr>
+      <div style="margin-top: 64px;" class="fade-up">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Detail</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="table-category">Fund Structure</span></td>
+                <td>Closed-End Limited Partnership</td>
+                <td>Ontario LP with Cayman feeder for international investors</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Target Fund Size</span></td>
+                <td class="gold-cell">USD 50 Million</td>
+                <td>Initial close target; hard cap USD 100M</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Target Net Return</span></td>
+                <td class="gold-cell">14–18% USD Net</td>
+                <td>After management fees and carried interest</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Fund Term</span></td>
+                <td>5 Years + 2 Year Extension</td>
+                <td>Extension subject to LP advisory committee approval</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Investment Period</span></td>
+                <td>3 Years from First Close</td>
+                <td>New commitments only during investment period</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Minimum Investment</span></td>
+                <td>USD 250,000</td>
+                <td>Qualified investors / accredited investors only</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Management Fee</span></td>
+                <td>1.75% p.a. on Committed Capital</td>
+                <td>Steps down to 1.5% post-investment period</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Carried Interest</span></td>
+                <td>20% above 8% Hurdle Rate</td>
+                <td>European waterfall, catch-up provision applies</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Distributions</span></td>
+                <td>Quarterly Interest + Semi-Annual Capital</td>
+                <td>Cash distributions; reinvestment option available</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Lock-Up</span></td>
+                <td>18 Months from First Close</td>
+                <td>Quarterly redemption windows thereafter with 90-day notice</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Domicile</span></td>
+                <td>Ontario, Canada / Cayman Islands</td>
+                <td>Ontario LP for Canadian investors; Cayman for international</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Fund Administrator</span></td>
+                <td>Independent Institutional Administrator</td>
+                <td>Big 4 fund audit; independent valuation agent</td>
+              </tr>
+              <tr>
+                <td><span class="table-category">Reporting</span></td>
+                <td>Monthly NAV + Quarterly Reports</td>
+                <td>Includes impact metrics, portfolio quality, country exposure</td>
+              </tr>
+            </tbody>
           </table>
-          <div class="fund-impact">
-            Impact Framework: IRIS+, 2X Challenge, TCFD — Quarterly impact reporting to LPs
-          </div>
-        </div>
-
-        <!-- Right: PGI Card + Link -->
-        <div style="display:flex; flex-direction:column; gap:24px;">
-          <div class="pgi-card">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:8px;">PGI FUND</div>
-            <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--navy); margin-bottom:12px;">pgi.fund</h3>
-            <p>The institutional platform for accessing Pangea's private credit strategy in West Africa. Structured access. Institutional reporting. Contractual returns.</p>
-            <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn btn-navy" style="margin-top:8px; display:inline-flex;">Visit pgi.fund &rarr;</a>
-          </div>
-          <div style="background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.3); border-radius:8px; padding:28px;">
-            <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:12px;">LP INQUIRY</div>
-            <p style="font-size:0.875rem; color:var(--muted); line-height:1.6; margin-bottom:16px;">Interested in investing alongside Pangea? We accept inquiries from institutional investors, DFI partners, and family offices.</p>
-            <a href="mailto:partners@investpangea.com" class="btn btn-outline-navy" style="display:inline-flex; font-size:0.825rem; padding:10px 20px;">partners@investpangea.com</a>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Nigeria + West Africa Narrative -->
-  <section class="section bg-surface">
-    <div class="container">
-      <div class="section-label">THE MARKET: NIGERIA &amp; WEST AFRICA</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px;" class="market-narrative-grid">
-        <div>
-          <h2 style="font-size:clamp(1.5rem,2.5vw,2.25rem); color:var(--navy); margin-bottom:24px; line-height:1.2;">Nigeria: Africa's Largest Fintech Ecosystem</h2>
-          <p style="font-size:0.95rem; color:var(--muted); line-height:1.8; margin-bottom:20px;">
-            Nigeria is home to Africa's most dynamic fintech ecosystem — over 200 active fintech companies, a Central Bank committed to financial inclusion, and a population of 220 million, half of whom remain underserved by formal financial services.
-          </p>
-          <p style="font-size:0.95rem; color:var(--muted); line-height:1.8; margin-bottom:20px;">
-            The credit penetration gap is structural: banks lend primarily to large corporates. The SME and consumer credit market is served by fintechs that are growing rapidly but are constrained by their own capital limits. Pangea provides the capital that removes that constraint.
-          </p>
-          <p style="font-size:0.95rem; color:var(--muted); line-height:1.8;">
-            Nigeria is our first market, not our only market. The thesis applies across the ECOWAS region and beyond — Ghana, Senegal, Ivory Coast, and East Africa represent the next wave.
-          </p>
+  <div class="divider divider-dark"></div>
+
+  <!-- Section: Market Opportunity -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">The Market</div>
+        <h2 class="section-title">Why <em>Now</em>?</h2>
+        <p class="section-subtitle">The convergence of structural credit demand, digital financial infrastructure, and institutional capital scarcity has created a time-limited window of exceptional risk-adjusted returns in West Africa's private credit market.</p>
+      </div>
+
+      <div class="impact-row fade-up">
+        <div class="impact-text">
+          <div class="impact-metric">2025</div>
+          <div class="impact-metric-label">The Inflection Year</div>
+          <h3 class="impact-title">Digital Rails Are Ready. Capital Supply Is Not.</h3>
+          <p style="color: var(--muted); line-height: 1.8;">The digital financial infrastructure that enables scalable credit delivery has been built. Mobile money penetration exceeds 50% in West Africa. Alternative data credit scoring is operational at scale. Digital KYC and AML infrastructure is in place. The operators we fund are ready to deploy capital at a pace and quality that would have been impossible five years ago.</p>
+          <p style="color: var(--muted); line-height: 1.8; margin-top: 16px;">What has not scaled at the same pace is institutional capital supply. The gap between operator readiness and capital availability is at its widest — and that is the opportunity Pangea is positioned to capture.</p>
         </div>
-        <div>
-          <img src="images/thesis-image1.png" alt="Nigeria market" style="width:100%; border-radius:8px; border:1px solid var(--border); margin-bottom:24px;" onerror="this.style.display='none'" />
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:24px;">
-              <div style="font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:600; color:var(--navy); margin-bottom:4px;">220M</div>
-              <div style="font-size:0.75rem; color:var(--muted); line-height:1.4;">Nigerian population, Africa's largest single market</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:24px;">
-              <div style="font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:600; color:var(--navy); margin-bottom:4px;">200+</div>
-              <div style="font-size:0.75rem; color:var(--muted); line-height:1.4;">Active fintech companies operating in Nigeria</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:24px;">
-              <div style="font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:600; color:var(--navy); margin-bottom:4px;">$3B+</div>
-              <div style="font-size:0.75rem; color:var(--muted); line-height:1.4;">Fintech investment raised in Nigeria since 2020</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:24px;">
-              <div style="font-family:'Playfair Display',serif; font-size:1.75rem; font-weight:600; color:var(--navy); margin-bottom:4px;">40%</div>
-              <div style="font-size:0.75rem; color:var(--muted); line-height:1.4;">Of Nigerian GDP driven by SMEs — chronically underfunded</div>
-            </div>
+        <div class="impact-visual fade-up">
+          <div class="two-col-image">
+            <img src="images/wwd-stats.png" alt="Market timing" loading="lazy" />
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Pull Quote -->
-  <section style="background:var(--navy); padding:72px 0;">
-    <div class="container">
-      <div style="max-width:800px; margin:0 auto; text-align:center;">
-        <p style="font-family:'Lora',serif; font-style:italic; font-size:clamp(1.2rem,2.5vw,1.75rem); color:#fff; line-height:1.5; margin-bottom:24px;">
-          "The gap is structural. The capital is scarce. The returns are contractual. The impact is measurable. The tailwinds are accelerating."
-        </p>
-        <div style="width:48px; height:2px; background:var(--gold); margin:0 auto 24px;"></div>
-        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-transform:uppercase; font-weight:600;">Pangea Global Investments</p>
+      <div class="impact-row fade-up">
+        <div class="impact-visual">
+          <div class="two-col-image">
+            <img src="images/accra.jpg" alt="Accra financial district" loading="lazy" />
+          </div>
+        </div>
+        <div class="impact-text fade-up">
+          <div class="impact-metric">First</div>
+          <div class="impact-metric-label">Mover Advantage</div>
+          <h3 class="impact-title">The Supply Premium Is Time-Limited</h3>
+          <p style="color: var(--muted); line-height: 1.8;">The yield premium available to institutional credit investors in West Africa today exists precisely because few institutional investors have built the operational infrastructure to access it. As the market matures — as DFI co-investment increases, as more funds build regional presence, as more operators achieve investment-grade credit quality — the supply premium will compress.</p>
+          <p style="color: var(--muted); line-height: 1.8; margin-top: 16px;">The investors who enter now — who build relationships, establish track records, and claim the first-mover advantage in the best credits — will lock in returns that will be structurally unavailable to late entrants. The window is open. It will not remain open indefinitely.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <div class="deploy-section">
-    <div class="container" style="position:relative; z-index:1;">
-      <div class="section-label" style="color:var(--gold-light); text-align:center;">BEGIN A CONVERSATION</div>
-      <h2>Ready to <em>invest alongside Pangea?</em></h2>
-      <p>We welcome institutional investors, DFI partners, family offices, and aligned co-investors. Begin a conversation with our investor relations team.</p>
-      <div class="deploy-buttons">
-        <a href="index.html#contact" class="btn btn-gold">Contact Investor Relations</a>
-        <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn btn-outline-white">PGI Fund</a>
+  <div class="divider"></div>
+
+  <!-- Section: For Investors CTA -->
+  <section class="section section-surface">
+    <div class="section-inner">
+      <div class="section-header centered fade-up">
+        <div class="section-eyebrow">For Qualified Investors</div>
+        <h2 class="section-title">Ready to Explore the <em>Investment?</em></h2>
+        <p class="section-subtitle">We accept a limited number of new investors into each close. If you represent an institutional investor, family office, pension fund, or qualified individual with a minimum allocation of USD 250,000, we invite you to begin the conversation.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px;">
+          <a href="index.html#contact" class="btn-primary">Submit Investor Enquiry</a>
+          <a href="https://investpangea.com" target="_blank" rel="noopener" class="btn-outline">Investor Portal &#8599;</a>
+        </div>
+      </div>
+
+      <div class="contact-offices fade-up" style="max-width: 800px; margin: 48px auto 0; grid-template-columns: repeat(4, 1fr);">
+        <div class="contact-office">
+          <div class="contact-office-city">Toronto</div>
+          <div class="contact-office-name">Primary Office</div>
+        </div>
+        <div class="contact-office">
+          <div class="contact-office-city">Calgary</div>
+          <div class="contact-office-name">Energy Division</div>
+        </div>
+        <div class="contact-office">
+          <div class="contact-office-city">Lagos</div>
+          <div class="contact-office-name">Nigeria Operations</div>
+        </div>
+        <div class="contact-office">
+          <div class="contact-office-city">Accra</div>
+          <div class="contact-office-name">Ghana &amp; Francophone</div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-logo">Invest<span>Pangea</span></div>
-        <p class="footer-brand-desc">Pangea Global Investments Inc. is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, FinTechs, and entrepreneurs building Africa's formal financial ecosystem from the ground up.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="what-we-do.html">What We Do</a></li>
-          <li><a href="our-approach.html">Our Approach</a></li>
-          <li><a href="investment-thesis.html">Investment Themes</a></li>
-          <li><a href="index.html#problem">The Market</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Investment Management</h4>
-        <ul>
-          <li><a href="https://pgi.fund" target="_blank" rel="noopener">PGI Fund</a></li>
-          <li><a href="investment-thesis.html">Investment Strategy</a></li>
-          <li><a href="index.html#contact">For Investors</a></li>
-          <li><a href="index.html#contact">Investor Enquiries</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Investor Relations</h4>
-        <ul>
-          <li><a href="https://investpangea.com" target="_blank" rel="noopener">Invest with Pangea</a></li>
-          <li><a href="https://pgi.fund" target="_blank" rel="noopener">Investor Portal</a></li>
-          <li><a href="index.html#contact">Fund Documents</a></li>
-          <li><a href="index.html#contact">Investor Enquiries</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="mailto:hello@investpangea.com">hello@investpangea.com</a></li>
-          <li><a href="https://linkedin.com/company/pangea-global-investments" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Invest<span class="gold">Pangea</span></a>
+          <p class="footer-tagline">An Africa-focused financial inclusion platform deploying structured private capital into the institutions building formal financial access across the continent.</p>
+          <a href="https://pgi.fund" target="_blank" rel="noopener" class="btn-outline" style="display: inline-flex; font-size: 0.75rem; padding: 9px 20px;">Visit pgi.fund</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a href="what-we-do.html">What We Do</a></li>
+            <li><a href="our-approach.html">Our Approach</a></li>
+            <li><a href="investment-thesis.html">Investment Themes</a></li>
+            <li><a href="investment-thesis.html">The Market</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Investment Management</div>
+          <ul class="footer-links">
+            <li><a href="https://pgi.fund" target="_blank" rel="noopener">PGI Fund</a></li>
+            <li><a href="investment-thesis.html">Investment Strategy</a></li>
+            <li><a href="index.html#contact">For Investors</a></li>
+            <li><a href="index.html#contact">Investor Enquiries</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Investor Relations</div>
+          <ul class="footer-links">
+            <li><a href="https://investpangea.com" target="_blank" rel="noopener">Invest with Pangea &#8599;</a></li>
+            <li><a href="https://investpangea.com" target="_blank" rel="noopener">Investor Portal</a></li>
+            <li><a href="index.html#contact">Fund Documents</a></li>
+            <li><a href="index.html#contact">Investor Enquiries</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="mailto:hello@investpangea.com">hello@investpangea.com</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-bottom-row">
-        <span class="footer-copy">© 2026 Pangea Global Investments. All rights reserved.</span>
-        <span class="footer-copy">Toronto · Calgary · Lagos · Accra · Abidjan</span>
+      <div class="footer-inner">
+        <div class="footer-bottom-inner">
+          <span class="footer-copyright">&copy; 2026 Pangea Global Investments. All rights reserved.</span>
+          <span class="footer-locations">Toronto &middot; Calgary &middot; Lagos &middot; Accra &middot; Abidjan</span>
+        </div>
+        <p class="footer-disclaimer">This website is for informational purposes only and does not constitute an offer or solicitation of an offer to buy or sell any securities. Past performance is not indicative of future results. Investing in private credit and emerging market debt involves significant risk, including the potential loss of principal. Pangea Global Investments is not a registered investment adviser and this material has not been reviewed by any regulatory authority. Prospective investors should conduct their own due diligence and consult with qualified financial, legal and tax advisers before making any investment decision. The fund details presented on this page are indicative only and subject to change. The final terms of any investment will be set out in the applicable offering memorandum.</p>
       </div>
-      <p class="footer-disclaimer">
-        This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities. Pangea Global Investments Inc. is not a registered investment adviser. Past performance is not indicative of future results. All investments involve risk, including the possible loss of principal. This material is intended for sophisticated and institutional investors only.
-      </p>
     </div>
   </footer>
 
-  <style>
-    @media (max-width: 1024px) {
-      .mgmt-grid { grid-template-columns: 1fr 1fr !important; }
-      .mgmt-grid > div:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    }
-    @media (max-width: 768px) {
-      .verticals-grid { grid-template-columns: 1fr !important; }
-      .market-stats-grid { grid-template-columns: 1fr 1fr !important; }
-      .market-stats-grid > div:nth-child(2n) { border-right: none !important; }
-      .market-stats-grid > div:nth-child(n+3) { border-top: 1px solid var(--border) !important; }
-      .mgmt-grid { grid-template-columns: 1fr !important; }
-      .mgmt-grid > div:last-child { grid-template-columns: 1fr !important; }
-      .market-narrative-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
-    }
-    @media (max-width: 480px) {
-      .market-stats-grid { grid-template-columns: 1fr !important; }
-      .market-stats-grid > div { border-right: none !important; border-top: 1px solid var(--border) !important; }
-      .market-stats-grid > div:first-child { border-top: none !important; }
-    }
-  </style>
-
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navMobile = document.getElementById('navMobile');
-    navToggle.addEventListener('click', function() {
-      navMobile.classList.toggle('open');
-    });
-    document.addEventListener('click', function(e) {
-      if (!navToggle.contains(e.target) && !navMobile.contains(e.target)) {
-        navMobile.classList.remove('open');
-      }
-    });
-  </script>
+  <script src="main.js"></script>
 </body>
 </html>
