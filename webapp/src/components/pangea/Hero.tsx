@@ -202,7 +202,7 @@ export default function Hero() {
               italicColor="hsl(var(--gold))"
             />
             <SlideRule />
-            <SlideBody text="PANGEA is an Africa-focused financial inclusion platform deploying structured private capital into the institutions, FinTechs and entrepreneurs that are building the formal financial ecosystem from the ground up." />
+            <SlideBody text="PANGEA is an Africa-focused financial inclusion platform deploying structured private capital into institutions, FinTechs and entrepreneurs that are building the formal financial ecosystem from the ground up." />
             <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
