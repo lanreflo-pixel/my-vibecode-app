@@ -11,7 +11,7 @@ const sectors = [
     number: "02",
     title: "SME Finance",
     description:
-      "Working capital and growth financing for Africa's small businesses — the engine of job creation and economic mobility.",
+      "Working capital and growth financing for Africa's small businesses, the engine of job creation and economic mobility.",
   },
   {
     number: "03",
@@ -23,7 +23,7 @@ const sectors = [
     number: "04",
     title: "Climate & Energy",
     description:
-      "Financing the transition to distributed energy access — solar, clean cooking, sustainable infrastructure.",
+      "Financing the transition to distributed energy access, solar, clean cooking, sustainable infrastructure.",
   },
 ];
 

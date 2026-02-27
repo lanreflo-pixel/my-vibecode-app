@@ -4,12 +4,12 @@ const pillars = [
   {
     number: "01",
     title: "Contractual Returns",
-    body: "Our return is contractual, not equity-dependent. We are senior lenders to proven fintech operators — the coupon is fixed, the covenant is legal.",
+    body: "Our return is contractual, not equity-dependent. We are senior lenders to proven fintech operators. The coupon is fixed, the covenant is legal.",
   },
   {
     number: "02",
     title: "Measurable Impact",
-    body: "Every loan we fund has a traceable end borrower. Impact is not a narrative — it is a data point. We report on it with the same rigour as financial returns.",
+    body: "Every loan we fund has a traceable end borrower. Impact is not a narrative. It is a data point. We report on it with the same rigour as financial returns.",
   },
   {
     number: "03",

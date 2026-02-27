@@ -97,7 +97,7 @@ const cityData: Record<number, {
     overline: "Accra, Ghana",
     heading: ["West Africa's", "Gateway", "Economy"],
     italicLine: 1,
-    body: "Accra is the region's most stable financial market — investment-grade sovereign, a maturing capital markets ecosystem, and a fintech sector growing at 40% annually. Ghana anchors our West Africa expansion as the credible bridge between Nigerian scale and Francophone opportunity.",
+    body: "Accra is the region's most stable financial market, investment-grade sovereign, a maturing capital markets ecosystem, and a fintech sector growing at 40% annually. Ghana anchors our West Africa expansion as the credible bridge between Nigerian scale and Francophone opportunity.",
   },
   5: {
     image: "/ivorycoast.jpg",

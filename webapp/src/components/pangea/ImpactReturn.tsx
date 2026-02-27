@@ -95,8 +95,8 @@ export default function ImpactReturn() {
                 color: "hsl(var(--muted-foreground))",
               }}
             >
-              The structural credit gap that creates impact — the absence of formal credit for
-              underserved Africans — is precisely the gap that generates premium risk-adjusted
+              The structural credit gap that creates impact, the absence of formal credit for
+              underserved Africans, is precisely the gap that generates premium risk-adjusted
               returns for lenders who can navigate it. The complexity premium, the scarcity
               premium, and the DFI impact arbitrage all flow from the same underlying market
               dynamic.
