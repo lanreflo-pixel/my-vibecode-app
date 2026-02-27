@@ -60,7 +60,7 @@ const AfricaSVG = ({ opacity = 0.18 }: { opacity?: number }) => (
 );
 
 // Slide order: Toronto → Capital That Opens Doors → Nairobi → A Platform Built → Lagos
-const SLIDE_LABELS = ["Toronto", "Platform", "Nairobi", "Conviction", "Lagos"];
+const SLIDE_LABELS = ["Toronto", "Platform", "Accra", "Conviction", "Ivory Coast"];
 const TOTAL_SLIDES = 5;
 
 // City slides at indices 0, 2, 4
@@ -86,11 +86,11 @@ const cityData: Record<number, {
     body: "Accra is the beating heart of West Africa's financial transformation — a city of dynamic entrepreneurs, a stable regulatory environment, and an emerging private credit market poised for exponential growth.",
   },
   4: {
-    image: "/lagos.jpg",
-    overline: "Lagos, Nigeria",
-    heading: ["Africa's Largest", "Credit", "Opportunity"],
+    image: "/ivorycoast.jpg",
+    overline: "Abidjan, Côte d'Ivoire",
+    heading: ["The Pearl of", "West Africa's", "Finance"],
     italicLine: 1,
-    body: "Lagos anchors West Africa's financial future. With over 200 million people, 3% formal credit penetration, and a booming fintech sector, Nigeria represents the continent's most compelling investment thesis.",
+    body: "Abidjan is Francophone Africa's premier financial hub — a cosmopolitan city with deep trade finance roots, a thriving business climate, and a rapidly expanding private credit landscape.",
   },
 };
 
