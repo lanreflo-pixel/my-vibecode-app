@@ -287,18 +287,57 @@ function PGIFundSection() {
             </p>
           </div>
 
-          {/* Middle — fund details image */}
+          {/* Middle — fund details table */}
           <div className="flex justify-center">
-            <img
-              src="/fund-details.png"
-              alt="Fund Details"
-              style={{
-                width: "100%",
-                maxWidth: "300px",
-                borderRadius: "4px",
-                display: "block",
-              }}
-            />
+            <div style={{
+              width: "100%",
+              maxWidth: "300px",
+              background: "hsl(226 72% 10% / 0.7)",
+              border: "1px solid hsl(var(--gold) / 0.2)",
+              borderRadius: "4px",
+              overflow: "hidden",
+            }}>
+              {[
+                { label: "Fund Type", value: "Private Credit — Senior Secured" },
+                { label: "Geography", value: "West Africa — Nigeria First" },
+                { label: "Currency", value: "USD-Denominated Facilities" },
+                { label: "Target LP Base", value: "Institutional, DFI, Family Office" },
+                { label: "Impact Framework", value: "IRIS+, 2X Challenge, TCFD", sub: "Quarterly impact reporting to LPs" },
+              ].map((row, i, arr) => (
+                <div
+                  key={row.label}
+                  style={{
+                    padding: "1rem 1.25rem",
+                    borderBottom: i < arr.length - 1 ? "1px solid hsl(var(--gold) / 0.1)" : "none",
+                  }}
+                >
+                  <p style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "0.6rem",
+                    fontWeight: 600,
+                    letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                    color: "hsl(var(--gold) / 0.7)",
+                    marginBottom: "0.35rem",
+                  }}>{row.label}</p>
+                  <p style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontSize: "0.95rem",
+                    fontWeight: 400,
+                    color: "hsl(45 30% 92%)",
+                    lineHeight: 1.4,
+                  }}>{row.value}</p>
+                  {row.sub && (
+                    <p style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.68rem",
+                      color: "hsl(45 12% 50%)",
+                      marginTop: "0.2rem",
+                    }}>{row.sub}</p>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Right — card */}
