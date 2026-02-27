@@ -605,7 +605,7 @@ export default function InvestmentThesis() {
                     color: "hsl(45 15% 65%)",
                   }}
                 >
-                  Nigeria is the largest economy in Africa, home to one-third of the continent's entire fintech market, and the most data-rich financial inclusion environment on the continent. It is also one of the most dramatically undercredited economies relative to its size and GDP. This combination — enormous population, capital-hungry fintechs, and structural bank underserving — is precisely the environment where structured private credit generates both superior returns and measurable impact.
+                  Nigeria is the largest economy in Africa, home to one-third of the continent's entire fintech market, and the most data-rich financial inclusion environment on the continent. It is also one of the most dramatically undercredited economies relative to its size and GDP. This combination of enormous population, capital-hungry fintechs, and structural bank underserving is precisely the environment where structured private credit generates both superior returns and measurable impact.
                 </p>
                 <p
                   style={{
