@@ -59,11 +59,11 @@ const AfricaSVG = ({ opacity = 0.18 }: { opacity?: number }) => (
   </svg>
 );
 
-// Slide order: Platform → Toronto → Calgary → Accra → Abidjan
-const SLIDE_LABELS = ["Platform", "Toronto", "Calgary", "Accra", "Ivory Coast"];
-const TOTAL_SLIDES = 5;
+// Slide order: Platform → Toronto → Calgary → Lagos → Accra → Ivory Coast
+const SLIDE_LABELS = ["Platform", "Toronto", "Calgary", "Lagos", "Accra", "Ivory Coast"];
+const TOTAL_SLIDES = 6;
 
-// City slides at indices 1, 2, 3, 4
+// City slides at indices 1, 2, 3, 4, 5
 const cityData: Record<number, {
   image: string;
   overline: string;
@@ -79,20 +79,27 @@ const cityData: Record<number, {
     body: "From Toronto, we source and structure capital from North America's deepest institutional markets, channelling it into Africa's most promising credit opportunities.",
   },
   2: {
-    image: "/lagos.jpg",
+    image: "/calgary.jpg",
     overline: "Calgary, Canada",
     heading: ["Where Energy Capital", "Meets African", "Transition"],
     italicLine: 2,
     body: "From Calgary, we draw on Canada's energy investment expertise and one of North America's most sophisticated pools of resource and infrastructure capital, directing it toward Africa's just energy transition and the private credit opportunities that sit behind it.",
   },
   3: {
+    image: "/lagos.jpg",
+    overline: "Lagos, Nigeria",
+    heading: ["Africa's Largest", "Credit", "Opportunity"],
+    italicLine: 1,
+    body: "Lagos anchors West Africa's financial future. With over 200 million people, 3% formal credit penetration, and a booming fintech sector, Nigeria represents the continent's most compelling investment thesis.",
+  },
+  4: {
     image: "/accra.jpg",
     overline: "Accra, Ghana",
     heading: ["West Africa's", "Gateway", "Economy"],
     italicLine: 1,
     body: "Accra is the region's most stable financial market — investment-grade sovereign, a maturing capital markets ecosystem, and a fintech sector growing at 40% annually. Ghana anchors our West Africa expansion as the credible bridge between Nigerian scale and Francophone opportunity.",
   },
-  4: {
+  5: {
     image: "/ivorycoast.jpg",
     overline: "Abidjan, Côte d'Ivoire",
     heading: ["The Francophone", "Frontier"],
@@ -222,7 +229,7 @@ export default function Hero() {
           </div>
         )}
 
-        {/* ── Slide 3: Accra ── */}
+        {/* ── Slide 3: Lagos ── */}
         {slide === 3 && (
           <div style={slideStyle}>
             <SlideOverline text={cityData[3].overline} />
@@ -233,13 +240,24 @@ export default function Hero() {
           </div>
         )}
 
-        {/* ── Slide 4: Abidjan, Ivory Coast ── */}
+        {/* ── Slide 4: Accra ── */}
         {slide === 4 && (
           <div style={slideStyle}>
             <SlideOverline text={cityData[4].overline} />
             <SlideHeading lines={cityData[4].heading} italicLine={cityData[4].italicLine} />
             <SlideRule />
             <SlideBody text={cityData[4].body} />
+            <SlideButtons primary="Our Platform" secondary="PGI Fund" />
+          </div>
+        )}
+
+        {/* ── Slide 5: Abidjan, Ivory Coast ── */}
+        {slide === 5 && (
+          <div style={slideStyle}>
+            <SlideOverline text={cityData[5].overline} />
+            <SlideHeading lines={cityData[5].heading} italicLine={cityData[5].italicLine} />
+            <SlideRule />
+            <SlideBody text={cityData[5].body} />
             <SlideButtons primary="Our Platform" secondary="PGI Fund" />
           </div>
         )}
